@@ -1,0 +1,413 @@
+{
+ "removedSections": [],
+ "sections": {
+  "hero": {
+   "eyebrow": "Your next escape starts here",
+   "title": "Make waves.",
+   "accent": "Find your adventure.",
+   "text": "From high-speed jet ski rides to laid-back island escapes, discover the coast your way with experiences made for the open water.",
+   "primary": "Explore experiences",
+   "secondary": "Discover more",
+   "points": [
+    "Guided experiences",
+    "Safety-first crew",
+    "Unforgettable days out"
+   ],
+   "image": "https://images.unsplash.com/photo-1743657106173-65fc69fa0923?auto=format&fit=crop&w=2400&q=85",
+   "alt": "Aerial view of a speedboat cutting a white wake through turquoise water beside a tropical island"
+  },
+  "booking": {
+   "activityLabel": "Choose your experience",
+   "dateLabel": "Preferred date",
+   "guestsLabel": "Guests / riders",
+   "totalLabel": "Estimated total",
+   "button": "Enquire now",
+   "maxGuests": 6,
+   "modalEyebrow": "Booking enquiry",
+   "modalTitle": "Book your experience",
+   "modalText": "Tell us when you'd like to go and how to reach you. We'll confirm availability and the final price before anything is charged.",
+   "priceNote": "Final price confirmed by our team",
+   "thanksTitle": "Thank you",
+   "thanksText": "Your enquiry has been received. Our team will contact you shortly to confirm availability.",
+   "whatsappButton": "Send on WhatsApp too"
+  },
+  "about": {
+   "eyebrow": "A little more than a boat ride",
+   "title": "Sea, sun and stories worth sharing.",
+   "text": "Whether you're chasing a little adrenaline or looking for a slower day along the coast, our team helps make every moment on the water count. Pick your pace, bring your people, and leave the rest to us.",
+   "tag": "Good days happen on the water.",
+   "image": "https://images.unsplash.com/photo-1645300135500-a1df4f520b96?auto=format&fit=crop&w=1200&q=85",
+   "alt": "Friends enjoying a summer boat trip on clear blue water",
+   "points": [
+    {
+     "title": "Experienced crew",
+     "text": "Guidance and support throughout your activity."
+    },
+    {
+     "title": "Safety briefing",
+     "text": "Know the route, signals and safety basics before you go."
+    },
+    {
+     "title": "Gear included",
+     "text": "Required safety equipment provided for each ride."
+    },
+    {
+     "title": "Memories included",
+     "text": "Bring your camera and enjoy the view."
+    }
+   ]
+  },
+  "experiences": {
+   "eyebrow": "Choose your kind of blue",
+   "title": "Find the experience that moves you.",
+   "text": "A quick rush, a day exploring hidden shores, or a peaceful paddle. There's more than one way to enjoy the water."
+  },
+  "requirements": {
+   "eyebrow": "Plan with confidence",
+   "title": "Before you choose: who can ride what.",
+   "text": "Check the age, swimming and licence requirements before booking. If you're unsure which activity suits your group, contact our team.",
+   "note": "Life jackets and a beach briefing are provided. Under-18s need a parent or guardian to sign. Requirements and availability should be confirmed with the operator before booking."
+  },
+  "groups": {
+   "eyebrow": "Bring everyone together",
+   "title": "Big group. Brilliant day.",
+   "text": "Celebrations, team days and group getaways. We can help shape a day around your group size, preferred activities and pace.",
+   "button": "Plan a group day"
+  },
+  "safety": {
+   "eyebrow": "Adventure with care",
+   "title": "The details that make a difference.",
+   "text": "We want every guest to enjoy the water and feel looked after from the first briefing to the ride back to shore.",
+   "facts": [
+    {
+     "value": "1 : 4",
+     "text": "Instructor-to-rider ratio stated for guided water activities, with support on the water."
+    },
+    {
+     "value": "15 min",
+     "text": "Beach briefing covering hand signals, the riding zone and what to do if you fall in."
+    },
+    {
+     "value": "Daily",
+     "text": "Wind and sea conditions should be checked before departure. Trips may be adjusted or rescheduled for safety."
+    }
+   ]
+  },
+  "gallery": {
+   "eyebrow": "A glimpse of the good life",
+   "title": "Out here, every view is a postcard.",
+   "text": "A few moments from the water. Select an image to view it larger, then use the arrows to browse."
+  },
+  "faq": {
+   "eyebrow": "Good to know",
+   "title": "Questions before you go?",
+   "text": "Here are a few useful things to know before setting off. Still have a question? Our team is happy to help.",
+   "button": "Contact the team"
+  },
+  "contact": {
+   "eyebrow": "Ready when you are",
+   "title": "Let's get you out on the water.",
+   "text": "Tell us what you're looking for and we'll help plan your day.",
+   "button": "Chat on WhatsApp",
+   "about": "Jet ski rides, speedboat island trips, sea kayaking and parasailing. Discover your next favourite day out."
+  }
+ },
+ "options": [
+  {
+   "id": "jet30",
+   "label": "Jet ski · 30 minutes",
+   "price": 60,
+   "unit": "ski"
+  },
+  {
+   "id": "jet60",
+   "label": "Jet ski · 60 minutes",
+   "price": 110,
+   "unit": "ski"
+  },
+  {
+   "id": "island",
+   "label": "Speedboat island run",
+   "price": 75,
+   "unit": "person"
+  },
+  {
+   "id": "kayak",
+   "label": "Sea kayak · 2 hours",
+   "price": 40,
+   "unit": "person"
+  },
+  {
+   "id": "para",
+   "label": "Parasailing",
+   "price": 85,
+   "unit": "person"
+  },
+  {
+   "id": "selfdrive",
+   "label": "Speedboat self-drive",
+   "price": 290,
+   "unit": "boat"
+  }
+ ],
+ "experiences": [
+  {
+   "title": "Jet ski rides",
+   "tag": "Adrenaline",
+   "text": "Take the controls, feel the spray and explore the riding zone with a guide close by.",
+   "price": "From $60",
+   "priceNote": "per ski · 30 minutes",
+   "cta": "Book ride",
+   "option": "jet30",
+   "image": "https://images.unsplash.com/photo-1713490204393-6b1ad9d5a539?auto=format&fit=crop&w=1000&q=85",
+   "alt": "A rider on a jet ski crossing open water"
+  },
+  {
+   "title": "Island boat trips",
+   "tag": "Explore",
+   "text": "Hop between beautiful island stops, enjoy a swim and take in the coastline from the sea.",
+   "price": "From $75",
+   "priceNote": "per person · 3 hours",
+   "cta": "Book a seat",
+   "option": "island",
+   "image": "https://images.unsplash.com/photo-1617727347345-fdd8c918018e?auto=format&fit=crop&w=1000&q=85",
+   "alt": "Boats anchored in a turquoise island bay, seen from above"
+  },
+  {
+   "title": "Sea kayaking",
+   "tag": "Slow down",
+   "text": "Paddle at your own pace through calm water and enjoy a fresh perspective on the coast.",
+   "price": "From $40",
+   "priceNote": "per person · 2 hours",
+   "cta": "Book kayak",
+   "option": "kayak",
+   "image": "https://images.unsplash.com/photo-1752892730981-0c0ef804777a?auto=format&fit=crop&w=1000&q=85",
+   "alt": "Kayaking across calm turquoise water"
+  },
+  {
+   "title": "Parasailing",
+   "tag": "The big view",
+   "text": "Lift above the water and enjoy a spectacular view of the coast from a new angle.",
+   "price": "From $85",
+   "priceNote": "per person · flight",
+   "cta": "Book flight",
+   "option": "para",
+   "image": "https://images.unsplash.com/photo-1628690920311-a820459457ba?auto=format&fit=crop&w=1000&q=85",
+   "alt": "Parasailing high above the sea"
+  },
+  {
+   "title": "Self-drive speedboat",
+   "tag": "Your own route",
+   "text": "Take a private boat out for a half-day or full-day adventure, subject to licence requirements.",
+   "price": "From $290",
+   "priceNote": "per boat",
+   "cta": "Enquire",
+   "option": "selfdrive",
+   "image": "https://images.unsplash.com/photo-1673878391998-50a50a51977b?auto=format&fit=crop&w=1000&q=85",
+   "alt": "A speedboat speeding across the ocean on a sunny day"
+  },
+  {
+   "title": "Sea safari",
+   "tag": "Discover",
+   "text": "Spend the morning exploring the coastline, swimming stops and marine-life hotspots.",
+   "price": "From $69",
+   "priceNote": "per person · 3 hours",
+   "cta": "Ask us",
+   "option": "",
+   "image": "https://images.unsplash.com/photo-1491986542380-fdf7aebad979?auto=format&fit=crop&w=1000&q=85",
+   "alt": "Dolphins swimming alongside a tour boat"
+  }
+ ],
+ "requirements": [
+  {
+   "activity": "Jet ski",
+   "detail": "Self-drive with guide alongside",
+   "age": "16 to drive, 8 as passenger",
+   "swim": "Yes",
+   "licence": "Not needed",
+   "duration": "30 or 60 min",
+   "price": "$60",
+   "option": "jet30"
+  },
+  {
+   "activity": "Island boat trip",
+   "detail": "Skippered boat experience",
+   "age": "4 years",
+   "swim": "No",
+   "licence": "Not needed",
+   "duration": "3 hours",
+   "price": "$75",
+   "option": "island"
+  },
+  {
+   "activity": "Sea kayak",
+   "detail": "Single or double, guided",
+   "age": "10 years",
+   "swim": "Yes",
+   "licence": "Not needed",
+   "duration": "2 hours",
+   "price": "$40",
+   "option": "kayak"
+  },
+  {
+   "activity": "Parasailing",
+   "detail": "Single or tandem",
+   "age": "12 years, 35 kg",
+   "swim": "No",
+   "licence": "Not needed",
+   "duration": "12 min flight",
+   "price": "$85",
+   "option": "para"
+  },
+  {
+   "activity": "Self-drive speedboat",
+   "detail": "Up to 6 people",
+   "age": "21 to drive",
+   "swim": "No",
+   "licence": "Boat licence",
+   "duration": "Half or full day",
+   "price": "$290",
+   "option": "selfdrive"
+  }
+ ],
+ "features": [
+  {
+   "eyebrow": "Feel the rush",
+   "title": "Jet ski: make a splash.",
+   "text": "Get comfortable with the controls, then head out for an exhilarating ride within the designated area, with a guide keeping watch.",
+   "steps": [
+    {
+     "label": "First",
+     "text": "Life jacket on and beach briefing."
+    },
+    {
+     "label": "Next",
+     "text": "Practice laps inside the marked zone."
+    },
+    {
+     "label": "Then",
+     "text": "Enjoy your ride with the guide nearby."
+    }
+   ],
+   "price": "$60",
+   "priceNote": "per ski · 30 minutes",
+   "button": "Book a jet ski",
+   "option": "jet30",
+   "image": "https://images.unsplash.com/photo-1641075298538-afccb186b6e1?auto=format&fit=crop&w=1600&q=85",
+   "alt": "A jet ski jumping a wave out at sea",
+   "imageRight": false,
+   "dark": false
+  },
+  {
+   "eyebrow": "A change of scenery",
+   "title": "Island hopping, one beautiful stop at a time.",
+   "text": "Set off with an experienced skipper and enjoy a relaxed boat trip with time to take in the scenery and enjoy the water.",
+   "steps": [
+    {
+     "label": "Depart",
+     "text": "Meet the crew at the beach."
+    },
+    {
+     "label": "Explore",
+     "text": "Enjoy the planned island and swim stops."
+    },
+    {
+     "label": "Return",
+     "text": "Head back after a memorable morning."
+    }
+   ],
+   "price": "$75",
+   "priceNote": "per person · 3 hours",
+   "button": "Reserve a seat",
+   "option": "island",
+   "image": "https://images.unsplash.com/photo-1768190691654-09c492f220f4?auto=format&fit=crop&w=1600&q=85",
+   "alt": "A lush green island surrounded by clear turquoise water",
+   "imageRight": true,
+   "dark": true
+  }
+ ],
+ "packages": [
+  {
+   "title": "Half-day mix",
+   "text": "Jet ski, banana boat and kayak activities in rotation.",
+   "price": "$95",
+   "note": "per person · from 6 people"
+  },
+  {
+   "title": "Island & lunch",
+   "text": "Boat trip, beach lunch and a refreshing swim stop.",
+   "price": "$110",
+   "note": "per person · from 10 people"
+  },
+  {
+   "title": "Full beach day",
+   "text": "A full day of activities, lunch and a private shaded area.",
+   "price": "$165",
+   "note": "per person · from 20 people"
+  }
+ ],
+ "gallery": [
+  {
+   "image": "https://images.unsplash.com/photo-1642895688166-6e2234738d5f?auto=format&fit=crop&w=1600&q=85",
+   "alt": "Parasailing over the sea at golden hour",
+   "caption": "Parasailing at golden hour",
+   "note": "Sunset flights, every evening"
+  },
+  {
+   "image": "https://images.unsplash.com/photo-1714526393543-6fb24e5a68b7?auto=format&fit=crop&w=1400&q=85",
+   "alt": "A jet ski rider at sunset",
+   "caption": "Jet ski at sunset",
+   "note": "The last ride of the day"
+  },
+  {
+   "image": "https://images.unsplash.com/photo-1465310477141-6fb93167a273?auto=format&fit=crop&w=1400&q=85",
+   "alt": "A woman paddling a kayak in the middle of the sea",
+   "caption": "Sea kayaking",
+   "note": "Calm water, early start"
+  },
+  {
+   "image": "https://images.unsplash.com/photo-1604737637145-48cc31d160eb?auto=format&fit=crop&w=1400&q=85",
+   "alt": "A white and red boat on the sea, seen from above",
+   "caption": "From above",
+   "note": "Our boats on a summer morning"
+  },
+  {
+   "image": "https://images.unsplash.com/photo-1464476365993-fd990d712d0c?auto=format&fit=crop&w=1400&q=85",
+   "alt": "Jet skis pulled up on the beach",
+   "caption": "On the beach",
+   "note": "Ready for the next ride"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Do I need previous experience?",
+   "a": "Not for most guided activities. The crew will provide a briefing and explain the basics before you start. Some activities have specific age, swimming or licence requirements."
+  },
+  {
+   "q": "What should I bring?",
+   "a": "Bring swimwear, a towel, sun protection and a waterproof case for valuables. We recommend arriving a little before your scheduled activity."
+  },
+  {
+   "q": "What happens if the weather is bad?",
+   "a": "Sea and wind conditions are assessed before departure. If conditions are not suitable, the operator may adjust the activity or arrange a new time."
+  },
+  {
+   "q": "Can children join the activities?",
+   "a": "Minimum ages vary by activity. Please check the requirements table and confirm the details with the team before booking."
+  }
+ ],
+ "settings": {
+  "name": "Star Fish",
+  "tagline": "Boat trips. Endless memories.",
+  "currency": "$",
+  "email": "info@starfish.example",
+  "phone": "+1 (555) 014-2290",
+  "tel": "+15550142290",
+  "whatsapp": "15550142290",
+  "address": "Building or Dock Name\nPier 7, Harbour Walk\nMarina District, City 00000\nCountry",
+  "maps": "https://maps.google.com/?q=Pier+7+Harbour+Walk",
+  "privacy": "",
+  "terms": "",
+  "seo": "Star Fish — jet ski rides, island boat trips, sea kayaking and parasailing. Book your day on the water."
+ }
+}

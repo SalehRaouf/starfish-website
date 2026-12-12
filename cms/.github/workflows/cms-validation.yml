@@ -1,0 +1,22 @@
+name: Sea Bird CMS validation
+on:
+  push:
+    branches: [main, fix/supabase-persistence, feature/cms-unified-2026-11-18]
+  pull_request:
+    branches: [main, fix/supabase-persistence]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: node --check site/admin.js
+      - run: node --check server/server.mjs

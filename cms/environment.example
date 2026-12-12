@@ -1,0 +1,13 @@
+# Copy to private host environment settings. Never place under site/.
+PUBLIC_ORIGIN=https://your-starfish-domain.com
+HOST=127.0.0.1
+PORT=8080
+# Absolute persistent path outside the public directory:
+DATA_DIR=/var/lib/starfish
+# Required for Forgot password email. Use a verified Resend sender:
+RESEND_API_KEY=
+MAIL_FROM=
+# Required only for public enquiries saved into the CMS:
+TURNSTILE_SECRET=
+# Production MUST leave local mode disabled:
+LOCAL_DEVELOPMENT=0

@@ -1,0 +1,3 @@
+import {backup} from 'node:sqlite';import fs from 'node:fs';import path from 'node:path';import {db,dataDir} from './runtime.mjs';
+const target=path.resolve(process.argv[2]||'');if(!process.argv[2]||fs.existsSync(target)||target.startsWith(dataDir+path.sep))throw Error('Stop the web server first, then provide a new backup directory outside DATA_DIR.');
+fs.mkdirSync(target,{recursive:true,mode:0o700});if(db.dialect!=='sqlite')throw Error('Use pg_dump and a separate Supabase Storage export for remote backups.');await backup(db.raw,path.join(target,'cms.sqlite'));fs.cpSync(path.join(dataDir,'media'),path.join(target,'media'),{recursive:true});await db.close();console.log('Backup created. Keep it private: it contains accounts and customer enquiries.');

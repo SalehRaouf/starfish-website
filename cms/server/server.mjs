@@ -134,8 +134,12 @@ const server=http.createServer({maxHeaderSize:8192},async(req,res)=>{
   }
   if(pathname==='/api/enquiries'&&req.method==='POST'){
    if(await limited('enquiry:'+ip,10,900)||await limited('enquiry-global',100,900))return reply(429,{error:'Too many attempts. Please try again later or contact us on WhatsApp.'});
-   const v=jsonBody(await body(req,16384),req),fields={option:[1,40],date:[10,10],name:[2,100],phone:[5,50],email:[0,254],notes:[0,2000]};let payload={};
-   for(const [k,[min,max]]of Object.entries(fields)){const value=v[k]??'';if(typeof value!=='string'||value.trim().length<min||value.length>max)return reply(400,{error:'Please check '+k});payload[k]=value.trim()}
+   const v=jsonBody(await body(req,16384),req),fields={option:[1,40],date:[10,10],name:[2,100],phone:[5,50],email:[0,254],notes:[0,2000]},labels={option:'the experience',date:'the date',name:'your name',phone:'your phone number',email:'your email',notes:'your notes'};let payload={};
+   // Strip control characters (except line breaks in notes) so stored bookings stay clean text.
+   for(const [k,[min,max]]of Object.entries(fields)){const raw=v[k]??'';if(typeof raw!=='string')return reply(400,{error:'Please check '+labels[k]});const value=raw.replace(k==='notes'?/[\u0000-\u0009\u000B-\u001F\u007F]/g:/[\u0000-\u001F\u007F]/g,'').trim();if(value.length<min||value.length>max)return reply(400,{error:'Please check '+labels[k]});payload[k]=value}
+   const digits=payload.phone.replace(/\D/g,'');if(!/^[+\d\s().-]+$/.test(payload.phone)||digits.length<7||digits.length>15)return reply(400,{error:'Please enter a valid phone number'});
+   const day=Date.parse(payload.date+'T00:00:00Z'),today=Date.parse(new Date().toISOString().slice(0,10)+'T00:00:00Z');if(!(day>=today-86400000&&day<=today+730*86400000))return reply(400,{error:'Please choose a date from today up to two years ahead'});
+   if(((await db.prepare("SELECT COUNT(*) AS n FROM cms_enquiries WHERE status='New'").get())?.n||0)>=500)return reply(503,{error:'Online booking is busy right now. Please message us on WhatsApp.'});
    const guests=Number(v.guests);
    if(v.website||!/^\d{4}-\d{2}-\d{2}$/.test(payload.date)||Number.isNaN(Date.parse(payload.date))||(payload.email&&!/^\S+@[^\s@]+\.[^\s@]+$/.test(payload.email))||!/^[-a-f0-9]{36}$/.test(v.requestId||''))return reply(400,{error:'Please check the booking details'});
    const doc=JSON.parse((await db.prepare("SELECT payload FROM cms_state WHERE id='published'").get()).payload);
@@ -148,6 +152,7 @@ const server=http.createServer({maxHeaderSize:8192},async(req,res)=>{
    // The estimate is recalculated on the server from published prices, never trusted from the browser.
    const units=option.unit==='boat'?1:option.unit==='ski'?Math.ceil(guests/2):guests,total=option.unit==='boat'?option.price:option.price*units;
    Object.assign(payload,{experience:option.label,guests:String(guests),estimate:(doc.settings?.currency||'$')+total.toLocaleString('en-US')});
+   if(!(await db.prepare('SELECT 1 FROM cms_enquiries WHERE id=?').get(v.requestId))&&await limited('enquiry-phone:'+digits,3,86400))return reply(429,{error:'We already have your recent requests. Our team will contact you soon, or message us on WhatsApp.'});
    const id=v.requestId;(await db.prepare("INSERT OR IGNORE INTO cms_enquiries(id,payload,status,notes,created) VALUES(?,?,'New','',?)").run(id,JSON.stringify(payload),new Date().toISOString()));return reply(201,{ok:true,id});
   }
   if(pathname==='/api/content'&&req.method==='GET')return sendResponse(await handle(new Request(origin+pathname)),res);

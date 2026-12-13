@@ -99,13 +99,13 @@ try{
  await test('public booking is validated, priced on the server and logout revokes session',async()=>{
  assert.equal((await request('/api/enquiries',{method:'POST',data:{}})).status,400);
  const live=(await request('/api/content')).body,option=live.options.find(o=>o.unit==='ski');
- const ok={option:option.id,date:'2030-06-01',guests:'3',name:'Test Guest',phone:'+20 100 000 0000',email:'',notes:'',requestId:'11111111-1111-4111-8111-111111111111',estimate:'$1'};
+ const soon=new Date(Date.now()+20*86400000).toISOString().slice(0,10);const ok={option:option.id,date:soon,guests:'3',name:'Test Guest',phone:'+20 100 000 0000',email:'',notes:'',requestId:'11111111-1111-4111-8111-111111111111',estimate:'$1'};
  assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,option:'nope'}})).status,400);
  assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,guests:'99'}})).status,400);
- assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,website:'spam'}})).status,400);
+ assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,website:'spam'}})).status,400);assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,date:'2020-01-01'}})).status,400);assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,phone:'call me maybe'}})).status,400);
  assert.equal((await request('/api/enquiries',{method:'POST',data:ok})).status,201);
  assert.equal((await request('/api/enquiries',{method:'POST',data:ok})).status,201);
- const rows=(await request('/api/admin/enquiries',owner)).body.filter(x=>x.id===ok.requestId);assert.equal(rows.length,1);
+ const rows=(await request('/api/admin/enquiries',owner)).body.filter(x=>x.id===ok.requestId);assert.equal(rows.length,1);for(const n of [2,3])assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,requestId:'1111111'+n+'-1111-4111-8111-111111111111'}})).status,201);assert.equal((await request('/api/enquiries',{method:'POST',data:{...ok,requestId:'11111114-1111-4111-8111-111111111111'}})).status,429);
  assert.equal(rows[0].payload.estimate,live.settings.currency+(option.price*2).toLocaleString('en-US'));
  assert.equal((await request('/api/admin/enquiries',{...owner,method:'PUT',data:{id:ok.requestId,status:'Confirmed',notes:'ok'}})).status,200);
  assert.equal((await request('/api/auth/logout',{...owner,method:'POST'})).status,200);assert.equal((await request('/api/admin/content',owner)).status,401)});

@@ -17,13 +17,15 @@ Every section of the Star Fish homepage is editable, and sections can be hidden 
 | Gallery | Gallery photos and captions; the first photo is the large centre image. |
 | FAQs | Questions and answers. |
 | Media library | Upload photos and place them anywhere on the site. |
-| Bookings | Booking enquiries sent from the website pop-up, with status (New, Contacted, Confirmed, Completed, Cancelled), private notes, WhatsApp/call/email shortcuts and CSV export. |
+| Requests | Booking enquiries sent from the website pop-up, with status (New, Contacted, Confirmed, Completed, Cancelled), private notes, WhatsApp/call/email shortcuts and CSV export. |
 | Settings | Business name, slogan, currency, email, phones, WhatsApp number, address, Google Maps link, Privacy Policy and Terms text, search description. |
 | History, Users & access | Unchanged from the original CMS: publication history and restore, activity log, admin/editor/viewer roles, password setup and recovery. |
 
-## Bookings
+## Requests and payments
 
 The booking pop-up saves every enquiry into the dashboard. The estimated total is recalculated on the server from the published prices, so it cannot be changed by the visitor. Requests are rate-limited per visitor and protected by a hidden spam trap. If TURNSTILE_SECRET and TURNSTILE_SITE_KEY are set on the host, a Cloudflare Turnstile check is added automatically. Visitors can also send the same details on WhatsApp; those messages stay in WhatsApp.
+
+Admins and owners can attach a gateway-issued checkout URL to a request under **Payments** and share the saved link with the guest via WhatsApp. Set `PAYMENT_LINK_HOST` on the server to the exact HTTPS checkout hostname from the merchant account. Create the link for the agreed amount in the gateway dashboard. Confirm settlement there before marking a trip confirmed. Clearing the URL removes it from the CMS. Revoke any previously shared link in the gateway dashboard.
 
 ## Photos
 

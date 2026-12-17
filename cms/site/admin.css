@@ -95,3 +95,10 @@ nav .dot{background:#b1966f;color:#0f2243;border-radius:10px;padding:1px 7px;fon
 @media(max-width:1100px){.workspace>header{flex-wrap:wrap}.header-actions{width:100%;justify-content:flex-start;overflow-x:auto}}
 @media(max-width:720px){.savebar .actions{grid-template-columns:1fr 1fr 1.25fr}.savebar .actions>*{white-space:nowrap;font-size:12.5px}}
 @media(max-width:720px){#toast{left:12px;right:12px;bottom:128px;max-width:none}}
+
+/* Brand colours and sizing for the supplied full-colour logo. */
+aside, button.primary {background-color:#052d54}
+button.publish {background:#e5b54c;color:#052d54}
+aside nav button.active {border-left-color:#e5b54c}
+aside .brand img {width:132px;max-width:100%;height:auto;border-radius:6px}
+.login img, .overview-logo {max-width:100%;height:auto;object-fit:contain}

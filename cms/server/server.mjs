@@ -77,6 +77,26 @@ const server=http.createServer({maxHeaderSize:8192},async(req,res)=>{
    if(req.method!=='GET'&&req.headers['x-csrf-token']!==s.csrf)return reply(403,{error:'Invalid session token. Refresh and try again.'});
    if(await limited('admin:'+s.email,500,60))return reply(429,{error:'Too many requests'});
    const bytes=req.method==='GET'?undefined:await body(req,pathname.endsWith('/media')?11*1024*1024:900000);
+   if(pathname==='/api/admin/payment-link'&&req.method==='PUT'){
+    if(!['owner','admin'].includes(user.role))return reply(403,{error:'Administrator access required'});
+    const {id,link}=jsonBody(bytes,req);
+    if(typeof id!=='string'||typeof link!=='string'||link.length>2048)return reply(400,{error:'Invalid payment link'});
+    let checkout='';
+    if(link.trim()){
+     const host=process.env.PAYMENT_LINK_HOST?.trim().toLowerCase();
+     if(!host)return reply(409,{error:'Configure PAYMENT_LINK_HOST on the server first'});
+     let url;
+     try{url=new URL(link.trim())}catch{return reply(400,{error:'Enter a valid checkout URL'})}
+     if(url.protocol!=='https:'||url.host!==host||url.username||url.password)return reply(400,{error:'Use the configured payment gateway’s HTTPS checkout link'});
+     checkout=url.href;
+    }
+    const row=await db.prepare('SELECT payload FROM cms_enquiries WHERE id=?').get(id);
+    if(!row)return reply(404,{error:'Request no longer exists'});
+    const payload={...JSON.parse(row.payload),paymentLink:checkout};
+    const saved=await db.prepare('UPDATE cms_enquiries SET payload=? WHERE id=? AND payload=?').run(JSON.stringify(payload),id,row.payload);
+    if(!saved.changes)return reply(409,{error:'Request changed. Reopen Payments and try again'});
+    return reply(200,{ok:true});
+   }
    if(pathname==='/api/admin/recovery'&&req.method==='GET'){
     if(user.role!=='owner')return reply(403,{error:'Only the protected owner can review recovery requests'});
     const requests=await db.prepare("SELECT id,email,status,created,reviewed,reviewer FROM cms_recovery_requests WHERE status IN ('pending','processing') ORDER BY created DESC LIMIT 100").all();

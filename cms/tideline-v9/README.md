@@ -16,3 +16,17 @@ Tracking in the dashboard accepts public GA4 measurement and Meta Pixel IDs. The
 
 ## After approval and advance
 The existing worker expects D1 and object-storage bindings. A Render and Supabase deployment needs a Node host adapter, PostgreSQL schema and query changes, Supabase authentication, permission checks and storage wiring. Never expose review fixtures as production data. Test using isolated staging resources before connecting the final domain. Replace the placeholder email, confirm social links, media and translations, configure verified sender and inbox, validate file uploads on the server, verify HTTPS and redirects, backups and restores, Google Search Console and sitemap, and test access from an unauthenticated browser before handover.
+
+## Tracking extensions for review
+
+Tracking now includes separate fields for a Google Tag Manager web container ID and a Microsoft Clarity project ID. Open links lead to the provider consoles. They use the signed-in provider account and do not grant account access. The sample values are placeholders only.
+
+Only use a reviewed container. Configure its tags and consent controls to respect visitor choices and avoid duplicate direct integrations. GTM events are sf_page_view, sf_view_item, sf_whatsapp_click and sf_generate_lead. Each includes sf_path without query strings or form data. Review Clarity masking and sensitive routes with test data before production.
+
+Test live site requires a published worker with tracking enabled, HTTPS, a saved ID, an enabled service, a compatible browser and visitor permission. The new site tab reports script loading, failure or missing consent to the CMS in the same browser for up to 60 seconds. A loaded script does not prove account ownership or event ingestion. Verify events independently in the provider consoles. Both standalone HTML demos always have tracking disabled.
+
+## TrueCraft shared tracking dashboard
+
+The shared measurement.js, tracking-admin.js and tracking.css come from Original CMS. Keep the Star Fish adapters for this worker. TikTok Pixel and Snapchat Pixel are optional alongside GA4, GTM, Meta and Clarity. Each requires its own visitor permission. Review the event map in Tracking. Cookie consent is always required and the review builds never load provider scripts.
+
+For server-side enquiry events after approval, add GA4_MP_SECRET or META_CAPI_TOKEN with META_GRAPH_VERSION in the host secret store. For a Meta test also provide META_TEST_CODE. Enable the selected server option and the corresponding browser integration. Test saved server settings uses synthetic data and live service endpoints only when ENABLE_TRACKING is true. Confirm actual event delivery separately. No payment or purchase is created. The server requires matching public IDs and a consented browser identifier. Meta uses the request reference for deduplication. A successful GA4 server submission replaces the direct browser lead event. Avoid configuring duplicate events in GTM.

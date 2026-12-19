@@ -76,6 +76,13 @@ assert.deepEqual(await get('/api/tracking'),{});
 const pub=()=>worker.fetch(new Request('https://example.org/api/tracking'),{DB,ENABLE_TRACKING:'true'}).then(r=>r.json());
 assert.deepEqual(await pub(),{ga4:ids.ga4,meta:ids.meta});
 await get(trackPath,{...ids,metaOn:false},'PUT');
-assert.deepEqual(await pub(),{ga4:ids.ga4,meta:''});
+assert.deepEqual(await pub(),{ga4:ids.ga4});
+for(const invalid of [{gtm:'G-TEST123456'},{clarity:'<img>'},{gtmOn:true},{clarityOn:true}]){
+ assert.equal((await request(trackPath,invalid,'PUT')).status,400)
+}
+const extra={gtm:'GTM-EXAMPLE',clarity:'abc123def4'};
+await get(trackPath,{...extra,gtmOn:true,clarityOn:true},'PUT');
+assert.deepEqual(await pub(),extra);
+assert.deepEqual(await get('/api/tracking'),{});
 assert.ok((await request('/contact')).ok);
 console.log('Tracking access, invalid IDs, launch gate, opt-in settings and contact route passed');

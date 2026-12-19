@@ -39,7 +39,8 @@ for(const lang of ['en','ar']){
  vm.runInContext(read('tracking-admin.js'),ctx);
  await vm.runInContext('loadTracking()',ctx);
  const markup=vm.runInContext('trackingPanel()',ctx);
- for(const field of ['ga4','meta','ga4On','metaOn'])assert.ok(markup.includes('name="'+field+'"'));
+ for(const field of ['ga4','meta','gtm','clarity','ga4On','metaOn','gtmOn','clarityOn'])assert.ok(markup.includes('name="'+field+'"'));
+ for(const domain of ['tagmanager.google.com','analytics.google.com','clarity.microsoft.com','business.facebook.com'])assert.ok(markup.includes(domain));
  assert.ok(markup.includes(lang==='ar'?'فحص المعرّفات':'Check ID format'))
 }
 console.log('Dashboard controls present in English and Arabic.');

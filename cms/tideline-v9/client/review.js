@@ -34,7 +34,7 @@ window.fetch=async(input,options={})=>{
   if(sfOnline)return nativeFetch(input,{...options,cache:'no-store'});
   if(path==='/api/tracking')return reply({});
   if(method==='PUT'){
-   try{state.tracking=sfIdentifiers(data)}catch{return reply({error:'Check your IDs.'},400)}
+   try{state.tracking={...sfIdentifiers(data),serverGa4:false,serverMeta:false}}catch{return reply({error:'Check your IDs.'},400)}
    save()
   }
   return reply({...state.tracking,live:false})

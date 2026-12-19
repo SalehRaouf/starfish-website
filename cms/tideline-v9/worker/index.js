@@ -41,6 +41,12 @@ async function api(request,db,path,env){
   try{data=JSON.parse(raw)}catch{return reject('Invalid submission')}
   if(!data||typeof data!=='object')return reject('Invalid submission')
  }
+ if(path==='/api/admin/tracking/test'&&method==='POST'){
+  if(env.ENABLE_TRACKING!=='true')return reject('Preview mode',403);
+  const row=await stmt('SELECT settings FROM tracking_settings WHERE id=1').first();
+  const v=JSON.parse(row?.settings||'{}');
+  return json(await sendLead(env,new URL(request.url).origin+'/',{...sfIdentifiers(v),ga:'1234.1234567890',fbp:'fb.1.1234567890000.1234567890'},crypto.randomUUID(),v,true))
+ }
  if(path==='/api/tracking'||path==='/api/admin/tracking'){
   const live=env.ENABLE_TRACKING==='true';
   if(method!=='GET'&&!(admin&&method==='PUT'))return reject('Unsupported method',405);
@@ -48,13 +54,14 @@ async function api(request,db,path,env){
   let config;
   if(method==='PUT'){
    try{config=sfIdentifiers(data)}catch{return reject('Invalid measurement or pixel ID',400)}
+   config.serverGa4=data.serverGa4===true;config.serverMeta=data.serverMeta===true;
    await stmt('INSERT INTO tracking_settings(id,settings) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET settings=excluded.settings',JSON.stringify(config)).run();
   }else{
    const row=await stmt('SELECT settings FROM tracking_settings WHERE id=1').first();
-   config=sfIdentifiers(JSON.parse(row?.settings||'{}'))
+   const raw=JSON.parse(row?.settings||'{}');config={...sfIdentifiers(raw),serverGa4:raw.serverGa4===true,serverMeta:raw.serverMeta===true}
   }
-  if(admin)return json({...config,live});
-  return json({ga4:config.ga4On?config.ga4:'',meta:config.metaOn?config.meta:''})
+  if(admin)return json({...config,live,providers:leadStatus(env)});
+  return json(Object.fromEntries(Object.keys(sfTrackingFormats).filter(k=>config[k+'On']).map(k=>[k,config[k]])))
  }
  if(path==='/api/forms/bookingRequest'&&method==='POST'){
   const v=data.fields||{},channel=v.preferredContact;
@@ -83,7 +90,15 @@ async function api(request,db,path,env){
    }catch{payload.notification='Email failed'}
    await stmt('UPDATE enquiries SET payload=? WHERE id=?',JSON.stringify(payload),data.requestId).run()
   }
-  return json({ok:true},201)
+  let recorded={};
+  if(stored.meta.changes&&env.ENABLE_TRACKING==='true'&&data.tracking){
+   try{
+    const row=await stmt('SELECT settings FROM tracking_settings WHERE id=1').first();
+    const v=JSON.parse(row?.settings||'{}');
+    recorded=await sendLead(env,new URL(request.url).origin+'/',data.tracking,data.requestId,{...v,...sfIdentifiers(v)})
+   }catch{/* Keep the stored enquiry even when a provider is unavailable. */}
+  }
+  return json({ok:true,duplicate:!stored.meta.changes,gaRecorded:recorded.ga4==='accepted'},201)
  }
  if(path==='/api/admin/summary'){
   const row=await stmt("SELECT count(*) AS newEnquiries, count(CASE WHEN seen=0 THEN 1 END) AS unreadEnquiries FROM enquiries WHERE status='Open'").first();

@@ -769,3 +769,29 @@ body:has(dialog[open]){overflow:hidden}
 .sf-row .sf-arrows button:enabled:hover{background:#efbd5c;border-color:#efbd5c;color:#082e45}
 .sf-row .sf-arrows button:disabled{background:#dce8ec;color:#577080;border-color:#cedfe5;opacity:1;box-shadow:none}
 .sf-row .sf-arrows button:focus-visible{outline:3px solid #b6770d;outline-offset:3px}
+
+#guest-reviews{scroll-margin-top:100px}
+.gr-area{background:#f5f8f9;color:#082f48}
+.gr-top,.gr-brand,.gr-rating,.gr-controls,.gr-list header,.gr-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gr-top{justify-content:space-between;margin-bottom:26px}
+.gr-brand{font:500 16px Arial,sans-serif;gap:6px;margin-bottom:14px}
+.gr-brand img{height:19px;width:19px}
+.gr-rating{margin-top:12px;font-size:16px}
+.gr-rating b{font-size:24px}
+.gr-stars{display:inline-block;font:20px/1.4 Arial;letter-spacing:2px;background:linear-gradient(90deg,#c78914 var(--fill),#c9d3db var(--fill));background-clip:text;color:transparent}
+.gr-controls[hidden]{display:none}
+.gr-controls button{border-radius:50%;width:46px;height:46px;border:none;background:#082f48;color:white;font-size:22px;cursor:pointer}
+.gr-controls button:disabled{opacity:.38;cursor:default}
+[dir=rtl] .gr-controls button{transform:scaleX(-1)}
+.gr-list{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gr-list article{scroll-snap-align:start;min-width:0;overflow-wrap:anywhere;background:white;border:1px solid #dfe8eb;border-radius:20px;padding:26px}
+.gr-list article header{position:static;background:none;width:auto;height:auto;padding:0;box-shadow:none;color:inherit;margin-bottom:14px;font-weight:650}
+.gr-list header img,.gr-list header b{width:46px;height:46px;border-radius:50%;background:#e7f4f5;display:grid;place-items:center}
+.gr-list small{display:block;color:#526773;font-weight:400;margin-top:4px}
+.gr-list article p{line-height:1.75;color:#344f60;white-space:pre-line;max-height:12em;overflow:auto;font-size:16px}
+.gr-actions{margin-top:24px;gap:24px}
+.gr-actions>*{font-weight:650;color:#082f48;text-decoration:underline;text-underline-offset:5px}
+.gr-actions>*:last-child{background:#edbf60;padding:14px 22px;border-radius:32px;text-decoration:none}
+.gr-demo{display:block;padding:12px;background:#fff0be;margin-bottom:18px}
+@media(max-width:960px){.gr-list{grid-auto-columns:calc(50% - 9px)}}
+@media(max-width:640px){.gr-list{grid-auto-columns:100%}.gr-list article{padding:20px}}

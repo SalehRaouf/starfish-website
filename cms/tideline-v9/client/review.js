@@ -100,6 +100,15 @@ window.fetch=async(input,options={})=>{
  if(path==='/api/admin/summary')return reply({...f[path],newEnquiries:state.inbox.filter(x=>x.status==='Open').length});
  if(path==='/api/admin/notifications/ack')return reply({ok:true});
  if(path.startsWith('/api/availability/'))return reply({...f['/api/availability/experiences/coastal-cruise'],today:new Date().toISOString().slice(0,10)});
+ if(path==='/api/admin/sales/settings'){
+  const current=state.invoiceSettings||{...f[path],defaults:{...f[path].defaults,phone:state.live.settings.phone}};
+  if(method==='PUT'){
+   const {nextNumber=current.nextNumber,...fields}=data;
+   if(!Number.isSafeInteger(+nextNumber)||+nextNumber<current.nextNumber||!(+fields.vatRate>=0&&+fields.vatRate<=50))return reply({error:'Check VAT and invoice number.'},400);
+   state.invoiceSettings={...current,settings:{...current.settings,...fields},nextNumber:+nextNumber};save();
+  }
+  return reply(state.invoiceSettings||current)
+ }
  if(method==='GET'&&Object.hasOwn(f,path))return reply(f[path]);
 
  if(path==='/api/admin/sales/customers')return reply({customers:[]});

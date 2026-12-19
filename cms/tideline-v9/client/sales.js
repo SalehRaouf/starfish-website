@@ -111,8 +111,8 @@ function invoicesPanel(){const d=salesData.settings;if(!d)return '<div class="em
  <div class="card"><h2>Booking email</h2><p class="muted">Customers get their booking confirmation and invoice automatically, and you get an email for every new booking, payment and request.</p>
  <div class="fields"><label class="field"><span class="lbl">Booking email</span><input name="bookingEmail" type="email" maxlength="254" value="${esc(s.bookingEmail)}" placeholder="bookings@your-company.com"><small class="help-text">New bookings are sent here, and customers’ replies come here.</small></label>
  <div class="field"><label class="check-row"><input type="checkbox" name="notify" ${s.notify?'checked':''}> Email me every new booking, payment and request</label><label class="check-row"><input type="checkbox" name="remindBefore" ${s.remindBefore!==false?'checked':''}> Email customers a reminder the day before their trip</label><label class="check-row"><input type="checkbox" name="askReview" ${s.askReview!==false?'checked':''}> Ask customers for a review after their trip</label><label class="check-row"><input type="checkbox" name="sendFromBooking" ${s.sendFromBooking?'checked':''}> Send customer emails from this address</label><small class="help-text">Works when your domain is verified with the email service (ask your developer once). If not, emails are sent from ${esc(d.mail.from||'the website address')} with your company name, and replies still come to your booking email.</small><button type="button" data-test-email>Send a test email</button></div></div></div>
- <div class="card"><div class="inbox-row"><h2 style="margin:0">Invoice details</h2><a class="button" href="/api/admin/sales/invoice-preview" target="_blank" rel="noopener">Preview invoice ↗</a></div><p class="muted">Every confirmed payment gets an invoice with this information, your logo and a number that never repeats. Empty fields use the website settings.</p>
- <div class="fields">${f('companyName','Company name on invoices',`maxlength="160" placeholder="${esc(df.companyName)}"`,'For example your legal name, “Sea Bird Marine Services”.',true)}
+ <div class="card"><div class="inbox-row"><h2 style="margin:0">Invoice details</h2><button type="button" data-invoice-preview>Preview invoice ↗</button></div><p class="muted">Every confirmed payment gets an invoice with this information, your logo and a number that never repeats. Empty fields use the website settings.</p>
+ <div class="fields">${f('companyName','Company name on invoices',`maxlength="160" placeholder="${esc(df.companyName)}"`,'For example your legal name, “Star Fish Cruises”.',true)}
  <label class="field wide"><span class="lbl">Logo</span><span class="logo-pick"><img src="${esc(logoUrl)}" alt="" class="logo-thumb"><select name="logo">${logos.map(([v,l])=>`<option value="${esc(v)}" ${s.logo===v?'selected':''}>${esc(l)}</option>`).join('')}</select></span><small class="help-text">${svg?'Tip: upload a PNG or JPG version of your logo in the Media library. Some email apps (like Gmail) don’t show SVG logos, so emailed invoices then show your company name instead.':'Upload more logos in the Media library.'}</small></label>
  <label class="field wide"><span class="lbl">Address</span><textarea name="address" rows="2" maxlength="400" placeholder="${esc(df.address)}">${esc(s.address)}</textarea></label>
  ${f('phone','Phone',`maxlength="40" dir="ltr" placeholder="${esc(df.phone)}"`)}${f('email','Email (customers can reply to it)',`type="email" maxlength="254" placeholder="${esc(df.email)}"`)}${f('website','Website',`maxlength="200" placeholder="https://"`)}
@@ -161,3 +161,30 @@ function discountHints(){for(const c of MODEL.collections.filter(c=>c.sell?.mark
  const txt=!market?'No discount shown.':market>price&&price>0?`Shown as ${money(Math.round(market*10**(EXP[curNow()]??2)),curNow()).replace(/\.00$/,'')} crossed out, −${Math.round((1-price/market)*100)}% off.`:'Must be higher than the base price to show a discount.';const shown=window.I18N?I18N.t(txt):txt;if(h.textContent!==shown)h.textContent=shown;h.classList.toggle('warn',market>0&&!(market>price&&price>0))})}}
 new MutationObserver(()=>{if(tab&&MODEL?.collections.some(c=>c.label===tab&&c.sell?.marketPriceField))discountHints()}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('input',e=>{if(e.target.dataset?.path?.startsWith('collections|'))discountHints()});
+
+function sampleInvoice(v,defaults,ar){
+ const t=(en,arabic)=>ar?arabic:en,field=k=>esc(v[k]?.trim()||defaults[k]||'');
+ const rate=Number(v.vatRate)||0,net=Math.round(25000/(1+rate/100));
+ const amount=cents=>esc(v.currency)+' '+(cents/100).toFixed(2);
+ const row=(label,value)=>`<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #dee6ec"><span>${label}</span><strong dir="ltr">${value}</strong></div>`;
+ return `<div style="background:#fff4d4;padding:12px;border-radius:10px;margin-bottom:22px">${t('Sample only · No invoice issued or payment taken','مثال للمعاينة فقط · لم يتم إصدار فاتورة أو تحصيل مبلغ')}</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap"><img style="height:76px;max-width:145px;object-fit:contain" src="${field('logo')}" alt=""><div><h2 id="invoice-title" style="margin:0">${t('Invoice preview','معاينة الفاتورة')}</h2><b dir="ltr">${field('prefix')}${field('nextNumber')}</b> · ${new Date().toLocaleDateString(ar?'ar-AE':'en-GB')}</div></div>
+ <h3>${field('companyName')}</h3><div style="white-space:pre-line">${field('address')}</div>
+ <div>${[field('phone'),field('email'),field('website')].filter(Boolean).join(' · ')}</div>
+ ${v.taxNumber?row(field('taxLabel'),field('taxNumber')):''}${v.crNumber?row(field('crLabel'),field('crNumber')):''}
+ <h3>${t('Bill to · Sample guest','العميل · ضيف تجريبي')}</h3>
+ ${row(t('Island hopping × 2','جولة الجزر × ٢'),amount(25000))}
+ ${rate?row(t('Before VAT','قبل الضريبة'),amount(net))+row(t('Included VAT','الضريبة المشمولة')+' ('+rate+'%)',amount(25000-net)):''}
+ ${row(t('Total','الإجمالي'),amount(25000))}
+ <p style="white-space:pre-line">${field('footer')}</p>`
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-invoice-preview]');if(!button)return;
+ const form=button.form;if(!form.reportValidity())return;
+ const ar=I18N.lang==='ar',dialog=document.createElement('dialog');
+ dialog.setAttribute('aria-labelledby','invoice-title');dialog.dir=ar?'rtl':'ltr';
+ dialog.style.cssText='width:min(650px,94vw);max-height:90dvh;overflow:auto;overflow-wrap:anywhere;border:0;border-radius:20px;padding:clamp(16px,4vw,32px);color:#082f48;box-shadow:0 12px 70px #002b4955';
+ dialog.innerHTML=sampleInvoice(Object.fromEntries(new FormData(form)),salesData.settings.defaults,ar)+`<button type="button" class="primary">${ar?'إغلاق':'Close'}</button>`;
+ dialog.querySelector('button').onclick=()=>dialog.close();
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal()
+});

@@ -1,3 +1,5 @@
+import {reviewsService} from "./google-places.mjs";
+const googleReviews=reviewsService();
 import {createServer} from "node:http";
 import {timingSafeEqual} from "node:crypto";
 import {readFileSync} from "node:fs";
@@ -11,11 +13,13 @@ createServer((req,res)=>{
  res.setHeader("X-Frame-Options","DENY");
  res.setHeader("Referrer-Policy","no-referrer");
  if(req.url==="/healthz")return res.end("ok");
+ if(req.url.split("?")[0]==="/guest-reviews")return googleReviews(req,res,false);
  const auth=Buffer.from(req.headers.authorization||"");
  if(auth.length!==key.length||!timingSafeEqual(key,auth)){
   res.writeHead(401,{"WWW-Authenticate":'Basic realm="Star Fish CMS preview"'});
   return res.end("Sign in to preview Star Fish CMS.");
  }
+ if(req.url.split("?")[0]==="/manage-reviews")return googleReviews(req,res,true);
  if(req.url.split("?")[0]!=="/"){res.writeHead(404);return res.end()}
  res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});
  res.end(html)

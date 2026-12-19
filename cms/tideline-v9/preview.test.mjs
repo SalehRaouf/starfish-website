@@ -55,3 +55,43 @@ for(const lang of ['en','ar']){
  assert.equal(vm.runInContext("tcAvailability({live:true,providers:{ga4:true},ga4:'G-TEST12345',ga4On:true,serverGa4:true})",ctx),'');
 }
 console.log('Arabic and English event maps and server test states passed.');
+
+// A review can exercise gateway setup without ever calling the payment API.
+{
+ const admin=read('admin.js'), fixture=JSON.parse(read('review-data.json'))['/api/admin/payments/gateways'];
+ const saved=new Map(),result={focus(){}},events={};
+ assert.doesNotMatch(read('review.js'),/previewLocked/);
+ assert.match(read('review.js'),/window.sfGatewayPreview=true/);
+ const ctx=vm.createContext({
+  window:{sfGatewayPreview:true},location:{hash:''},esc:String,panel(){},
+  api:async(path,method)=>{assert.equal(path,'payments/gateways');assert.equal(method,undefined);return structuredClone(fixture)},
+  localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
+  document:{querySelector:()=>result,addEventListener:(k,fn)=>events[k]=fn}
+ });
+ const run=code=>vm.runInContext(code,ctx);
+ run(admin.slice(admin.indexOf('let payView='),admin.indexOf("document.addEventListener('submit',e=>{if(e.target.id!=='pg-form')")));
+ await run('loadPg()');
+ for(const g of fixture.gateways){
+  const key=JSON.stringify(g.key), gateway='pgData.gateways.find(item=>item.key==='+key+')';
+  const markup=run('pgSetup('+gateway+',"UAE")');
+  assert.match(markup,/value="test" checked/);
+  assert.match(markup,/data-pg-sample/);
+  assert.doesNotMatch(markup.split('id="pg-form"')[1].split('<\/form>')[0],/disabled/);
+  const inputs=g.fields.map(f=>({name:f.name,value:f.name==='region'?'uae':'',setAttribute(){},removeAttribute(){},focus(){}}));
+  ctx.form={dataset:{key:g.key},elements:{...Object.fromEntries(inputs.map(x=>[x.name,x])),mode:{value:'test'}},querySelector:()=>result,querySelectorAll:()=>inputs.filter(i=>i.name!=='region'),reset(){}};
+  await run('pgSubmit(form)');
+  assert.match(result.textContent,/required sample/);
+  for(const mode of ['test','live']){
+   ctx.form.elements.mode.value=mode;
+   events.click({target:{closest:()=>({form:ctx.form})}});
+   await run('pgSubmit(form)');
+   assert.match(result.textContent,/No gateway connected/);
+   await run('loadPg()');
+   assert.equal(run(gateway+'.mode'),mode);
+   assert.equal(run(gateway+'.live'),false);
+   assert.equal(saved.get('sf-pg-preview-v1-'+g.key),mode);
+  }
+ }
+ assert.equal(saved.size,fixture.gateways.length);
+ console.log('Preview gateway inputs, required fields, sample fill, both modes and no secret persistence passed for',saved.size,'gateways.');
+}

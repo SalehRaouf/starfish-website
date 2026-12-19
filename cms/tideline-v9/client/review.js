@@ -105,7 +105,7 @@ window.fetch=async(input,options={})=>{
  if(path==='/api/admin/sales/customers')return reply({customers:[]});
  return reply({error:'This operation requires the deployed CMS server.'},403)
 };
-new MutationObserver(()=>{const form=document.getElementById('pg-form');if(form&&!form.dataset.previewLocked){form.dataset.previewLocked='1';for(const input of form.elements)input.disabled=true;const note=document.createElement('p');note.textContent='Preview only. Enter merchant credentials in the deployed CMS.';form.prepend(note)}}).observe(document.documentElement,{childList:true,subtree:true});
+window.sfGatewayPreview=true;
 document.addEventListener('submit',async event=>{
  const form=event.target.closest('form[data-checkout]');if(!form)return;
  event.preventDefault();event.stopImmediatePropagation();const status=form.querySelector('.form-status')||document.querySelector('.checkout .order-box .form-status');

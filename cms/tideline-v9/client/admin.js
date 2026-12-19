@@ -537,10 +537,58 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='pay-link-form')re
 let payView=location.hash==='#carts'?'carts':'orders',pgData=null,pgCountry='',pgOpen=null,pgResult=null,pgShow={};
 const PG_COUNTRIES=['Egypt','UAE','KSA','Kuwait','Qatar','Bahrain','Oman','Jordan','International'];
 const PG_HOOK_MANUAL={stripe:'In Stripe: Developers → Webhooks → Add endpoint. Choose the events checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed and checkout.session.expired, then paste the signing secret above.',myfatoorah:'In MyFatoorah: Integration Settings → Webhook Settings → enable and paste this URL.',ngenius:'In N-Genius: Settings → Integrations → Webhooks → add this URL for payment events.'};
-async function loadPg(){pgData=await api('payments/gateways')}
+const pgPreview=window.sfGatewayPreview===true;
+const pgStorageKey=key=>'sf-pg-preview-v1-'+key;
+async function loadPg(){
+ pgData=await api('payments/gateways');
+ if(!pgPreview)return;
+ for(const g of pgData.gateways){
+  const mode=localStorage.getItem(pgStorageKey(g.key));
+  g.mode=mode==='live'?'live':'test';
+  g.source=['live','test'].includes(mode)?'preview':null;
+  g.live=g.enabled=false;
+  g.test=null;
+ }
+}
+function pgPreviewCheck(form,g){
+ const out=form.querySelector('[data-pg-feedback]');
+ const missing=g.fields.filter(f=>f.required&&!form.elements[f.name]?.value.trim());
+ for(const f of g.fields)form.elements[f.name]?.setAttribute('aria-invalid',String(missing.includes(f)));
+ if(missing.length){
+  out.textContent='Complete the required sample fields: '+missing.map(f=>f.label).join(', ');
+  form.elements[missing[0].name]?.focus();
+  return
+ }
+ const mode=form.elements.mode.value==='live'?'live':'test';
+ try{localStorage.setItem(pgStorageKey(g.key),mode)}
+ catch{out.textContent='Browser storage is unavailable. Nothing saved.';return}
+ g.mode=mode;g.source='preview';pgShow={};
+ form.reset();panel();
+ const result=document.querySelector('[data-pg-feedback]');
+ result.textContent='Required fields complete. Preview saved in this browser. No credentials saved or verified. No gateway connected.';
+ result.focus()
+}
+document.addEventListener('click',e=>{
+ const sample=e.target.closest('[data-pg-sample]');
+ if(!pgPreview||!sample)return;
+ const form=sample.form;
+ for(const input of form.querySelectorAll('.pg-input input')){
+  input.value=input.name==='integrationIds'?'12345':'demo_'+form.elements.mode.value+'_'+input.name;
+  input.removeAttribute('aria-invalid')
+ }
+ form.querySelector('[data-pg-feedback]').textContent='Sample values filled. Run the preview check below.'
+});
+document.addEventListener('change',e=>{
+ const form=e.target.closest('#pg-form');
+ if(!pgPreview||!form||e.target.name!=='mode')return;
+ for(const input of form.querySelectorAll('.pg-input input')){
+  input.value='';input.removeAttribute('aria-invalid')
+ }
+ form.querySelector('[data-pg-feedback]').textContent='Mode changed. Enter sample values for this mode.'
+});
 function pgField(g,f){const saved=g.saved[f.name],err=pgResult?.key===g.key&&pgResult.fields?.includes(f.name),id='pg-'+g.key+'-'+f.name;
  if(f.type==='select')return `<label class="field ${err?'pg-err':''}"><span class="lbl">${esc(f.label)}${f.required?' <span class="req">*</span>':''}</span><select id="${id}" name="${esc(f.name)}">${f.options.map(([v,l])=>`<option value="${esc(v)}" ${(saved||f.options[0][0])===v?'selected':''}>${esc(l)}</option>`).join('')}</select>${f.help?`<small class="help-text">${esc(f.help)}</small>`:''}</label>`;
- const show=pgShow[id];return `<label class="field wide ${err?'pg-err':''}"><span class="lbl">${esc(f.label)}${f.required?' <span class="req">*</span>':''}${saved?' <span class="saved-tag">Saved</span>':''}</span><span class="pg-input"><input id="${id}" name="${esc(f.name)}" type="${f.secret&&!show?'password':'text'}" autocomplete="off" spellcheck="false" autocapitalize="off" ${err?'aria-invalid="true"':''} placeholder="${esc(f.secret&&saved?saved+' — leave empty to keep':(!f.secret&&saved?'':f.placeholder))}" value="${f.secret?'':esc(saved||'')}">${f.secret?`<button type="button" class="ghost" data-pg-show="${id}" aria-label="${show?'Hide':'Show'} ${esc(f.label)}">${show?'Hide':'Show'}</button>`:''}</span>${f.help?`<small class="help-text">${esc(f.help)}</small>`:''}</label>`}
+ const show=pgShow[id],ph=pgPreview&&g.mode==='test'?(f.placeholder||'').replace(/live/gi,'test'):f.placeholder;return `<label class="field wide ${err?'pg-err':''}"><span class="lbl">${esc(f.label)}${f.required?' <span class="req">*</span>':''}${saved?' <span class="saved-tag">Saved</span>':''}</span><span class="pg-input"><input id="${id}" name="${esc(f.name)}" type="${f.secret&&!show?'password':'text'}" autocomplete="off" spellcheck="false" autocapitalize="off" ${err?'aria-invalid="true"':''} placeholder="${esc(f.secret&&saved?saved+' — leave empty to keep':(!f.secret&&saved?'':ph))}" data-ph="${esc(f.placeholder||'')}" value="${f.secret?'':esc(saved||'')}">${f.secret?`<button type="button" class="ghost" data-pg-show="${id}" aria-label="${show?'Hide':'Show'} ${esc(f.label)}">${show?'Hide':'Show'}</button>`:''}</span>${f.help?`<small class="help-text">${esc(f.help)}</small>`:''}</label>`}
 // Gateway setup is a box with steps: country → gateway → currency check → live keys → test.
 let pgWiz=null;
 const PG_REGION={paymob:{Egypt:'eg',UAE:'uae',KSA:'ksa',Oman:'oman'},geidea:{Egypt:'eg',KSA:'ksa',UAE:'uae'},myfatoorah:{Kuwait:'kw',UAE:'kw',Bahrain:'kw',Jordan:'kw',Oman:'kw',KSA:'sa',Qatar:'qa',Egypt:'eg'},ngenius:{KSA:'ksa'}};
@@ -556,9 +604,11 @@ function pgCurrencyStep(g,country){const cur=pgData.currency,list=pgCurrencies(g
 function pgSetup(g,country){const r=pgResult?.key===g.key?pgResult:g.test?{ok:g.test.ok,message:g.test.message,advice:g.test.advice,old:true,at:g.test.at}:null,region=pgRegion(g,country);
  return `<div class="pg-keys" id="pg-setup-${g.key}">${g.source==='server'?`<p class="notice">${esc(g.name)} keys are set in the server settings. Test them here, or save new keys to replace them.</p>`:''}${g.unreadable?`<p class="notice bad">The saved keys can’t be read (the server’s encryption key changed). Paste the keys again.</p>`:''}
  <p class="muted"><strong>Where to find the keys:</strong> ${esc(g.where)} <a href="${esc(g.docs)}" target="_blank" rel="noopener">Open ${esc(g.name)} ↗</a></p>
- <form id="pg-form" data-key="${g.key}" autocomplete="off" novalidate><fieldset class="pg-mode"><legend>Which keys are you adding?</legend><label><input type="radio" name="mode" value="live" ${g.mode!=='test'?'checked':''}> <span><strong>Live keys</strong><small>Real payments from your customers.</small></span></label><label><input type="radio" name="mode" value="test" ${g.mode==='test'?'checked':''}> <span><strong>Test keys</strong><small>Try the checkout with test cards. No real money is taken.</small></span></label></fieldset>
+ <form id="pg-form" data-key="${g.key}" autocomplete="off" novalidate>
+ ${pgPreview?`<p class="notice">Preview only. Use fictional values. Both modes simulate setup. Never enter real credentials.</p>`:''}<fieldset class="pg-mode"><legend>Which keys are you adding?</legend><label><input type="radio" name="mode" value="live" ${g.mode!=='test'?'checked':''}> <span><strong>Live keys</strong><small>${pgPreview?'Preview live settings only.':'Real payments from your customers.'}</small></span></label><label><input type="radio" name="mode" value="test" ${g.mode==='test'?'checked':''}> <span><strong>Test keys</strong><small>${pgPreview?'Preview sandbox settings only.':'Try the checkout with test cards. No real money is taken.'}</small></span></label></fieldset>
  <div class="fields">${g.fields.map(f=>f.name==='region'?`<input type="hidden" name="region" value="${esc(region)}">`:pgField(g,f)).join('')}</div>
- <div class="actions"><button class="primary" type="submit">Save &amp; test</button>${g.source==='dashboard'?`<button type="button" class="danger" data-pg-disconnect="${g.key}">Disconnect</button>`:''}</div></form>
+ ${pgPreview?`<div class="actions"><button type="button" class="ghost" data-pg-sample>Fill sample values</button></div><p role="status" tabindex="-1" data-pg-feedback></p>`:''}
+ <div class="actions"><button class="primary" type="submit">${pgPreview?'Save &amp; check preview':'Save &amp; test'}</button>${g.source==='preview'?'<button type="button" class="danger" data-pg-disconnect="'+g.key+'">Remove preview</button>':''}${g.source==='dashboard'?`<button type="button" class="danger" data-pg-disconnect="${g.key}">Disconnect</button>`:''}</div></form>
  ${r?`<div class="pg-result ${r.ok?'ok':'bad'}" role="${r.ok?'status':'alert'}" tabindex="-1"><strong>${r.ok?'✓ Confirmed — '+esc(g.name)+' is connected':'✕ Not connected'}</strong><p>${esc(r.message||'')}</p>${!r.ok&&r.advice?`<p class="advice">${esc(r.advice)}</p><a class="button" href="${esc(g.support)}" target="_blank" rel="noopener">Contact ${esc(g.name)} support ↗</a>`:''}${r.old&&r.at?`<small class="muted">Last tested ${new Date(r.at).toLocaleString(uiLocale())}</small>`:''}
   ${r.ok&&g.usable?`<label class="switch"><input type="checkbox" data-pg-enable="${g.key}" ${g.enabled?'checked':''}> <span>Use ${esc(g.name)} for online payments</span></label>`:''}</div>`:''}
  ${g.webhook?`<details class="gw-url"><summary>Payment notification URL (advanced)</summary><code>${esc(g.webhook)}</code><button type="button" data-copy="${esc(g.webhook)}">Copy</button><small class="muted">${esc(PG_HOOK_MANUAL[g.key]||'Sent to '+g.name+' automatically with each payment. Nothing to set up.')}</small></details>`:''}</div>`}
@@ -573,10 +623,10 @@ function pgPanel(){if(!pgData)return '<div class="empty">Loading gateways…</di
  return `${pgData.encryption?'':`<div class="card attention"><strong>Gateway keys can’t be saved yet.</strong> ${esc(pgData.encryptionHelp)}</div>`}
  <div class="card pg-intro"><div class="pg-intro-head"><h2>Your payment gateways</h2><button type="button" class="primary" data-pg-new>+ Add payment gateway</button></div>
  <p class="muted">Website currency: <strong>${esc(pgData.currency)}</strong> <button type="button" class="linkish" data-pay-view="invoices">Change</button></p><p class="cur-note">Make sure every payment gateway you use supports your website currency (${esc(pgData.currency)}). A gateway that doesn’t is marked below and can charge in its own currency at your exchange rate.</p><p class="muted">Customers don’t choose a gateway: they pay with the main one (card, Apple Pay, Google Pay or a wallet on its secure page). If it can’t open a payment page, the next one is used automatically.</p>
- ${mine.length?`<ul class="pg-mine">${mine.map(g=>{const [cls,label]=pgStatus(g),main=live[0]?.key===g.key,conv=g.fx&&!g.currencyOk;return `<li><div><strong>${esc(g.name)}</strong>${main?' <span class="badge pay-paid">Main</span>':''} <span class="pg-pill ${cls}">${esc(label)}</span><small class="muted">${esc(g.methods)}${conv?` · charges in ${esc(g.fx.currency)} at 1 ${esc(pgData.currency)} = ${esc(g.fx.rate)} ${esc(g.fx.currency)}`:''}</small></div><span class="pg-move">${g.live&&!main?`<button type="button" data-pg-main="${g.key}">Make main</button>`:''}<button type="button" class="ghost" data-pg-open="${g.key}">Manage</button></span></li>`}).join('')}</ul>`:`<p class="notice">No payment gateway yet, so customers send booking requests instead of paying online. Press <strong>Add payment gateway</strong> to connect yours.</p>`}</div>
+ ${mine.length?`<ul class="pg-mine">${mine.map(g=>{const [cls,label]=pgStatus(g),main=live[0]?.key===g.key,conv=g.fx&&!g.currencyOk;return `<li><div><strong>${esc(g.name)}</strong>${main?' <span class="badge pay-paid">Main</span>':''} <span class="pg-pill ${cls}">${esc(label)}</span><small class="muted">${esc(g.methods)}${conv?` · charges in ${esc(g.fx.currency)} at 1 ${esc(pgData.currency)} = ${esc(g.fx.rate)} ${esc(g.fx.currency)}`:''}</small></div><span class="pg-move">${g.live&&!main?`<button type="button" data-pg-main="${g.key}">Make main</button>`:''}<button type="button" class="ghost" data-pg-open="${g.key}">Manage</button></span></li>`}).join('')}</ul>`:`<p class="notice">No payment gateway yet, so customers send booking requests instead of paying online. Press <strong>Add payment gateway</strong> ${pgPreview?'to preview setup.':'to connect yours.'}</p>`}</div>
  ${pgWiz?pgWizard():''}`}
-const pgStatus=g=>g.live&&g.mode==='test'?['test','Test mode']:g.live?['ok','Live']:g.test&&!g.test.ok?['bad','Needs attention']:!g.usable?['muted','Currency not set']:g.test?.ok?['idle','Connected · off']:g.source==='server'?['idle','Keys on server']:g.source?['idle','Not tested']:['none','Not set up'];
-async function pgSubmit(form){const key=form.dataset.key,g=pgData.gateways.find(x=>x.key===key),fields={};for(const f of g.fields){const el=form.elements[f.name];if(!el)continue;fields[f.name]=el.value.trim()}
+const pgStatus=g=>g.source==='preview'?['idle',g.mode==='live'?'Live preview · offline':'Test preview · offline']:g.live&&g.mode==='test'?['test','Test mode']:g.live?['ok','Live']:g.test&&!g.test.ok?['bad','Needs attention']:!g.usable?['muted','Currency not set']:g.test?.ok?['idle','Connected · off']:g.source==='server'?['idle','Keys on server']:g.source?['idle','Not tested']:['none','Not set up'];
+async function pgSubmit(form){const key=form.dataset.key,g=pgData.gateways.find(x=>x.key===key),fields={};if(pgPreview)return pgPreviewCheck(form,g);for(const f of g.fields){const el=form.elements[f.name];if(!el)continue;fields[f.name]=el.value.trim()}
  const mode=form.elements.mode?.value||'live';const b=form.querySelector('[type=submit]');b.disabled=true;b.textContent='Testing with '+g.name+'…';
  try{const r=await api('payments/gateways/test','POST',{key,mode,fields});pgResult={key,...r};pgShow={}}catch(err){pgResult={key,ok:false,message:err.message,advice:'',fields:err.fields||[]}}
  await loadPg().catch(()=>{});panel();document.querySelector('.pg-result')?.scrollIntoView({block:'nearest'});document.querySelector('.pg-result')?.focus?.();
@@ -592,15 +642,21 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-pay-
  if(b.dataset.pgStep){pgWiz={...pgWiz,stage:b.dataset.pgStep,...(b.dataset.pgStep==='country'?{key:null}:{}),curDone:false};panel();return}
  if(b.dataset.pgOpen){const g=pgData.gateways.find(x=>x.key===b.dataset.pgOpen);pgWiz={country:'UAE',key:g.key,stage:'',curDone:true};pgResult=null;pgShow={};panel();focusWiz();return}
  if(b.dataset.pgClose!==undefined){pgWiz=null;pgResult=null;panel();return}
- if(b.dataset.pgShow){const input=document.getElementById(b.dataset.pgShow);pgShow[b.dataset.pgShow]=input.type==='password';input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?'Show':'Hide';return}
+ if(b.dataset.pgShow){const input=document.getElementById(b.dataset.pgShow);pgShow[b.dataset.pgShow]=input.type==='password';input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?'Show':'Hide';b.setAttribute('aria-label',b.textContent+' '+input.name);return}
  if(b.dataset.pgCurSave){const key=b.dataset.pgCurSave,choice=document.querySelector('[name=pgcur]:checked')?.value;try{
+  if(pgPreview){
+   const rate=Number(document.getElementById('pg-fx-rate')?.value);
+   if(choice!=='switch'&&!(rate>0&&Number.isFinite(rate))){toast('Enter a positive exchange rate.','error');return}
+   pgWiz={...pgWiz,curDone:true};panel();toast('Currency step previewed. Website prices are unchanged.');return
+  }
   if(choice==='switch'){const c=document.getElementById('pg-new-cur').value;if(!confirm('Change the website currency to '+c+'? Prices are not converted.'))return;await api('sales/settings','PUT',{currency:c});toast('Website currency is now '+c+'.')}
   else{const rate=Number(document.getElementById('pg-fx-rate').value),c=document.getElementById('pg-fx-cur').value;if(!(rate>0)){document.getElementById('pg-fx-rate').classList.add('invalid');toast('Enter the exchange rate, e.g. 1 '+pgData.currency+' = 50 '+c,'error');return}
    const fx={...(salesData.settings?.settings?.fx||{}),[key]:{currency:c,rate}};await api('sales/settings','PUT',{fx});toast('Customers will be charged in '+c+'.')}
   await Promise.all([loadPg(),loadSales('invoices')]);pgWiz={...pgWiz,curDone:true};panel()}catch(err){toast(err.message,'error')}return}
  if(b.dataset.pgMain){const live=pgData.gateways.filter(g=>g.live).sort((a,c)=>a.position-c.position).map(g=>g.key);const keys=[b.dataset.pgMain,...live.filter(k=>k!==b.dataset.pgMain)];
   try{await api('payments/gateways/order','POST',{keys});await loadPg();panel();toast('Main gateway changed.')}catch(err){toast(err.message,'error')}return}
- if(b.dataset.pgDisconnect){const g=pgData.gateways.find(x=>x.key===b.dataset.pgDisconnect);if(!confirm('Disconnect '+g.name+'? Its saved keys are deleted and customers can no longer pay with it.'))return;try{await api('payments/gateways','DELETE',{key:g.key});pgResult=null;pgWiz=null;await loadPg();panel();toast(g.name+' disconnected.')}catch(err){toast(err.message,'error')}}});
+ if(b.dataset.pgDisconnect){const g=pgData.gateways.find(x=>x.key===b.dataset.pgDisconnect);if(pgPreview){if(!confirm('Remove the saved '+g.name+' preview?'))return;localStorage.removeItem(pgStorageKey(g.key));pgResult=pgWiz=null;pgShow={};await loadPg();panel();return}
+ if(!confirm('Disconnect '+g.name+'? Its saved keys are deleted and customers can no longer pay with it.'))return;try{await api('payments/gateways','DELETE',{key:g.key});pgResult=null;pgWiz=null;await loadPg();panel();toast(g.name+' disconnected.')}catch(err){toast(err.message,'error')}}});
 document.addEventListener('change',e=>{if(e.target.id==='pg-fx-cur'){const s=document.querySelector('[data-fx-cur]');if(s)s.textContent=e.target.value}});
 
 // Money in stat boxes: the currency code small, the total large, always inside the box; one line per currency when several were used.

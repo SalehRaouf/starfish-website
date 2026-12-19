@@ -211,7 +211,7 @@ body:has(dialog[open]){overflow:hidden}
 .sf-gallery-open{border:1px solid #a8bcc3;padding:12px 18px;border-radius:30px;font-size:14px;white-space:nowrap;color:#042f3d}
 .sf-coast button,.company-photos button{border:0;padding:0;cursor:zoom-in;overflow:hidden;border-radius:16px}
 .sf-coast button span{display:grid;place-items:center;position:absolute;right:14px;bottom:14px;border-radius:50%;color:#fff;background:#001a2677;width:38px;height:38px}
-.video-toggle{position:absolute;z-index:4;inset-inline-end:5%;bottom:24%;background:#002432cc;color:white;border:1px solid #fff8;padding:10px 16px;border-radius:50px}
+
 .marine-slide video{object-fit:cover;width:100%;height:100%}
 .sf-about-page>header{position:relative;isolation:isolate;background:#052f3f;color:white;min-height:52vh;display:flex;align-items:end;padding:175px 0 60px}
 .sf-about-page>header img,.sf-about-page>header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -758,3 +758,14 @@ body:has(dialog[open]){overflow:hidden}
 #sf-permissions button{border-radius:24px;border:0;background:#093652;color:white;padding:12px 20px;cursor:pointer}
 .foot .sf-privacy{display:block;background:transparent;color:white;border:0;text-decoration:underline;margin:12px auto;cursor:pointer}
 @media(min-width:901px) and (max-width:1150px){.top .menu{gap:14px;font-size:14px}.top .top-inner{gap:12px}.top #top-cta{padding-inline:15px}}
+
+/* Passive banner position and high contrast trip navigation */
+.marine-hero .slide-controls{gap:7px;pointer-events:none}
+.marine-hero .slide-controls span{width:8px;height:8px;border-radius:8px;background:#fff9;box-shadow:0 1px 4px #062d4555}
+.marine-hero .slide-controls .active{width:25px;background:#efbd5c}
+.marine-hero video.slide-photo{pointer-events:none}
+.sf-row .sf-arrows{flex:none;gap:9px}
+.sf-row .sf-arrows button{width:46px;height:46px;background:#083954;color:#fff;border-color:#083954;box-shadow:0 3px 9px #052d541f;transition:background .18s,color .18s}
+.sf-row .sf-arrows button:enabled:hover{background:#efbd5c;border-color:#efbd5c;color:#082e45}
+.sf-row .sf-arrows button:disabled{background:#dce8ec;color:#577080;border-color:#cedfe5;opacity:1;box-shadow:none}
+.sf-row .sf-arrows button:focus-visible{outline:3px solid #b6770d;outline-offset:3px}

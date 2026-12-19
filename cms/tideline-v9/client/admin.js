@@ -10,14 +10,15 @@ if(location.hash==='#about')tab='About us';if(location.hash==='#home')tab='Home 
 function syncRows(){
  document.querySelectorAll('details[data-key^="collections|recommendationRows|"]').forEach(el=>{
   const r=getPath(el.dataset.key);if(!r)return;
-  const count=doc.collections.experiences.filter(x=>x.published!==false&&(r.allTrips||r.products.includes(x.id))).length;
+  const count=doc.collections.experiences.filter(x=>x.published!==false&&(r.allTrips||r.products?.includes(x.id))).length;
   const refs=el.querySelector('.refs'),select=el.querySelector('[data-path$="|layout"]');
   if(!refs||!select)return;
-  refs.hidden=r.allTrips;select.disabled=count<8;
+  refs.hidden=!!r.allTrips;select.disabled=count<8;
   select.closest('label').hidden=count<8;
   let hint=el.querySelector('.sf-mode');
   if(!hint){hint=document.createElement('div');hint.className='sf-mode';select.closest('label').before(hint)}
-  hint.textContent=count+' published · '+(count===0?'No trips to display':count<=4?'Single row, no arrows':count<8?'Carousel · Grid available from 8 trips':r.layout==='grid'?'All trips visible':'Carousel');
+  hint.setAttribute('role','status');
+  hint.textContent=count+' published · '+(count===0?'No trips to display':count<=4?'Single row, no arrows':count<8?'Carousel with arrows · Grid available from 8 trips':r.layout==='grid'?'Grid · Four per row on desktop':'Carousel with arrows');
  })
 }
 let lang='',formFilter='',statusFilter='',inboxSort='received',collectionSearch={},justAdded=null;

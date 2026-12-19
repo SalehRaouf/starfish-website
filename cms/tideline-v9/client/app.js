@@ -727,7 +727,7 @@ function timeCard(tm,c,item){
 function rowHtml(r,products,id){
  const slider=products.length>4&&(products.length<8||r.layout!=='grid');
  return `<section class="sf-section sf-row" id="${esc(id)}"><div class="wrap">
- <div class="sf-heading"><div>${heading(r)}</div>${slider?`<div class="sf-arrows"><button data-scroll="-1" aria-label="${ml('Previous trips','الرحلات السابقة')}" disabled>${chevron}</button><button data-scroll="1" aria-label="${ml('Next trips','الرحلات التالية')}">${chevron}</button></div>`:''}</div>
+ <div class="sf-heading"><div>${heading(r)}</div>${slider?`<div class="sf-arrows"><button type="button" data-scroll="-1" aria-label="${ml('Previous trips','الرحلات السابقة')}" disabled>${chevron}</button><button type="button" data-scroll="1" aria-label="${ml('Next trips','الرحلات التالية')}">${chevron}</button></div>`:''}</div>
  <div class="sf-cards${slider?' slides':''}" ${slider?'tabindex="0"':''}>${products.map(tripCard).join('')}</div></div></section>`
 }
 function heading(d){return `${d.eyebrow?`<span class="sf-label">${esc(d.eyebrow)}</span>`:''}<h2>${esc(d.title)}</h2>${d.intro?`<p>${esc(d.intro)}</p>`:''}`}
@@ -758,7 +758,8 @@ addEventListener('resize',()=>$$('.sf-cards.slides').forEach(syncArrows));
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-scroll]');
  if(btn){
-  const track=btn.closest('section').querySelector('.sf-cards'),step=track.children[1].offsetLeft-track.children[0].offsetLeft;
+  const track=btn.closest('section').querySelector('.sf-cards'),step=track.children[1].getBoundingClientRect().left-track.children[0].getBoundingClientRect().left;
+  if(!step)return;
   track.scrollBy({left:step*Number(btn.dataset.scroll)*Math.max(1,Math.round(track.clientWidth/Math.abs(step))),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  }
  if(e.target.closest('[data-reset-trips]')){
@@ -826,19 +827,10 @@ function coast(d){
 }
 function heroMedia(v,i){
  if(v.mediaType==='video'&&v.video){
-  return `<video class="slide-photo" playsinline muted loop preload="metadata" poster="${esc(v.image)}" src="${esc(v.video)}"></video><button type="button" class="video-toggle">${ml('Play video','تشغيل الفيديو')}</button>`
+  return `<video class="slide-photo" playsinline muted disablepictureinpicture disableremoteplayback preload="metadata" poster="${esc(v.image)}" src="${esc(v.video)}"></video>`
  }
  return img(v.image,v.imageAlt||v.title,'slide-photo',i===0)
 }
-function syncVideo(){
- $$('.marine-slide video').forEach(v=>{
-  const b=v.nextElementSibling;
-  v.onplay=()=>b.textContent=ml('Pause video','إيقاف الفيديو');v.onpause=()=>b.textContent=ml('Play video','تشغيل الفيديو');
-  b.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};
-  if(v.closest('article').hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)v.pause();else v.play().catch(()=>{})
- })
-}
-
 // Sections in the order the client chose in the dashboard (the hero stays first).
 const secs=p=>{const o=(C.order||{})[p.key]||[];return [...p.sections].sort((a,b)=>{const i=o.indexOf(a.key),j=o.indexOf(b.key);return (i<0?1e3+p.sections.indexOf(a):i)-(j<0?1e3+p.sections.indexOf(b):j)})};
 function chrome(){const set=C.settings;document.documentElement.lang=lang;document.documentElement.dir=C.dir||'ltr';
@@ -896,7 +888,7 @@ function route(){flushCheckout();
  else html=notFound();
  const main=$('#main');const wasHome=main.dataset.view==='home';main.dataset.view=isHome?'home':'page';document.body.classList.toggle('on-page',!isHome);
  if(!(isHome&&wasHome))main.innerHTML=html;
- startSlides();bind();initDiscovery();filterTrips();syncVideo();updateFormAmounts();tidy();initCals();initBookBar();initReviews();resumeTrip();restoreBuyer();
+ startSlides();$$('.sf-cards.slides').forEach(syncArrows);bind();initDiscovery();filterTrips();updateFormAmounts();tidy();initCals();initBookBar();initReviews();resumeTrip();restoreBuyer();
  const cta=$('#top-cta');
  cta.href='/trips';cta.onclick=null;
  if($('#book form')){
@@ -1011,7 +1003,7 @@ function marineSection(s,d){
  const head=(v)=>`<div class="section-head"><div><div class="kicker">${esc(v.eyebrow)}</div><h2>${esc(v.title)}</h2></div><p>${esc(v.intro)}</p></div>`;
  if(s.key==='hero'){
   const slides=[d,...(d.slides||[])];
-  return `<section class="hero marine-hero" id="hero" data-delay="${Math.max(3,Math.min(30,Number(d.interval)||7))}" aria-label="${ml('Featured trips','رحلات مختارة')}">${slides.map((v,i)=>`<article class="marine-slide" ${i?'hidden':''}>${heroMedia(v,i)}<div class="wrap hero-content"><div class="kicker">${esc(v.eyebrow||d.eyebrow)}</div><h1>${esc(v.title)}</h1><p>${esc(v.text)}</p>${link(v.primaryLink,v.primaryLabel,'btn')} ${v.secondaryLabel?link(v.secondaryLink,v.secondaryLabel,'btn ghost'):''}</div></article>`).join('')}<div class="slide-controls">${slides.map((_,i)=>`<button data-slide="${i}" aria-label="${ml('Slide','شريحة')} ${i+1}" aria-pressed="${!i}"></button>`).join('')}<button type="button" data-rotate aria-label="${ml('Play slideshow','تشغيل العرض')}">▶</button></div>
+  return `<section class="hero marine-hero" id="hero" data-delay="${Math.max(3,Math.min(30,Number(d.interval)||7))}" aria-label="${ml('Featured trips','رحلات مختارة')}">${slides.map((v,i)=>`<article class="marine-slide" ${i?'hidden':''}>${heroMedia(v,i)}<div class="wrap hero-content"><div class="kicker">${esc(v.eyebrow||d.eyebrow)}</div><h1>${esc(v.title)}</h1><p>${esc(v.text)}</p>${link(v.primaryLink,v.primaryLabel,'btn')} ${v.secondaryLabel?link(v.secondaryLink,v.secondaryLabel,'btn ghost'):''}</div></article>`).join('')}${slides.length>1?`<div class="slide-controls" aria-hidden="true">${slides.map(()=>'<span></span>').join('')}</div>`:''}
   <form data-clarity-mask="true" class="searchbar" data-trip-search><label class="searchcell">${ml('Trip type','نوع الرحلة')}<select name="category"><option value="">${ml('All trips','كل الرحلات')}</option>${options(coll('productCategories'))}</select></label><label class="searchcell">${t('date')}<input type="date" name="date" min="${addDays(today(),cDate().minDays)}" max="${addDays(today(),cDate().maxDays)}"></label><label class="searchcell">${t('guests')}<input type="number" name="guests" value="2" min="1" max="99" required></label><button class="btn blue">${ml('Find trips','ابحث عن رحلة')} →</button></form></section>`;
  }
  if(s.key==='intro')return `<section id="intro" class="sf-story">${img(d.image,d.imageAlt||d.title)}<div class="wrap"><div><span class="sf-label">${esc(d.eyebrow)}</span><h2>${esc(d.title)}</h2>${md(d.body||d.intro)}${link(/^(?:https?:\/\/|\/(?!\/)|#)/i.test(d.target)?d.target:'/about',d.cta||ml('About us','من نحن'))}</div></div></section>`;
@@ -1021,25 +1013,47 @@ function marineSection(s,d){
  if(s.key==='faq')return `<section id="faq" class="sf-section"><div class="wrap">${heading(d)}${items(d).map(x=>`<details><summary>${esc(x.question)}${chevron}</summary><p>${esc(x.answer)}</p></details>`).join('')}</div></section>`;
  return (R[s.type]||generic)({...d,_key:s.key});
 }
-let slideTimer, slideshowPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let slideTimer,slideVersion=0;
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('dialog[open]')&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');$('#burger').setAttribute('aria-expanded','false');$('#burger').focus()}
 });
-function showSlide(n){
- const root=document.querySelector('.marine-hero');if(!root)return;
- const slides=[...root.querySelectorAll('.marine-slide')],index=(n+slides.length)%slides.length;
- slides.forEach((el,i)=>{el.hidden=i!==index;el.inert=i!==index});
- root.querySelectorAll('[data-slide]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
- root.dataset.index=index;syncVideo();
-}
 function startSlides(){
- clearInterval(slideTimer);
- const hero=$('.marine-hero'),b=hero?.querySelector('[data-rotate]');if(!b)return;
- if(hero.querySelectorAll('.marine-slide').length<2){b.parentElement.hidden=true;return}
- b.textContent=slideshowPaused?'▶':'Ⅱ';b.setAttribute('aria-label',slideshowPaused?ml('Play slideshow','تشغيل العرض'):ml('Pause slideshow','إيقاف العرض'));
- if(!slideshowPaused)slideTimer=setInterval(()=>{
- if(!document.hidden&&!hero.querySelector('.searchbar:focus-within,.marine-slide:focus-within')&&!document.querySelector('dialog[open]'))showSlide(Number(hero.dataset.index||0)+1)
- },1000*Number(hero.dataset.delay));
+ clearTimeout(slideTimer);
+ const version=++slideVersion, hero=$('.marine-hero');
+ if(!hero)return;
+ const slides=[...hero.querySelectorAll('.marine-slide')];
+ const dots=hero.querySelectorAll('.slide-controls span');
+ const delay=1000*Number(hero.dataset.delay);
+ function show(index){
+  if(version!==slideVersion||!hero.isConnected)return;
+  clearTimeout(slideTimer);
+  slides.forEach((slide,i)=>{
+   slide.hidden=slide.inert=i!==index;
+   dots[i]?.classList.toggle('active',i===index);
+   const video=slide.querySelector('video');
+   if(video){video.onended=video.onerror=video.onplaying=video.onwaiting=null;video.pause()}
+  });
+  const video=slides[index].querySelector('video');
+  const current=()=>version===slideVersion&&hero.isConnected&&!slides[index].hidden;
+  const next=()=>{
+   if(!current())return;
+   if(document.hidden||slides[index].contains(document.activeElement)){
+    slideTimer=setTimeout(next,500);return
+   }
+   show((index+1)%slides.length)
+  };
+  const schedule=ms=>{if(current()){clearTimeout(slideTimer);slideTimer=setTimeout(next,ms)}};
+  if(!video){if(slides.length>1)schedule(delay);return}
+  video.muted=true;
+  video.currentTime=0;
+  video.onended=next;
+  video.onplaying=()=>{if(current())clearTimeout(slideTimer)};
+  video.onwaiting=()=>schedule(15000);
+  video.onerror=()=>schedule(delay);
+  schedule(15000);
+  video.play().catch(()=>{if(current())schedule(delay)});
+ }
+ if(slides.length)show(0)
 }
 function openTripEnquiry(selected,selection){
  const productForm=document.querySelector('#book form');
@@ -1080,11 +1094,9 @@ dialog.showModal();
  }
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-trip-enquiry],[data-dialog-close],[data-slide],[data-rotate],[data-cal-open],[data-cal-close]');if(!b)return;
+ const b=e.target.closest('[data-trip-enquiry],[data-dialog-close],[data-cal-open],[data-cal-close]');if(!b)return;
  if(b.hasAttribute('data-trip-enquiry')){e.preventDefault();openTripEnquiry(b.dataset.tripEnquiry)}
  if(b.hasAttribute('data-dialog-close')||b.hasAttribute('data-cal-close'))b.closest('dialog').close();
- if(b.dataset.slide!==undefined){showSlide(Number(b.dataset.slide));startSlides()}
- if(b.hasAttribute('data-rotate')){slideshowPaused=!slideshowPaused;b.textContent=slideshowPaused?'▶':'Ⅱ';b.setAttribute('aria-label',slideshowPaused?ml('Play slideshow','تشغيل العرض'):ml('Pause slideshow','إيقاف العرض'));startSlides()}
  if(b.hasAttribute('data-cal-open'))b.parentElement.querySelector('dialog').showModal();
 });
 document.addEventListener('change',e=>{

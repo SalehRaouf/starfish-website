@@ -44,3 +44,14 @@ for(const lang of ['en','ar']){
  assert.ok(markup.includes(lang==='ar'?'فحص المعرّفات':'Check ID format'))
 }
 console.log('Dashboard controls present in English and Arabic.');
+for(const lang of ['en','ar']){
+ const ctx=vm.createContext({trLabel:(en,ar)=>lang==='en'?en:ar,document:{addEventListener(){}}});
+ vm.runInContext(read('tracking-options.js'),ctx);
+ const markup=vm.runInContext('tcProviderOptions({live:false})',ctx);
+ assert.equal(markup.match(/scope="row"/g).length,4);
+ assert.equal(markup.match(/scope="col"/g).length,5);
+ assert.equal(markup.match(/<code dir="ltr">/g).length,16);
+ assert.match(markup,/id="tc-lead-test"[^>]+disabled/);
+ assert.equal(vm.runInContext("tcAvailability({live:true,providers:{ga4:true},ga4:'G-TEST12345',ga4On:true,serverGa4:true})",ctx),'');
+}
+console.log('Arabic and English event maps and server test states passed.');

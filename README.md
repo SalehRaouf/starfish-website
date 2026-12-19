@@ -1,25 +1,7 @@
-# Star Fish — Boat trips. Endless memories.
+# Star Fish Cruises · Abu Dhabi
 
-Single-page website for Star Fish water sports and boat trips.
+The approved Tideline V9 preview is in `index.html`. Open the file directly or use a static host. English and Arabic, search, saved trips, comparison and the booking flow are available. Use sample data. Checkout and submissions here are simulated and do not go to the office.
 
-| Version | File |
-|---|---|
-| Navy and sand gold (main) | `index.html` |
-| Previous version (turquoise and orange) | `previous-version/index.html` |
+The matching website, dashboard, server source, database migration and tests are in [cms/tideline-v9](cms/tideline-v9/). Run `npm test` there with Node 24. Never point a static host at the CMS directory.
 
-Each page is one self-contained HTML file. The logos are built into the page, and copies are in `assets/logo/` (transparent PNGs: full logo and horizontal lockup, in colour and white).
-
-## Features
-- Transparent header over the hero that turns white on scroll, with the logo switching from white to colour
-- Booking pop-up from every "Book" / "Enquire" button, with live price estimate and WhatsApp link
-- Gallery with a large centre image, hover effects and a full-screen viewer
-- Responsive layout for desktop and mobile
-
-## Photos
-Photos load from Unsplash (free Unsplash License). Replace them with your own before launch.
-
-## Run locally
-Open `index.html` in a browser, or serve the folder with any static host (e.g. GitHub Pages).
-
-## CMS (`cms/`)
-The `cms/` folder is the full Star Fish website with its content management dashboard: edit every section, prices, photos, FAQs and settings, and receive booking enquiries from the website pop-up. Start with `cms/START-HERE.md` (Arabic summary in `cms/READ-ME-AR.txt`). It needs a Node.js 24 host; GitHub Pages can show only the static pages in the root of this repo.
+The older Node CMS remains available under `cms/` for existing installations. The old turquoise preview is in `previous-version/`. Neither is required for V9.

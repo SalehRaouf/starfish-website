@@ -1,7 +1,15 @@
 # Star Fish Cruises · Abu Dhabi
 
-The approved Tideline V9 preview is in `index.html`. Open the file directly or use a static host. English and Arabic, search, saved trips, comparison and the booking flow are available. Use sample data. Checkout and submissions here are simulated and do not go to the office.
+Open `index.html` in a desktop browser for the bilingual visitor demo. All four sample trips accept enquiries only. Demo forms save locally in this browser. Use fictional contact details. External WhatsApp and map links are real. Analytics, live email and payments are inactive.
 
-The matching website, dashboard, server source, database migration and tests are in [cms/tideline-v9](cms/tideline-v9/). Run `npm test` there with Node 24. Never point a static host at the CMS directory.
+The matching website, dashboard, worker, migrations and tests are in [cms/tideline-v9](cms/tideline-v9/). To build the combined dashboard and visitor review, run these commands with Node 24 and Python 3 from that folder.
 
-The older Node CMS remains available under `cms/` for existing installations. The old turquoise preview is in `previous-version/`. Neither is required for V9.
+```sh
+npm test
+python3 preview.py
+node preview.test.mjs
+```
+
+Open `dist/Star-Fish-CMS.html` locally. Use **Tracking** to check GA4 and Meta ID formats. **View website** opens the site associated with the demo. Keep the dashboard local. If hosting the visitor demo, serve just the standalone index file.
+
+The older Node application in `cms/` and the earlier design in `previous-version/` are separate from this preview.

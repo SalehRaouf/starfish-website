@@ -64,3 +64,18 @@ try{
  assert.equal(payload(second).notification,'Email failed');assert.equal(payload(second).preferredContact,'whatsapp');
  console.log('Request details, duplicate protection, simulated email success and failure passed')
 }finally{globalThis.fetch=original}
+
+db.exec(readFileSync('drizzle/0001_tracking.sql','utf8'));
+const trackPath='/api/admin/tracking',ids={ga4:'G-TEST123456',meta:'123456789012345',ga4On:true,metaOn:true};
+assert.equal((await request(trackPath,ids,'PUT',false)).status,403);
+assert.equal((await request(trackPath,{...ids,ga4:'<script>'},'PUT')).status,400);
+assert.equal((await request(trackPath,{...ids,meta:'abc'},'PUT')).status,400);
+assert.equal((await get(trackPath,ids,'PUT')).live,false);
+assert.equal((await get(trackPath)).ga4,ids.ga4);
+assert.deepEqual(await get('/api/tracking'),{});
+const pub=()=>worker.fetch(new Request('https://example.org/api/tracking'),{DB,ENABLE_TRACKING:'true'}).then(r=>r.json());
+assert.deepEqual(await pub(),{ga4:ids.ga4,meta:ids.meta});
+await get(trackPath,{...ids,metaOn:false},'PUT');
+assert.deepEqual(await pub(),{ga4:ids.ga4,meta:''});
+assert.ok((await request('/contact')).ok);
+console.log('Tracking access, invalid IDs, launch gate, opt-in settings and contact route passed');

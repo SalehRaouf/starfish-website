@@ -30,6 +30,15 @@ window.fetch=async(input,options={})=>{
  const reply=(obj,status=200)=>new Response(JSON.stringify(obj),{status}),save=()=>localStorage.setItem(reviewKey,JSON.stringify(state));
 
  sfMigrate(state);
+ if(path==='/api/tracking'||path==='/api/admin/tracking'){
+  if(sfOnline)return nativeFetch(input,{...options,cache:'no-store'});
+  if(path==='/api/tracking')return reply({});
+  if(method==='PUT'){
+   try{state.tracking=sfIdentifiers(data)}catch{return reply({error:'Check your IDs.'},400)}
+   save()
+  }
+  return reply({...state.tracking,live:false})
+ }
  if(sfOnline&&['/api/admin/content','/api/admin/publish','/api/admin/media','/api/content'].includes(path)){
    const res=await nativeFetch(input,{...options,cache:'no-store'});
    if(!res.ok||path==='/api/admin/publish'||path==='/api/admin/media')return res;

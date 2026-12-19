@@ -562,7 +562,7 @@ async function startCheckout(form,payload){const status=form.querySelector('.for
   if(out.token)store.set('pay:'+out.id,out.token);if(payload.link)store.set('pay:'+out.id,payload.link.token);location.href=out.url}
  catch(err){status.className='form-status err';status.textContent=err.message||t('error');btn.disabled=false;btn.textContent=label;form.requestId=null}}
 
-function navLinks(){return [['/trips',ml('Trips','الرحلات')],['/about',ml('About us','من نحن')],...(C.pages.home.faq?[['/#faq',ml('FAQs','الأسئلة الشائعة')]]:[])]}
+function navLinks(){return [['/trips',ml('Trips','الرحلات')],['/about',ml('About us','من نحن')],['/contact',ml('Contact us','تواصل معنا')],...(C.pages.home.faq?[['/#faq',ml('FAQs','الأسئلة الشائعة')]]:[])]}
 const icon=(d,size=24)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const pin='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
 const chevron=icon('M9 5l7 7-7 7',20),closeIcon=icon('M6 6l12 12M6 18L18 6');
@@ -822,7 +822,7 @@ function coast(d){
  for(const x of all)if(!tiles.includes(x))tiles.push(x);
  if(!tiles.length)return '';
  return `<section class="sf-section" id="projects"><div class="wrap"><div class="sf-heading"><div>${heading(d)}</div><button class="sf-gallery-open" data-photo-index="0">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',18)}${ml('Open gallery','عرض الصور')} · ${tiles.length}</button></div>
- <div class="sf-coast album n${Math.min(5,tiles.length)}">${tiles.map((x,i)=>`<button type="button" data-photo-index="${i}" ${i>=5?'hidden':''} aria-label="${esc(x.title)}">${img(x.image,x.title)}<strong>${esc(x.title)}</strong><span>${icon('M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',18)}</span></button>`).join('')}</div></div></section>`
+ <div class="sf-coast album n${Math.min(5,tiles.length)}">${tiles.map((x,i)=>`<button type="button" data-photo-index="${i}" ${i>=5?'hidden':''} data-movie="${esc(x.video||'')}" aria-label="${esc(x.title)}">${img(x.image,x.title)}${x.video?'<b class="movie-mark">▶ '+ml('Video','فيديو')+'</b>':''}<strong>${esc(x.title)}</strong><span>${icon('M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',18)}</span></button>`).join('')}</div></div></section>`
 }
 function heroMedia(v,i){
  if(v.mediaType==='video'&&v.video){
@@ -881,7 +881,10 @@ function route(){flushCheckout();
  const h0=PATH(),dec=v=>{try{return decodeURIComponent(v)}catch{return ''}},path=dec(PATH()).replace(/\/+$/,'')||'/';
  const h=path==='/'?dec(location.hash||''):'#'+path+(location.hash==='#book'?'#book':'');const wantBook=/#book$/.test(h);const m=h.replace(/#book$/,'').match(/^#\/([\w-]+)(?:\/(.+))?$/);if(m&&m[2])m[1]=keyOf(m[1]);let html,isHome=false;
  if(!h||h==='#/'||!m){html=home();isHome=true}
- else if(m[1]==='trips')html=tripsPage();else if(m[1]==='about')html=aboutPage();else if(m[1]==='privacy'||m[1]==='terms')html=legal(m[1]);
+ else if(m[1]==='trips')html=tripsPage();else if(m[1]==='contact'){
+  const title=ml('Contact us','تواصل معنا');document.title=title+' | Star Fish Cruises';
+  html=`<article class="article sf-contact-page"><header class="wrap"><a href="/">${ml('Home','الرئيسية')}</a><h1>${title}</h1></header>${contactDeck(C.pages.home.contact||{title,intro:''})}</article>`
+ }else if(m[1]==='about')html=aboutPage();else if(m[1]==='privacy'||m[1]==='terms')html=legal(m[1]);
  else if(m[1]==='blog'&&!m[2])html=blogPage();
  else if(m[1]==='checkout')html=checkoutPage(m[2]?m[2].split('/'):null);
  else if(m[1]==='cart'&&m[2]){html=`<section class="article"><div class="wrap narrow article-head"><div class="spinner"></div><p>${t('restoring')}</p></div></section>`;restoreCart(m[2])}
@@ -987,7 +990,7 @@ addEventListener('popstate',route);
 // On the home page, #section links just scroll; elsewhere they open the home page at that section.
 addEventListener('hashchange',()=>{if(PATH()==='/'||location.hash.startsWith('#/'))route()});
 // Links inside the website open without reloading the page (only the website's own addresses).
-const appPath=p=>p==='/'||/^\/(trips|about|checkout|payment|pay|cart|privacy|terms)(\/|$)/.test(p)||MODEL.pages.slice(1).some(x=>p==='/'+x.key)||MODEL.collections.some(c=>p===(('/'+(c.path||c.key)))||p.startsWith('/'+(c.path||c.key)+'/'));
+const appPath=p=>p==='/'||/^\/(trips|about|contact|checkout|payment|pay|cart|privacy|terms)(\/|$)/.test(p)||MODEL.pages.slice(1).some(x=>p==='/'+x.key)||MODEL.collections.some(c=>p===(('/'+(c.path||c.key)))||p.startsWith('/'+(c.path||c.key)+'/'));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
  let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{return}if(u.protocol!==location.protocol||u.host!==location.host||!appPath(u.pathname.replace(/\/+$/,'')||'/'))return;
  if(a.dataset.tour&&$('#filters')){
@@ -1108,7 +1111,7 @@ document.addEventListener('submit',async e=>{
  Object.assign(fields,{bookingType:'Booking request',email:v.email.trim(),phone:'+'+sfPhone(v.whatsapp),whatsapp:'+'+sfPhone(v.whatsapp),time:b.time,guests:b.guests||b.qty,date:b.date,travellers:b.tiers?tiersLabel(b.tierList,b.tiers):t('guestsN',b.guests||b.qty),pickup:b.pickup})
  }
  if(button.disabled)return;f.dataset.requestId||=crypto.randomUUID();button.disabled=true;
- try{const response=await fetch(API+'/api/forms/'+MODEL.payments.requestForm,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:f.dataset.requestId,fields,website:v.website,token:v['cf-turnstile-response']||'',lang})});const result=await response.json();if(!response.ok)throw Error(result.error||t('error'));status.textContent=ml('Thank you. Your enquiry is saved. Our team can reply by ','شكراً، تم استلام طلبك. وسيلة الرد المختارة هي ')+(v.preferredContact==='whatsapp'?'WhatsApp':ml('email','البريد الإلكتروني'))+'.';button.hidden=true;f.querySelector('.request-fields').hidden=true;if(f.selection){status.textContent=ml('Request received. Your trip is pending confirmation. Reference ','تم استلام الطلب وهو بانتظار التأكيد. رقم الطلب ')+f.dataset.requestId.slice(0,8).toUpperCase();f.querySelector('h2').textContent=ml('Thank you','شكراً لك');status.setAttribute('tabindex','-1');status.focus()}}
+ try{const response=await fetch(API+'/api/forms/'+MODEL.payments.requestForm,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:f.dataset.requestId,fields,website:v.website,token:v['cf-turnstile-response']||'',lang})});const result=await response.json();if(!response.ok)throw Error(result.error||t('error'));track('lead');status.textContent=ml('Thank you. Your enquiry is saved. Our team can reply by ','شكراً، تم استلام طلبك. وسيلة الرد المختارة هي ')+(v.preferredContact==='whatsapp'?'WhatsApp':ml('email','البريد الإلكتروني'))+'.';button.hidden=true;f.querySelector('.request-fields').hidden=true;if(f.selection){status.textContent=ml('Request received. Your trip is pending confirmation. Reference ','تم استلام الطلب وهو بانتظار التأكيد. رقم الطلب ')+f.dataset.requestId.slice(0,8).toUpperCase();f.querySelector('h2').textContent=ml('Thank you','شكراً لك');status.setAttribute('tabindex','-1');status.focus()}}
  catch(err){status.textContent=err.message;button.disabled=false}
 });
 
@@ -1116,8 +1119,14 @@ document.addEventListener('click',e=>{
  const selected=e.target.closest('[data-photo-index]');if(!selected)return;
  const photos=$$(selected.closest('#projects')?'.sf-coast img':selected.closest('.company-photos')?'.company-photos img':'.marine-mosaic img');let index=Number(selected.dataset.photoIndex),startX;
  const box=document.createElement('dialog');box.className='marine-lightbox';box.dir='ltr';
- box.innerHTML=`<button type="button" class="dialog-close" data-dialog-close aria-label="${t('close')}">${closeIcon}</button><img class="viewer-main"><nav class="photo-reel" ${photos.length<2?'hidden':''}>${photos.map((p,i)=>`<button data-preview-index="${i}" aria-label="${esc(p.alt)}"><img src="${esc(p.src)}" alt=""></button>`).join('')}</nav><div ${photos.length<2?'hidden':''}><button data-prev aria-label="${ml('Previous photo','الصورة السابقة')}">${chevron}</button><span aria-live="polite"></span><button data-next aria-label="${ml('Next photo','الصورة التالية')}">${chevron}</button></div>`;
- const show=delta=>{index=(index+delta+photos.length)%photos.length;const el=box.querySelector('img');box.querySelectorAll('[data-preview-index]').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));if(i===index&&box.open)b.scrollIntoView({block:'nearest',inline:'nearest'})});el.src=photos[index].src;el.alt=photos[index].alt;box.querySelector('span').textContent=(index+1)+' / '+photos.length};
+ box.innerHTML=`<button type="button" class="dialog-close" data-dialog-close aria-label="${t('close')}">${closeIcon}</button><img class="viewer-main"><nav class="photo-reel" ${photos.length<2?'hidden':''}>${photos.map((p,i)=>`<button data-preview-index="${i}" aria-label="${esc(p.alt)}">${p.closest("button")?.dataset.movie?"▶ ":""}<img src="${esc(p.src)}" alt=""></button>`).join('')}</nav><div ${photos.length<2?'hidden':''}><button data-prev aria-label="${ml('Previous photo','الصورة السابقة')}">${chevron}</button><span aria-live="polite"></span><button data-next aria-label="${ml('Next photo','الصورة التالية')}">${chevron}</button></div>`;
+ const show=delta=>{index=(index+delta+photos.length)%photos.length;const el=box.querySelector('img.viewer-main'),clip=photos[index].closest('button')?.dataset.movie;
+ box.querySelector('video')?.remove();el.hidden=false;
+ if(clip&&/^\/api\/media\/[a-f0-9-]{36}$/.test(clip)){
+  const video=document.createElement('video');video.className='viewer-main';video.controls=true;video.playsInline=true;video.poster=photos[index].src;video.src=clip;video.setAttribute('aria-label',photos[index].alt);
+  el.hidden=true;el.after(video);video.onerror=()=>{video.remove();el.hidden=false}
+ }
+ box.querySelectorAll('[data-preview-index]').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));if(i===index&&box.open)b.scrollIntoView({block:'nearest',inline:'nearest'})});el.src=photos[index].src;el.alt=photos[index].alt;box.querySelector('span').textContent=(index+1)+' / '+photos.length};
  box.querySelector('[data-prev]').onclick=()=>show(-1);box.querySelector('[data-next]').onclick=()=>show(1);
  box.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)};
  box.ontouchstart=e=>startX=e.touches[0].clientX;box.ontouchend=e=>{let diff=startX-e.changedTouches[0].clientX;if(Math.abs(diff)>48)show(Math.sign(diff))};

@@ -710,3 +710,16 @@ aside .powered .vendor-mark{margin:0;width:91px;height:auto;max-width:52%;displa
 .v9-visibility>summary{font-size:14px;padding:12px 16px;cursor:pointer}
 .v9-visibility .visibility-bar{border:0;margin:0;box-shadow:none}
 @media(max-width:720px){.rq-tools .v9-period{margin-inline:12px}.rq-tools .v9-period>div{gap:8px}.rq-tools .v9-period input{width:100%;box-sizing:border-box}}
+
+.track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+#trk-form .card{margin:0 0 18px;padding:clamp(16px,2vw,28px)}
+#trk-form header,.track-actions,.track-events{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#trk-form header{margin-bottom:22px;position:static;padding:0;background:none;border:0;justify-content:flex-start}
+#trk-form h2{margin:0;font-size:20px}
+.track-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font:bold 23px Arial;color:#9b5704;background:#fff1cd}
+.track-icon.meta{font-size:32px;color:#155dbe;background:#e9f2ff}
+.track-note,.track-events span{padding:15px 19px;border-radius:12px;background:#e6f2f2;color:#10484b;margin-bottom:18px}
+.track-events span{font-weight:600;font-size:13px;margin:0;padding:8px 12px}
+#trk-form .check-row{margin:14px 0}
+#trk-form input[aria-invalid=true]{border-color:#a53126}
+.track-actions output{font-weight:600;color:#17634d}

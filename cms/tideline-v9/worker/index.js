@@ -41,6 +41,21 @@ async function api(request,db,path,env){
   try{data=JSON.parse(raw)}catch{return reject('Invalid submission')}
   if(!data||typeof data!=='object')return reject('Invalid submission')
  }
+ if(path==='/api/tracking'||path==='/api/admin/tracking'){
+  const live=env.ENABLE_TRACKING==='true';
+  if(method!=='GET'&&!(admin&&method==='PUT'))return reject('Unsupported method',405);
+  if(!admin&&!live)return json({});
+  let config;
+  if(method==='PUT'){
+   try{config=sfIdentifiers(data)}catch{return reject('Invalid measurement or pixel ID',400)}
+   await stmt('INSERT INTO tracking_settings(id,settings) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET settings=excluded.settings',JSON.stringify(config)).run();
+  }else{
+   const row=await stmt('SELECT settings FROM tracking_settings WHERE id=1').first();
+   config=sfIdentifiers(JSON.parse(row?.settings||'{}'))
+  }
+  if(admin)return json({...config,live});
+  return json({ga4:config.ga4On?config.ga4:'',meta:config.metaOn?config.meta:''})
+ }
  if(path==='/api/forms/bookingRequest'&&method==='POST'){
   const v=data.fields||{},channel=v.preferredContact;
   const payload={_form:'bookingRequest',preferredContact:channel,name:text(v.name,120),item:text(v.tripTitle,150)||text(v.item,120),guests:limit(v.guests,99),message:text(v.message,2000),lang:data.lang==='ar'?'ar':'en'};
@@ -192,7 +207,7 @@ export default {async fetch(request,env){
  }
  if(path==='/cms'||path==='/cms/')path='/cms.html';
  if(['/cms.html','/admin.js','/quality.js'].includes(path)&&!await canManage(request,env))return reject('Owner access required.',403);
- if(path==='/'||/^\/(products|trips|about|destinations|checkout|terms|privacy|blog)(\/|$)/.test(path))path='/index.html';
+ if(path==='/'||/^\/(products|trips|about|contact|destinations|checkout|terms|privacy|blog)(\/|$)/.test(path))path='/index.html';
  if(path.endsWith('/'))path+='index.html';
  if(!Object.hasOwn(files,path))return new Response('Not found',{status:404});
  const type=path.split('.').pop(),mime={css:'text/css',html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',webp:'image/webp'}[type];

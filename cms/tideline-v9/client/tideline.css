@@ -680,7 +680,8 @@ body:has(.choosing,.checkout-page) #top-cta{display:none}
 #trip-enquiry .trip-request .modal-brand{display:none}
 #trip-enquiry .trip-request h2{font-size:30px;padding-inline-end:32px;margin-top:0}
 #trip-enquiry .trip-request .request-fields{gap:14px}
-#trip-enquiry .trip-request textarea{min-height:62px;height:65px}
+#trip-enquiry textarea[name="message"]{box-sizing:border-box;resize:none;width:100%;max-width:100%;min-width:0;overflow:auto;overflow-wrap:anywhere}
+#trip-enquiry .trip-request textarea{min-height:65px;height:65px;max-height:65px}
 @media(max-width:700px){
 .top a.logo{flex-basis:82px;width:82px;height:62px}
 #foot a.sf-wa,.on-page #foot a.sf-wa,body:has(.choosing,.checkout-page) #foot a.sf-wa{width:49px;height:49px;right:10px;bottom:12px}

@@ -12,7 +12,7 @@ function curNote(c){const gs=(typeof pgData!=='undefined'&&pgData?.gateways)||[]
 document.addEventListener('change',e=>{if(e.target.matches?.('select[name=currency]')){const n=e.target.closest('label')?.querySelector('[data-cur-note]');if(n)n.innerHTML=curNote(e.target.value)}});
 const lineInfo=l=>[l.date?salesDay(l.date)+(l.time?' · '+l.time+(l.end?'–'+l.end:''):''):'',l.pickup?'Pickup: '+l.pickup:'',l.tiersText|| (l.tiers?.length?l.tiers.map(t=>t.count+' × '+t.label).join(', '):l.per==='person'?guestsText(l.qty):l.guests?guestsText(l.guests):'')].filter(Boolean).join(' · ');
 const waLink=(num,text)=>{const d=digitsOf(num);return d.length>=7?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''};
-const csvCell=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';
+const csvCell=v=>'"'+String(v??'').replace(/^(?:[\t\r\n]|[\s\u0000-\u001f]*[=+@\-＝＋＠－])/u,"'$&").replace(/"/g,'""')+'"';
 // Excel opens UTF-8 (Arabic names included) correctly when the file starts with a byte-order mark.
 const csvFile=(name,head,rows)=>download(name,'﻿'+[head.map(csvCell).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n'),'text/csv;charset=utf-8');
 const siteOrigin=()=>location.origin;

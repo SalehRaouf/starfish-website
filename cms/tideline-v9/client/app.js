@@ -1146,11 +1146,10 @@ document.addEventListener('click',e=>{
  box.onclick=e=>{const b=e.target.closest('[data-preview-index]');if(b)show(Number(b.dataset.previewIndex)-index);if(e.target===box)box.close()};
  box.addEventListener('close',()=>box.remove(),{once:true});document.body.append(box);box.showModal();show(0);
 });
-start();
-})();
-
 async function loadGuestReviews(){
- const root=document.getElementById('guest-reviews');if(!root||root.dataset.locale===lang)return;root.dataset.locale=lang;
+ const root=document.getElementById('guest-reviews');if(!root||root.dataset.locale===lang)return;const locale=lang;
+ root.dataset.locale=locale;
+ root.replaceChildren();
  const sample=window.sfDashboard&&new URLSearchParams(location.search).has('sampleReviews');
  if(sample){
   const reviews=['Island cruise','Fishing charter','Sunset at sea','A family outing','Island hopping'].map((s,i)=>({authorAttribution:{displayName:ml('Sample guest','ضيف تجريبي')+' '+(i+1)},rating:i===4?4:5,text:{text:ml(s+' · Example review for layout preview only.','هذا نص تجريبي لمعاينة تصميم بطاقات التقييمات فقط.')},publishTime:'2026-10-0'+(i+1)}));
@@ -1161,14 +1160,22 @@ async function loadGuestReviews(){
  try{
   const url=(window.sfDashboard?'':'https://starfish-cms-review.onrender.com')+'/guest-reviews?lang='+ml('en','ar');
   const response=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9500)});
-  if(response.ok){const place=await response.json();if(root.isConnected&&place.displayName)showGuestReviews(root,place,false)}
- }catch{/* Leave the homepage intact when the provider is unavailable. */}
+  if(!response.ok)throw Error('Reviews unavailable');
+  const place=await response.json();
+  if(root.isConnected&&root.dataset.locale===locale&&lang===locale&&place?.displayName?.text)showGuestReviews(root,place,false)
+ }catch{
+  // A later visit can retry without disturbing the rest of the homepage.
+  if(root.dataset.locale===locale)delete root.dataset.locale
+ }
 }
 function showGuestReviews(root,p,sample){
- const safe=u=>typeof u==='string'&&/^https:\/\//i.test(u)?esc(u):'';
+ const safe=u=>{
+  if(typeof u!=='string'||!/^https:\/\//i.test(u))return '';
+  try{const target=new URL(u);return target.username||target.password?'':esc(target.href)}catch{return ''}
+ };
  const link=(url,label)=>safe(url)?`<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:label;
  const stars=n=>`<span class="gr-stars" dir="ltr" aria-label="${Number(n)} / 5" style="--fill:${Math.min(100,Math.max(0,Number(n)*20))}%">★★★★★</span>`;
- const reviews=p.reviews||[],links=p.googleMapsLinks||{};
+ const reviews=Array.isArray(p.reviews)?p.reviews.filter(r=>r&&typeof r==='object').slice(0,5):[],links=p.googleMapsLinks||{};
  const action=(u,s)=>sample?`<span aria-disabled="true">${s}</span>`:safe(u)?link(u,s):'';
  root.innerHTML=`<section class="sf-section gr-area" aria-labelledby="gr-title"><div class="wrap">
  ${sample?`<strong class="gr-demo">${ml('Layout preview only · Sample reviews','معاينة التصميم فقط · تقييمات تجريبية')}</strong>`:''}
@@ -1177,13 +1184,16 @@ function showGuestReviews(root,p,sample){
  <div class="gr-rating">${p.rating?`<b>${Number(p.rating)}</b> ${stars(p.rating)} · `:''}${Number(p.userRatingCount||0).toLocaleString()} ${ml('reviews','تقييم')}</div></div>
  <div class="gr-controls"><button type="button" aria-label="${ml('Previous reviews','التقييمات السابقة')}">←</button><button type="button" aria-label="${ml('Next reviews','التقييمات التالية')}">→</button></div></div>
  <div class="gr-list">${reviews.map(r=>{
-  const a=r.authorAttribution||{},name=a.displayName||ml('Google user','مستخدم جوجل');
+  const a=r.authorAttribution||{},name=String(a.displayName||ml('Google user','مستخدم جوجل'));
   return `<article><header>${safe(a.photoUri)?`<img loading="lazy" referrerpolicy="no-referrer" src="${safe(a.photoUri)}" alt="">`:`<b>${esc(name.slice(0,1))}</b>`}<div>${link(a.uri,esc(name))}<small>${r.publishTime?new Date(r.publishTime).toLocaleDateString(ml('en-GB','ar-AE'),{dateStyle:'medium'}):''}</small></div></header>${stars(r.rating)}<p dir="auto">${esc(r.text?.text||r.originalText?.text||'')}</p></article>`
  }).join('')}</div>
  <div class="gr-actions">${action(links.reviewsUri||p.googleMapsUri,ml('Read All Reviews','كل التقييمات'))}${action(links.writeAReviewUri,ml('Leave a Google Review','اكتب تقييمًا على جوجل'))}</div>
- ${(p.attributions||[]).map(a=>link(a.providerUri,esc(a.provider))).join(' · ')}</div></section>`;
+ ${(Array.isArray(p.attributions)?p.attributions:[]).filter(Boolean).map(a=>link(a.providerUri,esc(a.provider))).join(' · ')}</div></section>`;
  const track=root.querySelector('.gr-list'),controls=root.querySelector('.gr-controls'),[back,next]=controls.children;
  const sync=()=>{const max=track.scrollWidth-track.clientWidth,x=Math.abs(track.scrollLeft);controls.hidden=max<2;back.disabled=x<2;next.disabled=x>=max-2};
  [back,next].forEach((b,i)=>b.onclick=()=>track.scrollBy({left:(track.firstElementChild.offsetWidth+18)*(i?1:-1)*ml(1,-1),behavior:'smooth'}));
  track.addEventListener('scroll',sync,{passive:true});if(window.ResizeObserver)new ResizeObserver(sync).observe(track);sync()
 }
+
+start();
+})();

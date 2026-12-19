@@ -19,18 +19,26 @@ export function reviewsService(env=process.env,request=fetch){
  return async(req,res,admin)=>{
   const url=new URL(req.url,'http://localhost'),lang=url.searchParams.get('lang')==='ar'?'ar':'en';
   const send=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(data))};
-  const status=()=>({...config,ready:!!key,persistent:!!file});
+  const status=()=>({enabled:config.enabled===true,id:config.id,ready:!!key,persistent:!!file});
   try{
    if(!admin){
     res.setHeader('Access-Control-Allow-Origin','https://starfish-cruises-preview.onrender.com');
     if(req.method!=='GET')return send(405,{});
-    if(!config.enabled||!key)return send(200,{});
+    if(config.enabled!==true||!key)return send(200,{});
     return send(200,await place(config.id,lang))
    }
    if(req.method==='GET')return send(200,status());
    if(req.method!=='POST'||req.headers['x-sf-settings']!=='reviews')return send(403,{});
-   let body='';for await(const chunk of req){body+=chunk;if(body.length>1024)return send(413,{})}
-   const {id,action}=JSON.parse(body);
+   if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))return send(415,{});
+   let size=0;const chunks=[];
+   for await(const chunk of req){
+    size+=Buffer.byteLength(chunk);if(size>1024)return send(413,{});
+    chunks.push(Buffer.from(chunk))
+   }
+   let body;
+   try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return send(400,{})}
+   if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['action','id'].includes(k)))return send(400,{});
+   const {id,action}=body;
    if(!['test','enable','disable'].includes(action)||!valid(id)&&action!=='disable')return send(400,{});
    const data=action==='disable'?null:await place(id,lang);
    if(action!=='test'){

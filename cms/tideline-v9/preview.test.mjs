@@ -1,4 +1,5 @@
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const storage=new Map();
@@ -8,6 +9,12 @@ for(const [name,search] of [['CMS',''],['CMS','?site=1'],['Website','']]){
  const scope=vm.createContext({URLSearchParams,URL,Response,crypto,MutationObserver:class{observe(){}},document:{write:x=>rendered=x,documentElement:{classList:{add(){}}},addEventListener(){}},location:{search,href:'file:///Star-Fish.html'+search},fetch(){throw Error('External request')},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
  scope.window=scope;
  vm.runInContext(html.split('<script>')[1].split('</script>')[0],scope);
+ const policy=html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+ const scripts=policy.split('script-src ')[1].split(';')[0];
+ assert.ok(!scripts.includes('unsafe'));
+ for(const doc of [html,rendered])for(const [,js] of doc.matchAll(/<script>([\s\S]*?)<\/script>/g)){
+  assert.ok(scripts.includes("'sha256-"+createHash('sha256').update(js.replace(/\r\n?/g,'\n')).digest('base64')+"'"))
+ }
  const cms=name==='CMS'&&!search;
  assert.equal(rendered.includes('id="app"'),cms);
  assert.equal(rendered.includes('id="main"'),!cms);
@@ -95,3 +102,9 @@ console.log('Arabic and English event maps and server test states passed.');
  assert.equal(saved.size,fixture.gateways.length);
  console.log('Preview gateway inputs, required fields, sample fill, both modes and no secret persistence passed for',saved.size,'gateways.');
 }
+
+const salesSource=read('sales.js');
+const cell=vm.runInNewContext(salesSource.slice(salesSource.indexOf('const csvCell='),salesSource.indexOf('const csvFile='))+'\ncsvCell');
+for(const value of ['+971500000000','  =total','\nName','@Guest'])assert.ok(cell(value).startsWith("\"'"));
+assert.equal(cell('Family "A", Cairo'),'"Family ""A"", Cairo"');
+console.log('Preview script permissions and CSV formatting passed.');

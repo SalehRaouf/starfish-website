@@ -1,6 +1,6 @@
 """Build two local review files with no live requests or provider scripts."""
 from pathlib import Path
-import base64,json,re
+import base64,json,re,hashlib
 root=Path('client')
 data=json.loads((root/'review-data.json').read_text())
 assets={'/'+p.relative_to(root).as_posix():'data:image/'+p.suffix[1:]+';base64,'+base64.b64encode(p.read_bytes()).decode() for p in (root/'assets').rglob('*') if p.is_file()}
@@ -32,7 +32,17 @@ def page(cms):
   return '<script>'+js.replace('</script','<\\/script')+'</script>'
  return re.sub('<script src="/(.*?)"></script>',embed,s)
 def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+# Allow the generated bootstrap and the exact inline scripts in its selected view.
+def protected_page(code,views):
+ scripts={script for doc in [code,*views] for script in re.findall(r'<script>(.*?)</script>',doc,re.S)}
+ hashes=' '.join(sorted("'sha256-"+base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()+"'" for script in scripts))
+ policy=("default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; "
+         "script-src "+hashes+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+         "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data: https:; media-src 'self' blob: data: https:; "
+         "connect-src 'self' https://starfish-cms-review.onrender.com")
+ return code.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'">',1)
 site=page(False)
+admin=page(True)
 for cms in [False,True]:
  f=data if cms else {k:v for k,v in data.items() if '/admin/' not in k}
  if not cms:
@@ -64,6 +74,7 @@ for cms in [False,True]:
  const view=window.sfDashboard&&!query.has('site')&&!query.has('preview')?ADMIN:SITE;
  document.write(view.slice(view.indexOf('<title>')));
  </script>"""
- code=code.replace('DASH',dump(cms)).replace('ADMIN',dump(page(True) if cms else '')).replace(':SITE;',':'+dump(site)+';').replace('=FIX,offlineAssets=ASSETS;', '='+dump(f)+',offlineAssets='+dump(assets)+';')
+ code=code.replace('DASH',dump(cms)).replace('ADMIN',dump(admin if cms else '')).replace(':SITE;',':'+dump(site)+';').replace('=FIX,offlineAssets=ASSETS;', '='+dump(f)+',offlineAssets='+dump(assets)+';')
+ code=protected_page(code,[site,admin] if cms else [site])
  Path('dist').mkdir(exist_ok=True)
  Path('dist/Star-Fish-'+('CMS' if cms else 'Website')+'.html').write_text(code)

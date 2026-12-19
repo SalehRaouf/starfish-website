@@ -9,6 +9,8 @@ const key=Buffer.from("Basic "+Buffer.from("starfish:"+password).toString("base6
 const html=readFileSync("dist/Star-Fish-CMS.html");
 createServer((req,res)=>{
  res.setHeader("Cache-Control","private, no-store");
+ res.setHeader("X-Content-Type-Options","nosniff");
+ res.setHeader("Content-Security-Policy","frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
  res.setHeader("X-Robots-Tag","noindex, nofollow");
  res.setHeader("X-Frame-Options","DENY");
  res.setHeader("Referrer-Policy","no-referrer");
@@ -21,6 +23,7 @@ createServer((req,res)=>{
  }
  if(req.url.split("?")[0]==="/manage-reviews")return googleReviews(req,res,true);
  if(req.url.split("?")[0]!=="/"){res.writeHead(404);return res.end()}
+ if(!["GET","HEAD"].includes(req.method)){res.writeHead(405,{"Allow":"GET, HEAD"});return res.end()}
  res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});
  res.end(html)
 }).listen(Number(process.env.PORT||10000),"0.0.0.0");

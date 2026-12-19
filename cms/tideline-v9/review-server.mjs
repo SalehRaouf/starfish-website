@@ -1,0 +1,23 @@
+import {createServer} from "node:http";
+import {timingSafeEqual} from "node:crypto";
+import {readFileSync} from "node:fs";
+const password=process.env.CMS_PREVIEW_PASSWORD;
+if(!password||password.length<24)throw Error("Set CMS_PREVIEW_PASSWORD");
+const key=Buffer.from("Basic "+Buffer.from("starfish:"+password).toString("base64"));
+const html=readFileSync("dist/Star-Fish-CMS.html");
+createServer((req,res)=>{
+ res.setHeader("Cache-Control","private, no-store");
+ res.setHeader("X-Robots-Tag","noindex, nofollow");
+ res.setHeader("X-Frame-Options","DENY");
+ res.setHeader("Referrer-Policy","no-referrer");
+ if(req.url==="/healthz")return res.end("ok");
+ const auth=Buffer.from(req.headers.authorization||"");
+ if(auth.length!==key.length||!timingSafeEqual(key,auth)){
+  res.writeHead(401,{"WWW-Authenticate":'Basic realm="Star Fish CMS preview"'});
+  return res.end("Sign in to preview Star Fish CMS.");
+ }
+ if(req.url.split("?")[0]!=="/"){res.writeHead(404);return res.end()}
+ res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});
+ res.end(html)
+}).listen(Number(process.env.PORT||10000),"0.0.0.0");
+

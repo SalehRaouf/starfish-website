@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const src=n=>readFileSync('client/'+n+'.js','utf8');
+const ctx=vm.createContext({Date,Intl,structuredClone,document:{addEventListener(){}},I18N:{lang:'en'},sfPhone:x=>x.replace(/\D/g,''),rqIcon:()=>'',tr:x=>x,esc:x=>x.replaceAll('<','&lt;'),location:{protocol:'file:'},localStorage:{getItem:()=>null},doc:{collections:{experiences:[{id:'A',slug:'island-hop',booking:'online'}]}},sfProductDemo:true,toast(){}});
+for(const file of ['capacity','planning','workspace'])vm.runInContext(src(file),ctx);
+const p=ctx.SFPool;
+assert.equal(p.schedule('08:00','20:00',240,30,10).slots.length,2);
+assert.equal(p.schedule('08:00','20:00',240,30,10).skipped,'17:00');
+assert.equal(p.schedule('08:00','21:00',240,30,10).slots.at(-1).end,'21:00');
+assert.equal(p.schedule('08:00','20:00',240,0,10).slots.length,3);
+assert.throws(()=>p.schedule('08:00','20:00',0,0,5));
+let s=p.empty();
+const save=(kind,value)=>s=p.apply(s,{kind,value,id:value.id,type:'save',version:s.version});
+const date='2030-01-01',r={id:'boat',name:'Boat',windows:[{from:date,to:date,start:'08:00',end:'21:00',qty:10}]};
+save('resources',r);
+const a={id:'a',name:'Economy',product:'A',per:'guest',services:[],needs:[{resource:'boat',units:1,per:'guest'}],pricing:'person',adult:200,child:50,infant:0,buffer:30,slots:p.schedule('08:00','20:00',240,30,10).slots};
+save('options',a);
+const b={...a,id:'b',product:'B',name:'Elite',buffer:0,slots:[{start:'12:00',end:'12:15',qty:10},{start:'12:30',end:'14:00',qty:10}]};
+save('options',b);
+assert.throws(()=>save('options',{...b,pricing:'item',per:'booking',price:300,capacity:10}),/new option/);
+const req={type:'confirm',option:'a',guests:10,units:1,date,start:'08:00',id:'b1',ref:'TEST',services:[],version:s.version};
+s=p.apply(s,req);
+const free=start=>p.remaining(s,{option:'b',date,start,services:[]});
+assert.equal(free('12:00'),0);assert.equal(free('12:30'),10);
+s=p.apply(s,{type:'cancel',id:'b1'});assert.equal(free('12:00'),10);
+save('services',{id:'cake',name:'Birthday cake',products:['A','B'],price:200,min:0,max:4,needs:[]});
+assert.ok(s.options.every(o=>o.services.includes('cake')));
+s=p.apply(s,{type:'linkServices',version:s.version,product:'B',services:[]});
+assert.equal(s.options[1].services.length,0);
+const bands=[{id:'adult',en:'Adult',price:200,lo:12,hi:59},{id:'senior',en:'Senior',price:150,lo:60,hi:120}];
+save('options',{...s.options[0],bands});
+assert.throws(()=>save('options',{...s.options[0],bands:[bands[0],{...bands[1],lo:59}]}),/overlap/);
+assert.equal(p.price(s,s.options[0],{adult:1,senior:2},3,1,{cake:2}).total,900);
+assert.throws(()=>p.quote(s,{...req,services:['cake'],amounts:{cake:5}}));
+assert.equal(ctx.SFStudio.allow(),false);
+const payload={name:'Nora',email:'qa@example.org',phone:'+971500000000',item:'Island Hop',poolProduct:'A',preferredContact:'whatsapp'};
+for(const lang of ['ar','en']){
+ ctx.I18N.lang=lang;
+ const links=decodeURIComponent(ctx.SFStudio.contact(payload,'REF123'));
+ assert.ok(links.indexOf('wa.me/971500000000')<links.indexOf('mailto:qa@example.org'));
+ assert.ok(links.includes('Nora')&&links.includes('#/products/island-hop')&&links.includes('REF123'));
+}
+ctx.SFInventory={request:()=>structuredClone(s)};
+vm.runInContext(src('resources-site'),ctx);
+await ctx.SFTripPools.load([{id:'A',booking:'inquiry'}],x=>x,ctx.esc);
+const sel={value:'a'},extras={dataset:{},querySelector:()=>null,querySelectorAll:()=>[]},recap={},status={classList:{toggle(){}}};
+const box={querySelector:k=>k==='select'?sel:k==='[data-optional]'?extras:status};
+const f={elements:{},querySelector:k=>k==='.sf-pool-choice'?box:k==='[data-recap]'?recap:{}};
+assert.equal(ctx.SFTripPools.sync(f,'A',{tiers:{senior:1,adult:1},guests:2,date,time:'08:00'},0,String),350);
+assert.ok(extras.innerHTML.includes('Birthday cake'));
+console.log('Workspace · hours, buffer, cancellation, pricing lock, custom ages, add-ons, replies, payment gate and website totals passed.');
+
+
+ctx.I18N.lang='en';
+ctx.document.createElement=()=>({querySelector:()=>({})});
+const g=Array.from({length:7},(_,id)=>({id,querySelector:k=>k==='legend'?{after(){}}:null,before(){}}));
+const names=ctx.SFStudio.steps(g,{});
+assert.equal([...names].join('/'),'Basics/Options/Pricing & availability/Photos/Trip details/Related products/Coupons');
+assert.deepEqual(g.map(el=>el.id),[0,undefined,1,2,3,5,6]);
+const root={},rates={},cal={parentElement:{querySelectorAll:()=>[]}};
+const card={querySelector:k=>k==='.sx-board'?cal:k==='.sx-rates'?rates:{}};
+ctx.SFStudio.paint(card,ctx.doc.collections.experiences[0],s,root,()=>'<p>Available</p>');
+assert.ok(root.innerHTML.includes('Economy')&&!root.innerHTML.includes('Booking method')&&!root.innerHTML.includes('AED'));
+assert.ok(rates.innerHTML.includes('Senior')&&rates.innerHTML.includes('Birthday cake'));
+assert.equal(cal.innerHTML,'');assert.ok(rates.innerHTML.includes('Edit availability'));
+console.log('Seven steps, clean option cards and separate rate editor passed.');
+

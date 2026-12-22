@@ -760,9 +760,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:901px) and (max-width:1150px){.top .menu{gap:14px;font-size:14px}.top .top-inner{gap:12px}.top #top-cta{padding-inline:15px}}
 
 /* Passive banner position and high contrast trip navigation */
-.marine-hero .slide-controls{gap:7px;pointer-events:none}
-.marine-hero .slide-controls span{width:8px;height:8px;border-radius:8px;background:#fff9;box-shadow:0 1px 4px #062d4555}
-.marine-hero .slide-controls .active{width:25px;background:#efbd5c}
 .marine-hero video.slide-photo{pointer-events:none}
 .sf-row .sf-arrows{flex:none;gap:9px}
 .sf-row .sf-arrows button{width:46px;height:46px;background:#083954;color:#fff;border-color:#083954;box-shadow:0 3px 9px #052d541f;transition:background .18s,color .18s}
@@ -795,3 +792,24 @@ body:has(dialog[open]){overflow:hidden}
 .gr-demo{display:block;padding:12px;background:#fff0be;margin-bottom:18px}
 @media(max-width:960px){.gr-list{grid-auto-columns:calc(50% - 9px)}}
 @media(max-width:640px){.gr-list{grid-auto-columns:100%}.gr-list article{padding:20px}}
+
+.marine-hero .slide-controls{pointer-events:auto;z-index:4;gap:0;max-width:90%;border:1px solid #ffffff54;border-radius:32px;padding:1px;background:#042c3b88;backdrop-filter:blur(9px);box-shadow:0 4px 18px #001b3226}
+.marine-hero .slide-controls button{display:grid;place-items:center;flex:none;min-width:0;width:30px;height:40px;padding:0;border-radius:24px;touch-action:manipulation}
+.marine-hero .slide-controls [data-slide]:after{width:8px;height:8px;border:0;border-radius:8px;background:#ffffffad;transition:width .23s ease,background .23s ease}
+.marine-hero .slide-controls [aria-pressed=true]:after{width:25px;background:#efbd5c}
+.marine-hero .slide-controls [data-shift]{width:40px}
+.marine-hero .slide-controls [data-shift]:hover{background:#ffffff24}
+.marine-hero .slide-controls [data-slide]:hover:after{background:#ffde96}
+.marine-hero .slide-controls button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+html:not([dir=rtl]) .slide-controls [data-shift="-1"] svg,[dir=rtl] .slide-controls [data-shift="1"] svg{transform:rotate(180deg)}
+#trip-enquiry .contact-choice .contact-wa{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#25d366}
+#trip-enquiry .contact-choice label svg{display:block;width:21px;height:21px}
+@media(max-width:740px){
+ .marine-home .marine-hero{min-height:max(805px,94svh)}
+ .marine-hero .slide-controls{bottom:249px;inset-inline-end:auto;left:50%;transform:translateX(-50%)}
+ .marine-home .hero-content{padding-bottom:215px}
+ .marine-hero .slide-controls button[data-slide]{flex:1 1 30px;min-width:20px}
+}
+@media(max-width:375px){#trip-enquiry .contact-choice label{font-size:13px;padding:9px 3px;gap:4px}#trip-enquiry .contact-choice input{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.marine-hero .slide-controls [data-slide]:after{transition:none}}
+

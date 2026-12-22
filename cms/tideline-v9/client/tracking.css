@@ -1,12 +1,11 @@
 .track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 #trk-form .card{margin:0 0 18px;padding:clamp(16px,2vw,28px)}
-#trk-form header,.track-actions,.track-events{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#trk-form header,.track-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 #trk-form header{margin-bottom:22px;position:static;padding:0;background:none;border:0;justify-content:flex-start}
 #trk-form h2{margin:0;font-size:20px}
 .track-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font:bold 23px Arial;color:#9b5704;background:#fff1cd}
 .track-icon.meta{font-size:32px;color:#155dbe;background:#e9f2ff}
-.track-note,.track-events span{padding:15px 19px;border-radius:12px;background:#e6f2f2;color:#10484b;margin-bottom:18px}
-.track-events span{font-weight:600;font-size:13px;margin:0;padding:8px 12px}
+.track-note{padding:15px 19px;border-radius:12px;background:#e6f2f2;color:#10484b;margin-bottom:18px}
 #trk-form .check-row{margin:14px 0}
 #trk-form input[aria-invalid=true]{border-color:#a53126}
 .track-actions output{font-weight:600;color:#17634d}
@@ -21,3 +20,24 @@
 @media(max-width:1030px){#trk-form .track-grid{grid-template-columns:1fr}}
 
 #trk-form summary{cursor:pointer;font-weight:700;padding-block:8px}
+
+#trk-form .track-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));gap:12px;margin-top:18px}
+#trk-form .tc-event{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;min-height:62px;border-radius:12px;background:#f8fafc;color:#163955;border:1px solid #d7e1e9;font-weight:650;font-size:14px;cursor:pointer}
+#trk-form .tc-event:has(:checked){background:#eff8f7;border-color:#add7d3;color:#09454a}
+#trk-form .tc-event:hover{border-color:#21767a}
+#trk-form .tc-event input{appearance:none;box-sizing:border-box;flex:none;display:grid;align-items:center;width:44px;height:26px;min-height:0;margin:0;border:0;padding:3px;border-radius:30px;background:#627486;cursor:pointer}
+#trk-form .tc-event input:before{content:"";display:block;justify-self:start;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #1234}
+#trk-form .tc-event input:checked{background:#096a65}
+#trk-form .tc-event input:checked:before{justify-self:end}
+#trk-form .tc-event input:focus-visible{outline:3px solid #bf8416;outline-offset:3px}
+@media(forced-colors:active){#trk-form .tc-event input{appearance:auto}#trk-form .tc-event input:before{display:none}}
+.tc-guide{font-size:15px;line-height:1.6;color:#314c61;font-weight:400}
+.tc-guide h3{font-size:18px;margin:18px 0 4px;color:#062f51}
+.tc-guide p{margin:4px 0 12px}
+.tc-guide dl{border-block:1px solid #e1e8ec;padding-block:4px 14px;margin:15px 0}
+.tc-guide dt{font-weight:700;color:#095f61;margin-top:10px}
+.tc-guide dd{margin:2px 0}
+.tc-help-dialog{border:0;border-radius:18px;width:min(94vw,650px);color:#052f50;padding:26px}
+.tc-help-dialog::backdrop{background:#04233d88}
+.tc-help-dialog form{text-align:end}
+.workspace .tc-help{display:inline-grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;font-size:16px;vertical-align:middle;border-radius:50%;background:#edf7fa;color:#186378}

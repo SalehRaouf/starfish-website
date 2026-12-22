@@ -3,6 +3,7 @@ const googleReviews=reviewsService();
 import {createServer} from "node:http";
 import {timingSafeEqual} from "node:crypto";
 import {readFileSync} from "node:fs";
+let inventory;
 const password=process.env.CMS_PREVIEW_PASSWORD;
 if(!password||password.length<24)throw Error("Set CMS_PREVIEW_PASSWORD");
 const key=Buffer.from("Basic "+Buffer.from("starfish:"+password).toString("base64"));
@@ -20,6 +21,10 @@ createServer((req,res)=>{
  if(auth.length!==key.length||!timingSafeEqual(key,auth)){
   res.writeHead(401,{"WWW-Authenticate":'Basic realm="Star Fish CMS preview"'});
   return res.end("Sign in to preview Star Fish CMS.");
+ }
+ if(req.url.split("?")[0]==="/shared-inventory"){
+  inventory??=import('./inventory.mjs').then(m=>m.inventoryHandler(process.env.SF_INVENTORY_FILE));
+  return inventory.then(handle=>handle(req,res)).catch(()=>{if(!res.headersSent)res.writeHead(503);res.end()})
  }
  if(req.url.split("?")[0]==="/manage-reviews")return googleReviews(req,res,true);
  if(req.url.split("?")[0]!=="/"){res.writeHead(404);return res.end()}

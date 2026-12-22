@@ -1,12 +1,21 @@
 """Build two local review files with no live requests or provider scripts."""
 from pathlib import Path
-import base64,json,re,hashlib
+import base64,json,re,hashlib,sys
+if '--standard' not in sys.argv and '--resources' not in sys.argv:sys.argv.append('--resources')
 root=Path('client')
 data=json.loads((root/'review-data.json').read_text())
 assets={'/'+p.relative_to(root).as_posix():'data:image/'+p.suffix[1:]+';base64,'+base64.b64encode(p.read_bytes()).decode() for p in (root/'assets').rglob('*') if p.is_file()}
-def page(cms):
+if '--resources' in sys.argv:
+ for obj in data['/api/admin/content']['content']['collections']['experiences']:
+  obj['booking']='inquiry'
+def page(cms,private=False):
  s=(root/('cms.html' if cms else 'index.html')).read_text()
  s=re.sub('<link rel="icon"[^>]+>','',s)
+ if cms or private:
+  scripts=['capacity','inventory-store']+(['resources-admin','product-desk','planning','reader','workspace','pdf-runtime'] if cms else ['resources-site'])
+  if not cms and '--resources' in sys.argv:scripts=['capacity','inventory-store','resources-site','online-demo']
+  s=s.replace('</head>','<link rel="stylesheet" href="/resources.css"></head>')
+  s=s.replace('</body>',''.join('<script src="/'+k+'.js"></script>' for k in scripts)+'</body>')
  s=re.sub('<link rel="stylesheet" href="/(.*?)">',lambda m:'<style>'+ (root/m[1]).read_text()+'</style>',s)
  if cms:s=s.replace('href="/"','href="?site=1"')
  else:
@@ -14,10 +23,19 @@ def page(cms):
   s=re.sub('<script defer src="/tracking.js"></script>','',s)
   s=s.replace('<script defer src="/app.js"></script>','').replace('</body>','<script src="/app.js"></script></body>')
  def embed(m):
-  k=m[1];js=(root/k).read_text()
+  k=m[1]
+  if k=='pdf-runtime.js':
+   src='globalThis.sfLoadPDF=async function(){if(globalThis.pdfjsLib)return globalThis.pdfjsLib;if(!Uint8Array.prototype.toHex)Object.defineProperty(Uint8Array.prototype,"toHex",{configurable:true,value:function(){return Array.from(this,x=>x.toString(16).padStart(2,"0")).join("")}});'
+   for name in ['pdf.worker','pdf']:
+    lib=Path('vendor/'+name+'.min.mjs').read_text().rsplit('export{',1)[0].replace('import.meta.url','globalThis.location.href')
+    src+='await (async()=>{'+lib+'\n})();'
+   return '<script>'+src+'return globalThis.pdfjsLib}</script>'
+  js=(root/k).read_text()
+  if k=='inventory-store.js' and '--resources' in sys.argv:
+   js=js.replace("local=location.protocol==='file:'","local=true")
   if k=='review.js':
    js=js[js.index('window.OC_BASE'):]
-   js=js.replace("nativeFetch('/review-data.json').then(r=>r.json())",'Promise.resolve(offlineFixtures)').replace('starfish-tideline-review-5','starfish-client-review-6')
+   js=js.replace("nativeFetch('/review-data.json').then(r=>r.json())",'Promise.resolve(offlineFixtures)').replace('starfish-tideline-review-5','starfish-products-demo-2' if '--resources' in sys.argv else 'starfish-client-review-6')
   if k=='admin.js':
    js=js.replace('href="/" target="_blank"','href="?site=1" target="_blank"').replace("const url='/?preview=1'","const url='?site=1&preview=1'")
    js=js.replace('<a href="/login" target="_top" data-logout>Sign out</a>','')
@@ -41,9 +59,11 @@ def protected_page(code,views):
          "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data: https:; media-src 'self' blob: data: https:; "
          "connect-src 'self' https://starfish-cms-review.onrender.com")
  return code.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'">',1)
-site=page(False)
+public_site=page(False,'example' if '--resources' in sys.argv else False)
+private_site=page(False,True)
 admin=page(True)
 for cms in [False,True]:
+ site=private_site if cms else public_site
  f=data if cms else {k:v for k,v in data.items() if '/admin/' not in k}
  if not cms:
   f['/api/admin/content']={'content':data['/api/admin/content']['content']}
@@ -75,6 +95,8 @@ for cms in [False,True]:
  document.write(view.slice(view.indexOf('<title>')));
  </script>"""
  code=code.replace('DASH',dump(cms)).replace('ADMIN',dump(admin if cms else '')).replace(':SITE;',':'+dump(site)+';').replace('=FIX,offlineAssets=ASSETS;', '='+dump(f)+',offlineAssets='+dump(assets)+';')
+ if '--resources' in sys.argv:
+  code=code.replace('window.sfDashboard=', 'window.sfProductDemo=true;window.sfDashboard=')
  code=protected_page(code,[site,admin] if cms else [site])
  Path('dist').mkdir(exist_ok=True)
  Path('dist/Star-Fish-'+('CMS' if cms else 'Website')+'.html').write_text(code)

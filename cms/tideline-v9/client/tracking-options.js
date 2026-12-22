@@ -4,6 +4,7 @@ function tcAvailability(v,dirty=false){
  const t=trLabel;
  if(!v.live)return t('Live tests are off in preview.','الاختبار الفعلي غير متاح في المعاينة.');
  if(dirty)return t('Save your changes before testing.','احفظ التعديلات قبل الاختبار.');
+ if(v.events?.lead===false)return t('Submitted enquiries is off.','تتبّع الاستفسارات المرسلة متوقف.');
  if(!tcChannels.some(k=>v.providers?.[k]))return t('Add server credentials in your hosting settings first.','أضف مفاتيح الخادم في إعدادات الاستضافة أولًا.');
  if(!tcChannels.some(k=>v.providers?.[k]&&v[k+'On']&&v[k]&&v[k==='ga4'?'serverGa4':'serverMeta']))return t('Enable a service and its server events, then save.','فعّل الخدمة وأحداث الخادم ثم احفظ الإعدادات.');
  return ''

@@ -7,8 +7,15 @@ const sfTrackingFormats={
  tiktok:/^[A-Z0-9]{10,30}$/,
  snap:/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 };
+// Existing projects sent all four events. Preserve that behavior until the owner opts out.
+function sfEventSettings(raw){
+ const keys=['page_view','view_item','whatsapp','lead'];
+ if(raw!==undefined&&(!raw||typeof raw!=='object'||Array.isArray(raw)||
+  Object.keys(raw).some(k=>!keys.includes(k)||typeof raw[k]!=='boolean')))throw Error('events');
+ return Object.fromEntries(keys.map(k=>[k,raw?.[k]!==false]))
+}
 function sfIdentifiers(input){
- const out={};
+ const out={events:sfEventSettings(input.events)};
  for(const [name,pattern] of Object.entries(sfTrackingFormats)){
   const raw=String(input[name]??'').trim();
   const id=['snap','clarity'].includes(name)?raw.toLowerCase():name==='meta'?raw.replace(/\s/g,''):raw.toUpperCase();

@@ -25,7 +25,7 @@ for(const [name,search] of [['CMS',''],['CMS','?site=1'],['Website','']]){
  const request=async(path,method='GET',body)=>{const r=await scope.fetch(path,{method,body:JSON.stringify(body)});assert.equal(r.ok,true);return r.json()};
  const content=await request('/api/content?lang=en');
  assert.equal(content.collections.experiences.length,4);
- assert.ok(content.collections.experiences.every(x=>x.booking==='inquiry'));
+ assert.ok(content.collections.experiences.every(x=>x.booking===('inquiry')));
  assert.ok((await request('/api/content?lang=ar')).dir==='rtl');
  if(cms){
   await request('/api/admin/tracking','PUT',{ga4:'G-TEST12345',ga4On:true});

@@ -64,8 +64,8 @@ function cartsPanel(){const list=salesData.carts;if(!list)return '<div class="em
  ${shown.map(cartCard).join('')||`<div class="empty">${cartFilter==='abandoned'?'No abandoned checkouts. 🎉':'No carts here yet.'}</div>`}`}
 function cartLink(c){
  if(location.protocol!=='file:')return siteOrigin()+'/#/cart/'+c.id;
- const compact=c.lines.map(({id,qty,date,time,guests,tiers})=>({id,qty,date,time,guests,tiers}));
- return 'https://star-fish-tideline.gildedcloth4096.chatgpt.site/#/cart/s-'+btoa(JSON.stringify(compact)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const compact=c.lines.map(({id,qty,date,time,guests,tiers,pool})=>({id,qty,date,time,guests,tiers,pool:pool?{poolOption:pool.poolOption,poolUnits:pool.poolUnits,poolAmounts:pool.poolAmounts}:undefined}));
+ return (window.SFStudio?.siteURL()||'https://starfish-cruises-preview.onrender.com/')+'#/cart/s-'+btoa(JSON.stringify(compact)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 }
 function cartCard(c){
  const who=c.customer||{},[cls,label]=cartState(c),wa=sfPhone(who.whatsapp||(!who.separate&&who.phone)),link=cartLink(c),ar=c.lang==='ar';
@@ -76,7 +76,8 @@ function cartCard(c){
  }).join('\n');
  const first=String(who.name||'').trim().split(/\s+/)[0];
  const msg=ar?`مرحباً${first?' '+first:''}، معك فريق ستار فيش للرحلات البحرية في أبوظبي.\nهذه تفاصيل رحلتك المحفوظة:\n${recap}\n\nيمكنك مراجعة سلتك واستكمال الحجز هنا:\n${link}\n\nهل ترغب في مساعدتنا لاختيار الموعد؟`:`Hi${first?' '+first:' there'}, this is the Star Fish Cruises team in Abu Dhabi. We saved your trip details:\n${recap}\n\nReview your cart and continue your booking here:\n${link}\n\nNeed help with a date or your group size? Just reply to this message.`;
- const action=cartActive(c)&&wa?`<a class="button sf-reach" href="${esc(waLink(wa,msg))}" target="_blank" rel="noopener noreferrer">Reach on WhatsApp</a>`:'';
+ const emailAction=cartActive(c)&&who.email?`<a class="button" href="mailto:${encodeURIComponent(who.email).replace('%40','@')}?subject=Star%20Fish%20Cruises&amp;body=${encodeURIComponent(msg)}">${ar?'متابعة بالبريد':'Follow up by email'}</a>`:'';
+ const action=emailAction+(cartActive(c)&&wa?`<a class="button sf-reach" href="${esc(waLink(wa,msg))}" target="_blank" rel="noopener noreferrer">${ar?'متابعة بواتساب':'Reach on WhatsApp'}</a>`:'');
 
  return `<details class="card enquiry cart-item" data-search="${esc([who.name,who.email,who.phone,items].join(' ').toLowerCase())}"><summary><div class="inbox-row"><span><strong>${esc(who.name||'Anonymous visitor')}</strong> · ${esc(items)}<div class="muted">${esc([salesWhen(c.updated),c.items+' item'+(c.items===1?'':'s'),who.phone].filter(Boolean).join(' · '))}</div></span><span class="pay-amount">${money(c.amount,c.currency||curNow())}</span><span class="badge ${cls}">${label}</span>${action}</div></summary>
  <div class="fields"><div><table class="lines order-lines"><thead><tr><th>Item</th><th>Date</th><th>Qty / guests</th><th>Price</th></tr></thead><tbody>${c.lines.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.date?esc(salesDay(l.date)):'—'}</td><td>${l.tiersText?esc(l.tiersText):l.tiers?.length?esc(l.tiers.map(t=>t.count+' × '+t.label).join(', ')):l.per==='person'?guestsText(l.qty):l.qty+(l.guests?' · '+guestsText(l.guests):'')}</td><td>${money(l.unit*l.qty,c.currency)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">The cart was emptied.</td></tr>'}</tbody></table>

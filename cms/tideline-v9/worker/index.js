@@ -61,7 +61,9 @@ async function api(request,db,path,env){
    const raw=JSON.parse(row?.settings||'{}');config={...sfIdentifiers(raw),serverGa4:raw.serverGa4===true,serverMeta:raw.serverMeta===true}
   }
   if(admin)return json({...config,live,providers:leadStatus(env)});
-  return json(Object.fromEntries(Object.keys(sfTrackingFormats).filter(k=>config[k+'On']).map(k=>[k,config[k]])))
+  const visible=Object.fromEntries(Object.keys(sfTrackingFormats).filter(k=>config[k+'On']).map(k=>[k,config[k]]));
+  if(Object.keys(visible).length&&Object.values(config.events).includes(false))visible.events=config.events;
+  return json(visible)
  }
  if(path==='/api/forms/bookingRequest'&&method==='POST'){
   const v=data.fields||{},channel=v.preferredContact;
@@ -197,6 +199,8 @@ async function siteData(req,env,path){
   const trips=JSON.parse(candidate.draft).collections.experiences;
   for(const trip of trips){
    if(trip.published===false)continue;
+   // This review worker has no verified acquiring provider. Fail closed.
+   if(trip.booking==='online')return reject('Connect a live payment gateway before publishing online bookings.',409);
    const issue=inspectTrip(trip,trips)[0];
    if(issue)return reject(issue.en,400)
   }
@@ -220,6 +224,7 @@ export default {async fetch(request,env){
    if(['/api/admin/content','/api/admin/publish','/api/admin/media','/api/content'].includes(path)||path.startsWith('/api/media/'))return await siteData(request,env,path);
    return await api(request,env.DB,path,env)}catch{return reject('Could not save or load data. Please retry.',503)}
  }
+ if(path==='/robots.txt'||path==='/sitemap.xml')return searchResponse(request,env,'');
  if(path==='/cms'||path==='/cms/')path='/cms.html';
  if(['/cms.html','/admin.js','/quality.js'].includes(path)&&!await canManage(request,env))return reject('Owner access required.',403);
  if(path==='/'||/^\/(products|trips|about|contact|destinations|checkout|terms|privacy|blog)(\/|$)/.test(path))path='/index.html';
@@ -228,6 +233,7 @@ export default {async fetch(request,env){
  const type=path.split('.').pop(),mime={css:'text/css',html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',webp:'image/webp'}[type];
  if(!mime)return reject("Unknown type",404);const decoded=atob(files[path]);
  const bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));
+ if(path==='/index.html')return searchResponse(request,env,new TextDecoder().decode(bytes));
  const body=path==='/review.js'?'window.sfServer=true;\n'+new TextDecoder().decode(bytes):bytes;
  return new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':mime+(mime.startsWith('image/')?'':'; charset=utf-8'),'Cache-Control':mime.startsWith('image/')?'private,max-age=86400':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}})
 }}

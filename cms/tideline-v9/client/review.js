@@ -11,6 +11,15 @@ function sfPhone(raw){
  return /^[1-9]\d{7,14}$/.test(d)&&!/^9715\d{0,7}$/.test(d)?d:'';
 }
 const sfOnline=Boolean(window.sfServer);if(sfOnline)document.getElementById('local-review')?.remove();
+// Resolve references in row order. New products join automatic rows at the end.
+function sfRowProducts(row,products){
+ const pool=new Map(products.map(x=>[x.id,x])),result=[];
+ for(const key of row.products||[]){
+  if(pool.has(key)){result.push(pool.get(key));pool.delete(key)}
+ }
+ if(row.allTrips)result.push(...pool.values());
+ return result
+}
 function sfMigrate(state){
  for(const settings of [state.live?.settings,state.draft?.settings]){
   if(!settings)continue;
@@ -28,6 +37,10 @@ window.fetch=async(input,options={})=>{
  const f=await fixtures,state=JSON.parse(localStorage.getItem(reviewKey)||'null')||{draft:f['/api/admin/content'].content,live:f['/api/admin/content'].content,inbox:f['/api/admin/enquiries'],revision:0,history:[]};
  const method=options.method||'GET',data=typeof options.body==='string'?JSON.parse(options.body):{};
  const reply=(obj,status=200)=>new Response(JSON.stringify(obj),{status}),save=()=>localStorage.setItem(reviewKey,JSON.stringify(state));
+ if(window.sfProductDemo&&window.sfDashboard&&!state.demoSeed){
+  state.demoSeed=true;
+  state.inbox.unshift({id:'DEMO003',created:new Date().toISOString(),status:'Open',notes:'',payload:{name:'Demo · Party of 3',email:'guest@starfish.example',phone:'+971500000000',_form:'bookingRequest',item:'Sunset Barbecue Cruise',date:new Date(Date.now()+28*3600000).toISOString().slice(0,10),time:'16:00',guests:3,preferredContact:'email',bookingType:'Booking request',poolProduct:'sunset-bbq',poolOption:'example-1',poolLabel:'Shared cruise',poolUnits:1,poolAmounts:{},poolExtras:[]}});save()
+ }
 
  sfMigrate(state);
  if(path==='/api/tracking'||path==='/api/admin/tracking'){
@@ -86,11 +99,11 @@ window.fetch=async(input,options={})=>{
   if(method==='PUT'){if(data.revision!==state.revision)return reply({error:'Refresh to load the latest draft.'},409);state.draft=data.content;state.revision++;save()}
   return reply({...f[path],content:state.draft,revision:state.revision})
  }
- if(path==='/api/admin/publish'&&method==='POST'){state.live=state.draft;save();return reply({updated:new Date().toISOString()})}
+ if(path==='/api/admin/publish'&&method==='POST'){if(state.draft.collections.experiences.some(x=>x.booking==='online'&&x.published!==false))return new Response('Payment gateway required',{status:409});state.live=state.draft;save();return reply({updated:new Date().toISOString()})}
  if(path==='/api/content'){
   const lang=url.searchParams.get('lang');if(!lang)return reply(state.live);
-  const local=v=>Array.isArray(v)?v.map(local):v&&typeof v==='object'?(Object.hasOwn(v,'en')?v[lang]||v.en:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,local(x)]))):v;
-  const content=local(state.live);for(const k of content.hidden||[]){const [p,s]=k.split('.');if(content.pages[p])delete content.pages[p][s]}const codes=content.collections.coupons||[];window.sfPromotion=code=>codes.find(p=>p.code?.toUpperCase()===code);delete content.collections.coupons;for(const k in content.collections)content.collections[k]=content.collections[k].filter(item=>item.published!==false);content.lang=lang;content.dir=lang==='ar'?'rtl':'ltr';return reply(content)
+  const local=v=>Array.isArray(v)?v.map(local):v&&typeof v==='object'?((Object.hasOwn(v,'en')||Object.hasOwn(v,'ar'))&&Object.keys(v).every(k=>k==='ar'||k==='en')?v[lang]||v.en||'':Object.fromEntries(Object.entries(v).map(([k,x])=>[k,local(x)]))):v;
+  const content=local(state.live);if(window.sfProductDemo)for(const trip of content.collections.experiences)trip.booking='inquiry';for(const k of content.hidden||[]){const [p,s]=k.split('.');if(content.pages[p])delete content.pages[p][s]}const codes=content.collections.coupons||[];window.sfPromotion=code=>codes.find(p=>p.code?.toUpperCase()===code);delete content.collections.coupons;for(const k in content.collections)content.collections[k]=content.collections[k].filter(item=>item.published!==false);content.lang=lang;content.dir=lang==='ar'?'rtl':'ltr';return reply(content)
  }
  if(path==='/api/admin/enquiries'){
   if(method==='PUT'){const item=state.inbox.find(x=>x.id===data.id);if(item){item.status=data.status;item.notes=data.notes;save()}}
@@ -121,6 +134,7 @@ document.addEventListener('submit',async event=>{
  if(form.elements.phone){for(const n of ['phone','whatsapp']){const el=form.elements[n];if(el)el.setCustomValidity((n==='phone'||!form.elements.sameWa?.checked)&&!sfPhone(el.value)?'Enter a valid number including country code.':'')}}
  if(!form.reportValidity()||form.dataset.finished)return;
  if(form.dataset.checkout==='cart'){
+ if(window.sfProductDemo&&window.SFOnline)return SFOnline.start(form);
  form.dataset.finished='1';if(!await window.sfFinishCart(form)){delete form.dataset.finished;return}
  }
  const ar=document.documentElement.lang==='ar';

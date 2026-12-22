@@ -10,7 +10,7 @@ const br=v=>esc(v).replace(/\n/g,'<br>');
 const CFG=window.ORIGINAL_SITE||{},API=CFG.api||'';
 const params=new URLSearchParams(location.search),preview=params.has('preview');
 const UI={
- en:{reviews:'Reviews',noReviews:'No reviews yet. Be the first to share your experience.',writeReview:'Write a review',yourRating:'Your rating',yourName:'Your name',yourReview:'Your review (optional)',sendReview:'Send review',reviewThanks:'Thank you! Your review will appear after we check it.',reviewVerified:'Verified booking',reviewOf:(a,n)=>a+' out of 5 · '+n+(n===1?' review':' reviews'),chooseRating:'Please choose a rating.',reviewFrom:'Thanks for travelling with us! Tell others how it was.',star:n=>n+(n===1?' star':' stars'),from:'From',departure:'Departure time',chooseTime:'Please choose a departure time.',pickupLabel:'Hotel or pickup address',pickupHelp:'Optional. We pick you up from here.',pickupShort:'Pickup',coupon:'Coupon code',apply:'Apply',couponOk:(c,a)=>'Coupon '+c+' applied: −'+a,couponErr:{invalid:'This coupon code isn’t valid.',notYet:'This coupon isn’t active yet.',expired:'This coupon has expired.',minimum:a=>'This coupon needs an order of at least '+a+'.',usedUp:'This coupon has been used up.',notApply:'This coupon doesn’t apply to this order.'},discount:'Discount',cookies:'Cookie settings',inPlace:p=>'Book in '+p,overview:'Overview',highlights:'Highlights',itinerary:'Itinerary',included:'What’s included',excluded:'Not included',knowBefore:'Know before you go',bring:'What to bring',meeting:'Meeting point',openMap:'Open in Maps',cancellation:'Cancellation policy',languages:'Languages',duration:'Duration',groupSize:(a,b)=>a>1?a+'–'+b+' travellers':'Up to '+b+' travellers',travellers:'Travellers',ages:(a,b)=>'Age '+a+'–'+b,agesPlus:a=>'Age '+a+'+',free:'Free',travellersCheck:(a,b)=>a>1?'Please choose '+a+' to '+b+' travellers.':'Please choose up to '+b+' travellers.',payingTraveller:'Please add at least one paying traveller.',noDates:'No dates are open for online booking right now. Send us a request and we will find a day for you.',left:n=>n+' left',full:'Full',prevMonth:'Previous month',nextMonth:'Next month',pickDate:'Pick a date in the calendar',photoN:(i,n)=>'Photo '+i+' of '+n,viewLarger:'View larger',prevPhoto:'Previous photo',nextPhoto:'Next photo',close:'Close',dateFull:'That day is full. Please choose another date.',more:'Read more',back:'Back',all:'All',send:'Send message',sending:'Sending…',required:'Required',menu:'Menu',view:'View project',contact:'Contact',call:'Call',email:'Email',whatsapp:'WhatsApp',map:'Open map',privacy:'Privacy Policy',terms:'Terms and Conditions',rights:'All rights reserved.',powered:'Powered by',notFound:'This page could not be found.',home:'Back to home',choose:'Choose…',error:'Something went wrong. Please try again or contact us directly.',check:'Please check the highlighted fields.',down:'We’ll be right back.',downText:'The website could not load. Please refresh in a moment.',latest:'More from the blog',allPosts:'View all posts',blog:'Blog',minutes:'min read',addCart:'Add to cart',added:'Added to cart',buy:'Buy now',soldOut:'Sold out',cart:'Cart',emptyCart:'Your cart is empty.',total:'Total',checkout:'Checkout',continue:'Continue shopping',remove:'Remove',yourDetails:'Your details',name:'Full name',email:'Email',phone:'Phone (optional)',payWith:'Pay with',pay:'Pay',payNow:'Pay securely',redirecting:'Opening the secure payment page…',secure:'You will pay on the gateway’s secure page. We never see your card details.',noPay:'Online payment is not available right now. Please contact us to complete your order.',paid:'Payment received',paidText:'Thank you. A receipt is on its way to your email.',pending:'Confirming your payment…',pendingText:'This usually takes a few seconds. You can keep this page open.',slow:'We are still waiting for confirmation from the payment provider. If you were charged, we will confirm by email; you do not need to pay again.',failed:'The payment did not go through',failedText:'No money was taken. You can try again or choose another method.',tryAgain:'Try again',linkTitle:'Payment request',linkPaid:'This payment has already been made. Thank you.',linkVoid:'This payment link is no longer active.',order:'Your order',unknownPay:'We could not find this payment on this device. If you completed it, a confirmation will arrive by email.',bookNow:'Book now',bookPay:'Book now & pay',checkAvail:'Check availability',perPerson:'per person',perBooking:'per booking',was:'Usual price',youSave:'You save',date:'Date',chooseDate:'Please choose a date',guests:'Guests',quantity:'Quantity',guestsN:n=>n+' guest'+(n===1?'':'s'),whatsappNo:'WhatsApp number',sameWa:'My WhatsApp is the same number',phoneReq:'Phone',emailOpt:'Email (optional)',message:'Message (optional)',sendRequest:'Send request',requestTitle:'Request to book',requestNote:'We’ll check availability and confirm with you. Nothing is charged now.',requestSent:'Request sent',requestText:c=>'Thank you. '+c+' has your request and will get back to you shortly.',sendWa:'Send it on WhatsApp too',fullyBooked:'Fully booked',payOn:g=>'You’ll pay on the secure '+g+' page. We never see your card details.',testNote:'Test mode: pay with a test card. No real money is taken.',chargeNote:(c,r,base)=>'Your card is charged in '+c+' (1 '+base+' = '+r+' '+c+').',chargeTotal:m=>'Total charged: '+m+'.',orderNo:'Order',confirmed:'Booking confirmed',invoice:'View your invoice',details:'Details',addedShort:'Added',restoring:'Restoring your cart…',dateGone:'An item’s date has passed and was removed from your cart.',pickNew:'Choose a new date'},
+ en:{reviews:'Reviews',noReviews:'No reviews yet. Be the first to share your experience.',writeReview:'Write a review',yourRating:'Your rating',yourName:'Your name',yourReview:'Your review (optional)',sendReview:'Send review',reviewThanks:'Thank you! Your review will appear after we check it.',reviewVerified:'Verified booking',reviewOf:(a,n)=>a+' out of 5 · '+n+(n===1?' review':' reviews'),chooseRating:'Please choose a rating.',reviewFrom:'Thanks for travelling with us! Tell others how it was.',star:n=>n+(n===1?' star':' stars'),from:'From',departure:'Departure time',chooseTime:'Please choose a departure time.',pickupLabel:'Hotel or pickup address',pickupHelp:'Optional. We pick you up from here.',pickupShort:'Pickup',coupon:'Coupon code',apply:'Apply',couponOk:(c,a)=>'Coupon '+c+' applied: −'+a,couponErr:{invalid:'This coupon code isn’t valid.',notYet:'This coupon isn’t active yet.',expired:'This coupon has expired.',minimum:a=>'This coupon needs an order of at least '+a+'.',usedUp:'This coupon has been used up.',notApply:'This coupon doesn’t apply to this order.'},discount:'Discount',cookies:'Cookie settings',inPlace:p=>'Book in '+p,overview:'Overview',highlights:'Highlights',itinerary:'Itinerary',included:'What’s included',excluded:'Not included',knowBefore:'Know before you go',bring:'What to bring',meeting:'Meeting point',openMap:'Open in Maps',cancellation:'Cancellation policy',languages:'Languages',duration:'Duration',groupSize:(a,b)=>a>1?a+'–'+b+' travellers':'Up to '+b+' travellers',travellers:'Travellers',ages:(a,b)=>'Age '+a+'–'+b,agesPlus:a=>'Age '+a+'+',free:'Free',travellersCheck:(a,b)=>a>1?'Please choose '+a+' to '+b+' travellers.':'Please choose up to '+b+' travellers.',payingTraveller:'Please add at least one paying traveller.',noDates:'No dates are open for online booking right now. Send us a request and we will find a day for you.',left:n=>n+' left',full:'Full',prevMonth:'Previous month',nextMonth:'Next month',pickDate:'Pick a date in the calendar',photoN:(i,n)=>'Photo '+i+' of '+n,viewLarger:'View larger',prevPhoto:'Previous photo',nextPhoto:'Next photo',close:'Close',dateFull:'That day is full. Please choose another date.',more:'Read more',back:'Back',all:'All',send:'Send message',sending:'Sending…',required:'Required',menu:'Menu',view:'View project',contact:'Contact',call:'Call',email:'Email',whatsapp:'WhatsApp',map:'Open map',privacy:'Privacy Policy',terms:'Terms and Conditions',rights:'All rights reserved.',powered:'Powered by',notFound:'This page could not be found.',home:'Back to home',choose:'Choose…',error:'Something went wrong. Please try again or contact us directly.',check:'Please check the highlighted fields.',down:'We’ll be right back.',downText:'The website could not load. Please refresh in a moment.',latest:'More from the blog',allPosts:'View all posts',blog:'Blog',minutes:'min read',addCart:'Add to cart',added:'Added to cart',buy:'Buy now',soldOut:'Sold out',cart:'Cart',emptyCart:'Your cart is empty.',total:'Total',checkout:'Checkout',continue:'Continue shopping',remove:'Remove',yourDetails:'Your details',name:'Full name',email:'Email',phone:'Phone (optional)',payWith:'Pay with',pay:'Pay',payNow:'Pay securely',redirecting:'Opening the secure payment page…',secure:'You will pay on the gateway’s secure page. We never see your card details.',noPay:'Online payment is not available right now. Please contact us to complete your order.',paid:'Payment received',paidText:'Thank you. A receipt is on its way to your email.',pending:'Confirming your payment…',pendingText:'This usually takes a few seconds. You can keep this page open.',slow:'We are still waiting for confirmation from the payment provider. If you were charged, we will confirm by email; you do not need to pay again.',failed:'The payment did not go through',failedText:'No money was taken. You can try again or choose another method.',tryAgain:'Try again',linkTitle:'Payment request',linkPaid:'This payment has already been made. Thank you.',linkVoid:'This payment link is no longer active.',order:'Your order',unknownPay:'We could not find this payment on this device. If you completed it, a confirmation will arrive by email.',bookNow:'Book now',bookPay:'Book now & pay',checkAvail:'Check availability',perPerson:'per guest',perBooking:'per booking',was:'Usual price',youSave:'You save',date:'Date',chooseDate:'Please choose a date',guests:'Guests',quantity:'Quantity',guestsN:n=>n+' guest'+(n===1?'':'s'),whatsappNo:'WhatsApp number',sameWa:'My WhatsApp is the same number',phoneReq:'Phone',emailOpt:'Email (optional)',message:'Message (optional)',sendRequest:'Send request',requestTitle:'Request to book',requestNote:'We’ll check availability and confirm with you. Nothing is charged now.',requestSent:'Request sent',requestText:c=>'Thank you. '+c+' has your request and will get back to you shortly.',sendWa:'Send it on WhatsApp too',fullyBooked:'Fully booked',payOn:g=>'You’ll pay on the secure '+g+' page. We never see your card details.',testNote:'Test mode: pay with a test card. No real money is taken.',chargeNote:(c,r,base)=>'Your card is charged in '+c+' (1 '+base+' = '+r+' '+c+').',chargeTotal:m=>'Total charged: '+m+'.',orderNo:'Order',confirmed:'Booking confirmed',invoice:'View your invoice',details:'Details',addedShort:'Added',restoring:'Restoring your cart…',dateGone:'An item’s date has passed and was removed from your cart.',pickNew:'Choose a new date'},
  ar:{reviews:'التقييمات',noReviews:'لا توجد تقييمات بعد. كن أول من يشارك تجربته.',writeReview:'اكتب تقييمك',yourRating:'تقييمك',yourName:'اسمك',yourReview:'رأيك (اختياري)',sendReview:'إرسال التقييم',reviewThanks:'شكرًا لك! سيظهر تقييمك بعد مراجعته.',reviewVerified:'حجز مؤكد',reviewOf:(a,n)=>a+' من 5 · '+n+' تقييم',chooseRating:'يرجى اختيار التقييم.',reviewFrom:'شكرًا لسفرك معنا! أخبر الآخرين عن تجربتك.',star:n=>n+' نجوم',from:'يبدأ من',departure:'موعد الانطلاق',chooseTime:'يرجى اختيار موعد الانطلاق.',pickupLabel:'الفندق أو عنوان الاستلام',pickupHelp:'اختياري. نستلمك من هنا.',pickupShort:'الاستلام',coupon:'كود الخصم',apply:'تطبيق',couponOk:(c,a)=>'تم تطبيق الكود '+c+': −'+a,couponErr:{invalid:'كود الخصم غير صحيح.',notYet:'هذا الكود لم يبدأ بعد.',expired:'انتهت صلاحية هذا الكود.',minimum:a=>'هذا الكود يحتاج طلبًا بقيمة '+a+' على الأقل.',usedUp:'تم استخدام هذا الكود بالكامل.',notApply:'هذا الكود لا ينطبق على هذا الطلب.'},discount:'الخصم',cookies:'إعدادات الكوكيز',inPlace:p=>'احجز في '+p,overview:'نظرة عامة',highlights:'أبرز ما في الرحلة',itinerary:'برنامج الرحلة',included:'يشمل',excluded:'لا يشمل',knowBefore:'معلومات قبل الرحلة',bring:'ماذا تحضر معك',meeting:'نقطة التجمع',openMap:'افتح الخريطة',cancellation:'سياسة الإلغاء',languages:'اللغات',duration:'المدة',groupSize:(a,b)=>a>1?'من '+a+' إلى '+b+' مسافرين':'حتى '+b+' مسافرين',travellers:'المسافرون',ages:(a,b)=>'العمر '+a+'–'+b,agesPlus:a=>'العمر '+a+'+',free:'مجانًا',travellersCheck:(a,b)=>a>1?'يرجى اختيار من '+a+' إلى '+b+' مسافرين.':'يرجى اختيار حتى '+b+' مسافرين.',payingTraveller:'يرجى إضافة مسافر واحد على الأقل بسعر.',noDates:'لا توجد تواريخ متاحة للحجز أونلاين الآن. أرسل لنا طلبًا وسنجد لك يومًا مناسبًا.',left:n=>'متبقي '+n,full:'مكتمل',prevMonth:'الشهر السابق',nextMonth:'الشهر التالي',pickDate:'اختر تاريخًا من التقويم',photoN:(i,n)=>'صورة '+i+' من '+n,viewLarger:'عرض أكبر',prevPhoto:'الصورة السابقة',nextPhoto:'الصورة التالية',close:'إغلاق',dateFull:'هذا اليوم مكتمل. يرجى اختيار تاريخ آخر.',more:'اقرأ المزيد',back:'رجوع',all:'الكل',send:'إرسال الرسالة',sending:'جارٍ الإرسال…',required:'مطلوب',menu:'القائمة',view:'عرض المشروع',contact:'تواصل',call:'اتصال',email:'البريد',whatsapp:'واتساب',map:'افتح الخريطة',privacy:'سياسة الخصوصية',terms:'الشروط والأحكام',rights:'جميع الحقوق محفوظة.',powered:'مدعوم من',notFound:'تعذر العثور على هذه الصفحة.',home:'العودة للرئيسية',choose:'اختر…',error:'حدث خطأ. حاول مرة أخرى أو تواصل معنا مباشرة.',check:'يرجى مراجعة الحقول المحددة.',down:'سنعود قريباً.',downText:'تعذر تحميل الموقع. يرجى التحديث بعد قليل.',latest:'المزيد من المدونة',allPosts:'كل المقالات',blog:'المدونة',minutes:'دقائق قراءة',addCart:'أضف إلى السلة',added:'تمت الإضافة إلى السلة',buy:'اشترِ الآن',soldOut:'نفدت الكمية',cart:'السلة',emptyCart:'سلتك فارغة.',total:'الإجمالي',checkout:'إتمام الشراء',continue:'متابعة التسوق',remove:'إزالة',yourDetails:'بياناتك',name:'الاسم بالكامل',email:'البريد الإلكتروني',phone:'الهاتف (اختياري)',payWith:'الدفع عبر',pay:'ادفع',payNow:'ادفع بأمان',redirecting:'جارٍ فتح صفحة الدفع الآمنة…',secure:'ستدفع في صفحة الدفع الآمنة لمزوّد الخدمة، ولا نطّلع على بيانات بطاقتك.',noPay:'الدفع الإلكتروني غير متاح حالياً. يرجى التواصل معنا لإتمام طلبك.',paid:'تم استلام الدفع',paidText:'شكراً لك. سيصلك الإيصال على بريدك الإلكتروني.',pending:'جارٍ تأكيد الدفع…',pendingText:'يستغرق ذلك عادةً بضع ثوانٍ. يمكنك إبقاء هذه الصفحة مفتوحة.',slow:'ما زلنا ننتظر التأكيد من مزوّد الدفع. إذا تم الخصم من حسابك فسنؤكد لك بالبريد، ولا داعي للدفع مرة أخرى.',failed:'لم تتم عملية الدفع',failedText:'لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى أو اختيار وسيلة أخرى.',tryAgain:'حاول مرة أخرى',linkTitle:'طلب دفع',linkPaid:'تم سداد هذا المبلغ بالفعل. شكراً لك.',linkVoid:'رابط الدفع هذا لم يعد فعّالاً.',order:'طلبك',unknownPay:'لم نجد هذه العملية على هذا الجهاز. إذا أتممت الدفع فسيصلك التأكيد بالبريد.',bookNow:'احجز الآن',bookPay:'احجز وادفع الآن',checkAvail:'تحقق من التوفر',perPerson:'للفرد',perBooking:'للحجز',was:'السعر المعتاد',youSave:'وفّرت',date:'التاريخ',chooseDate:'يرجى اختيار التاريخ',guests:'عدد الأفراد',quantity:'الكمية',guestsN:n=>n===1?'فرد واحد':n===2?'فردان':n+' '+(n<=10?'أفراد':'فرداً'),whatsappNo:'رقم واتساب',sameWa:'رقم واتساب هو نفس رقم الهاتف',phoneReq:'رقم الهاتف',emailOpt:'البريد الإلكتروني (اختياري)',message:'رسالة (اختياري)',sendRequest:'أرسل الطلب',requestTitle:'طلب حجز',requestNote:'سنتحقق من التوفر ونؤكد معك. لن يتم خصم أي مبلغ الآن.',requestSent:'تم إرسال الطلب',requestText:c=>'شكراً لك. وصل طلبك إلى '+c+' وسيتم التواصل معك قريباً.',sendWa:'أرسله على واتساب أيضاً',fullyBooked:'مكتمل الحجز',payOn:g=>'ستدفع في صفحة '+g+' الآمنة، ولا نطّلع على بيانات بطاقتك.',testNote:'وضع التجربة: ادفع ببطاقة تجريبية. لن يُخصم أي مبلغ حقيقي.',chargeNote:(c,r,base)=>'سيتم الخصم من بطاقتك بعملة '+c+' (1 '+base+' = '+r+' '+c+').',chargeTotal:m=>'إجمالي المبلغ المخصوم: '+m+'.',orderNo:'الطلب',confirmed:'تم تأكيد الحجز',invoice:'عرض الفاتورة',details:'التفاصيل',addedShort:'تمت الإضافة',restoring:'جارٍ استعادة سلتك…',dateGone:'انتهى موعد أحد العناصر فتمت إزالته من سلتك.',pickNew:'اختر موعداً جديداً'}};
 let MODEL,C,lang,t,PAY=null;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -21,10 +21,12 @@ async function load(){
  const codes=MODEL.locales.map(l=>l.code);
  lang=params.get('lang')||(()=>{try{return localStorage.getItem('lang')}catch{return null}})()||(codes.includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):codes[0]);
  if(!codes.includes(lang))lang=codes[0];
+ if(document.querySelector('meta[name=sf-public]')?.content==='1'&&!params.has('lang'))lang='en';
  t=(k,...a)=>{const v=(UI[lang]||UI.en)[k]??UI.en[k];return typeof v==='function'?v(...a):v};
  if(MODEL.payments)PAY=await fetch(API+'/api/payments/options').then(r=>r.ok?r.json():null).catch(()=>null);
  if(preview){const r=await fetch('/api/admin/content',{cache:'no-store'});if(!r.ok)throw Error('preview');C=localize((await r.json()).content);$('#preview-bar').hidden=false}
  else{const r=await fetch(API+'/api/content?lang='+lang);if(!r.ok)throw Error();C=await r.json()}
+ if(window.SFTripPools)await SFTripPools.load(C.collections.experiences,ml,esc);
 }
 // In preview the draft arrives with every language; keep the chosen one (falling back to the first).
 function localize(doc){const codes=MODEL.locales.map(l=>l.code),def=codes[0];
@@ -106,7 +108,7 @@ const payOnline=()=>Boolean(PAY?.providers?.length);
 function offer(c,item){const s=c.sell,price=Number(item[s.priceField])||0,market=s.marketPriceField?Number(item[s.marketPriceField])||0:0,off=price>0&&market>price?Math.round((1-price/market)*100):0;
  return {price,market:off?market:0,off,sold:Boolean(s.soldOutField&&item[s.soldOutField]),mode:(s.modeField&&item[s.modeField]==='inquiry')||!(price>0)?'inquiry':'online'}}
 const perLabel=c=>c.sell.unit==='person'?t('perPerson'):c.sell.unit==='booking'?t('perBooking'):'';
-function priceHtml(c,item,big){const o=offer(c,item);if(!(o.price>0))return '';const per=perLabel(c),from=tiersOf(c,item).length?`<small class="per">${t('from')}</small> `:'';
+function priceHtml(c,item,big){const o=offer(c,item);if(!(o.price>0))return '';const per=item.poolBasis==='item'?ml('Per private trip','للرحلة الخاصة'):perLabel(c),from=tiersOf(c,item).length?`<small class="per">${t('from')}</small> `:'';
  return `<p class="price${big?' big':''}">${o.market?`<s class="was"><span class="sr">${t('was')}: </span>${money(o.market)}</s> `:''}${from}<span class="now">${money(o.price)}</span>${per?` <small class="per">${per}</small>`:''}${o.off?` <span class="off">−${o.off}%</span>`:''}</p>`}
 const needsChoice=c=>c.sell.date||c.sell.unit!=='item'||c.sell.guests;
 function buyButtons(col,c,x,href){const o=offer(c,x);
@@ -118,7 +120,10 @@ const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().
 const today=()=>new Date(Date.now()+14400000).toISOString().slice(0,10);
 // ---- Trips: prices by traveller type, group size, the days a trip runs and places per day ----
 // The server checks all of this again at checkout; this only shapes what the customer can pick.
-const tiersOf=(c,item)=>c.sell.unit==='person'&&c.sell.tiersField&&Array.isArray(item?.[c.sell.tiersField])?item[c.sell.tiersField].filter(x=>x&&x.id&&String(x.label||'').trim()&&Number(x.price)>=0):[];
+const tiersOf=(c,item)=>{
+ const o=window.SFTripPools?.choice?.(item?.id);
+ if(o?.pricing==='person'&&o.bands?.length)return o.bands.map(b=>({id:b.id,label:ml(b.en,b.ar||b.en),ageMin:b.lo,ageMax:b.hi===120?0:b.hi,price:b.price}));
+ return c.sell.unit==='person'&&c.sell.tiersField&&Array.isArray(item?.[c.sell.tiersField])?item[c.sell.tiersField].filter(x=>x&&x.id&&String(x.label||'').trim()&&Number(x.price)>=0):[]};
 function groupOf(c,item){const s=c.sell;if(s.unit!=='person')return {min:s.minQuantity,max:s.maxQuantity};const n=k=>Number(item[k])||0;
  const hi=s.maxGuestsField&&n(s.maxGuestsField)>=1?Math.floor(n(s.maxGuestsField)):s.maxQuantity,lo=s.minGuestsField&&n(s.minGuestsField)>=1?Math.floor(n(s.minGuestsField)):s.minQuantity;
  return {min:Math.max(1,Math.min(lo,hi)),max:Math.max(1,hi)}}
@@ -137,23 +142,25 @@ const readPick=str=>Object.fromEntries(String(str||'').split(',').map(x=>x.split
 const avail={};
 async function loadAvail(col,id){const k=col+'/'+id;if(avail[k])return avail[k];avail[k]={left:{}};
  try{const r=await fetch(API+'/api/availability/'+encodeURIComponent(col)+'/'+encodeURIComponent(id),{cache:'no-store'});if(r.ok)avail[k]=await r.json()}catch{}return avail[k]}
-const leftOn=(col,id,d)=>{const a=avail[col+'/'+id];if(!a||!a.left)return null;
+const leftOn=(col,id,d)=>{if(col==='experiences'&&window.SFTripPools?.full(id,d))return 0;const a=avail[col+'/'+id];if(!a||!a.left)return null;
  // A day with departures: full when every departure is full; otherwise the most places left on one departure.
  if(!d.includes(' ')&&a.times?.length){const v=a.times.map(t=>Object.hasOwn(a.left,d+' '+t)?a.left[d+' '+t]:null);return v.some(x=>x===null)?null:Math.max(...v)}
  return Object.hasOwn(a.left,d)?a.left[d]:null};
 // Departure times for the chosen day (places left come from the server when the trip has a daily limit).
 function drawTimes(form){const box=form.querySelector('[data-times]');if(!box)return;const [col,id]=(form.dataset.book||form.dataset.request).split('/'),c=sellColl(col),item=coll(col).find(x=>x.id===id),d=form.elements.date.value,cur=form.elements.time.value;
  if(!d){box.hidden=true;return}box.hidden=false;
- const times=timesOf(c,item),list=box.querySelector('.time-chips');
- const open=times.filter(tm=>leftOn(col,id,d+' '+tm)!==0);if(open.length===1)form.elements.time.value=open[0];else if(!open.includes(cur))form.elements.time.value='';
+ const opt=window.SFTripPools?.choice(id),times=opt?opt.slots.map(a=>a.start).sort():timesOf(c,item),list=box.querySelector('.time-chips');
+ const open=times.filter(tm=>(!opt||SFTripPools.left(id,d,tm)>0)&&leftOn(col,id,d+' '+tm)!==0);if(!open.includes(cur))form.elements.time.value=open[0]||'';
  const current=form.elements.time.value;
+ if(cur&&current&&cur!==current)box.dataset.moved=current;
+ if(box.dataset.moved!==current)delete box.dataset.moved;
  list.classList.add('slots');
  const periods=[[0,12,'sun',ml('Morning','صباحاً')],[12,17,'day',ml('Afternoon','بعد الظهر')],[17,24,'moon',ml('Evening','مساءً')]];
- list.innerHTML=periods.map(([lo,hi,k,label])=>{
+ list.innerHTML=(box.dataset.moved?`<p role="status" class="sf-change">${ml('Your previous time is unavailable. Check the new time','الموعد السابق غير متاح. راجع الموعد الجديد')} · ${esc(current)}</p>`:'')+periods.map(([lo,hi,k,label])=>{
  const group=times.filter(x=>+x.slice(0,2)>=lo&&+x.slice(0,2)<hi);if(!group.length)return '';
  return `<div class="daypart"><span>${mark(k,18)} ${label}</span><div>${group.map(tm=>{
- const left=leftOn(col,id,d+' '+tm),full=left===0,end=endOf(c,item,tm);
- return `<button type="button" class="time-chip${tm===current?' on':''}" data-time="${tm}" aria-pressed="${tm===current}" ${full?'disabled':''} dir="ltr"><b>${tm}${end?' – '+esc(end):''}</b>${left!==null&&left<=5?`<small>${full?t('full'):t('left',left)}</small>`:''}</button>`
+ const full=!open.includes(tm),end=opt?.slots.find(a=>a.start===tm)?.end||endOf(c,item,tm);
+ return `<button type="button" class="time-chip${tm===current?' on':''}" data-time="${tm}" aria-pressed="${tm===current}" ${full?'disabled aria-label="'+esc(tm+' · '+t('full'))+'"':''} dir="ltr"><b>${tm}${end?' – '+esc(end):''}</b></button>`
  }).join('')}</div></div>`}).join('')
 }
 
@@ -171,7 +178,7 @@ function drawCal(el){const [col,id]=el.dataset.cal.split('/'),c=sellColl(col),it
  const title=new Date(Date.UTC(y,mo-1,15)).toLocaleDateString(loc,{month:'long',year:'numeric',timeZone:'UTC'});
  const cells=[...Array(pad)].map(()=>'<span class="cal-pad"></span>');
  for(let n=1;n<=days;n++){const d=month+'-'+String(n).padStart(2,'0'),left=leftOn(col,id,d),open=dayOk(c,item,d),full=open&&left===0,label=new Date(d+'T12:00:00Z').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-  cells.push(`<button type="button" class="cal-day${d===value?' on':''}${full?' full':''}" data-day="${d}" ${open&&!full?'':'disabled'} aria-pressed="${d===value}" aria-label="${esc(label+(full?' · '+t('full'):left!==null&&left<=5&&open?' · '+t('left',left):''))}">${n}${open&&left!==null&&(full||left<=5)?`<small>${full?t('full'):t('left',left)}</small>`:''}</button>`)}
+  cells.push(`<button type="button" class="cal-day${d===value?' on':''}${full?' full':''}" data-day="${d}" ${open&&!full?'':'disabled'} aria-pressed="${d===value}" aria-label="${esc(label+(full?' · '+t('full'):left>0&&left<5&&open?' · '+ml('Limited availability','أماكن محدودة'):''))}">${n}${full?`<small>${t('full')}</small>`:''}</button>`)}
  el.innerHTML=`<div class="cal-head"><button type="button" class="cal-nav" data-cal-nav="-1" aria-label="${esc(t('prevMonth'))}" ${month<=monthOf(min)?'disabled':''}>${rtl?'›':'‹'}</button><strong>${esc(title)}</strong><button type="button" class="cal-nav" data-cal-nav="1" aria-label="${esc(t('nextMonth'))}" ${month>=monthOf(max)?'disabled':''}>${rtl?'‹':'›'}</button></div><div class="cal-grid">${names.map(x=>`<span class="cal-dow" aria-hidden="true">${esc(x)}</span>`).join('')}${cells.join('')}</div>`}
 // Phones: the bottom bar hides while the booking box is on screen.
 let barIo;function initBookBar(){barIo?.disconnect();const bar=$('[data-book-bar]'),box=$('#book');if(!bar||!box)return;barIo=new IntersectionObserver(es=>bar.classList.toggle('away',es[0].isIntersecting),{rootMargin:'0px 0px -20% 0px'});barIo.observe(box)}
@@ -233,16 +240,17 @@ function bookBox(col,c,item){const o=offer(c,item),s=c.sell,prev=store.get('cust
  <div class="sail-name"><span class="sf-label">${ml('Your day on the water','يومك على البحر')}</span><h1 tabindex="-1">${esc(title(col,item))}</h1></div>
  <div class="sail-layout">
  <div class="choose">
- <div class="sail-date"><div class="base-fare">${o.price?`<span>${ml('From','ابتداءً من')}</span><strong>${fare(o.price)}</strong><small>${t('perPerson')}</small>`:`<strong>${ml('Price on request','السعر عند الطلب')}</strong>`}</div>
+ <div class="sail-date"><div class="base-fare">${o.price?`<span>${ml('From','ابتداءً من')}</span><strong>${fare(o.price)}</strong><small>${item.poolBasis==='item'?ml('Per private trip','للرحلة الخاصة'):t('perPerson')}</small>`:`<strong>${ml('Price on request','السعر عند الطلب')}</strong>`}</div>
  <div class="early">${s.date?quickDays(c,item):''}</div>
  <div class="day-name">${mark('date',23)}<h2>${ml('Departure date','تاريخ الرحلة')}</h2></div>
  ${date.replace(ml('Select date','اختيار التاريخ'),mark('date',18)+ml('Choose a date','اختر التاريخ'))}
  </div>
  <div class="early-help" ${request?"hidden":""}>${askButton(item.id,ml('Ask about this trip','استفسر عن الرحلة'))}</div>
  <div class="sail-choices">
+ ${window.SFTripPools?.markup(item.id)||''}
  ${times?`<section><div class="option-title"><h2>${ml('Departure time','وقت الانطلاق')}</h2><small>${ml('Abu Dhabi time','بتوقيت أبوظبي')}</small></div>${times}</section>`:''}
  <section><div class="option-title"><h2>${ml('Who’s coming?','من سيرافقك؟')}</h2><small>${t('groupSize',grp.min,grp.max)}</small></div>
- <p class="sf-wait">${mark('time',18)}${ml('Choose a departure time to add guests.','اختر وقت الانطلاق لتحديد الضيوف.')}</p>
+ <p class="sf-wait">${mark('time',18)}${ml('No departures available. Try another date or option.','لا توجد مواعيد متاحة. جرّب تاريخًا أو خيارًا آخر.')}</p>
  <div class="book-opts" data-party>${qty}${guests}${pickupField}<button type="button" class="review-total"><span>${ml('Review total','مراجعة الإجمالي')}</span><strong data-inline-total></strong>${mark('next',16)}</button></div></section></div>
  </div>
  <div class="ticket">
@@ -270,6 +278,7 @@ function resumeTrip(){
  const cal=f.querySelector('[data-cal]');if(!cal)return;
  f.elements.date.value=v.date;cal.dataset.month=monthOf(v.date);drawCal(cal);
  f.querySelector('[data-cal-open]').textContent=fmtDate(v.date);
+ if(v.pool)window.SFTripPools?.restore(f,v.pool);
  if(f.elements.time&&timesOf(c,x).includes(v.time))f.elements.time.value=v.time;
  if(v.tiers)for(const tier of tiersOf(c,x))f.elements['tier_'+tier.id].value=v.tiers[tier.id]||0;
  for(const key of ['pickup','guests','qty'])if(f.elements[key]&&v[key]!=null)f.elements[key].value=v[key];
@@ -381,7 +390,7 @@ function tripReceipt(l,idx){
  const c=sellColl(l.collection),x=coll(l.collection).find(x=>x.id===l.id);if(!x)return '';
  return `<article class="sf-receipt"><header>${img(x.image,l.name)}<div><h3>${esc(l.name)}</h3><span>${esc(x.duration)} · ${esc(t('guestsN',l.guests||l.qty))}</span></div><button class="edit-line" type="button" data-modify="${idx}">${ml('Edit','تعديل')}</button><button type="button" class="drop" data-drop="${idx}" aria-label="${ml('Remove','حذف')} ${esc(l.name)}">${closeIcon}</button></header>
  <p>${mark('date',18)}${esc(lineMeta({...l,tiers:null,tiersText:'',per:'booking',guests:0}))}</p>
- ${l.tiers?guestLines(tiersOf(c,x),l.tiers):''}
+ ${l.pool?`<p>${esc(l.tiersText)}</p><small>${esc(l.tiers?tiersLabel(tiersOf(c,x),l.tiers):t('guestsN',l.guests))}</small>`:l.tiers?guestLines(tiersOf(c,x),l.tiers):''}
  <div class="sf-amount"><strong>${t('total')}</strong><strong>${fare(l.price*l.qty)}</strong></div></article>`
 }
 document.addEventListener('input',e=>{
@@ -417,20 +426,26 @@ function readBook(form,c){const s=c.sell,date=form.elements.date?.value||'',time
  const [col,id]=(form.dataset.book||form.dataset.request).split('/'),item=coll(col).find(x=>x.id===id),tiers=item?tiersOf(c,item):[];
  if(tiers.length){const pick={};for(const x of tiers){const n=Math.max(0,Math.floor(Number(form.elements['tier_'+x.id]?.value)||0));if(n)pick[x.id]=n}const sum=tierSum(tiers,pick);return {date,time,pickup,qty:1,guests:sum.n,tiers:pick,tierTotal:sum.sum,tierList:tiers}}
  return {date,time,pickup,qty,guests}}
-function updateBook(form){const [col,id]=(form.dataset.book||form.dataset.request).split('/');const c=sellColl(col),item=coll(col).find(x=>x.id===id);if(!c||!item)return;const o=offer(c,item),v=readBook(form,c);const tot=form.querySelector('[data-book-total]'),sv=form.querySelector('[data-book-save]');recap(form,v,c,item);
- if(v.tiers){if(tot)tot.textContent=fare(v.tierTotal);const max=groupOf(c,item).max;form.querySelectorAll('.tiers .stepper').forEach(st=>{const inp=st.querySelector('input');st.querySelector('[data-step="1"]').disabled=v.guests>=max||Number(inp.value)>=Number(inp.max);st.querySelector('[data-step="-1"]').disabled=Number(inp.value)<=Number(inp.min)});return}
- if(tot)tot.textContent=money(o.price*v.qty);if(sv)sv.textContent=t('youSave')+' '+money((o.market-o.price)*v.qty)}
+function updateBook(form){const [col,id]=(form.dataset.book||form.dataset.request).split('/');const c=sellColl(col),item=coll(col).find(x=>x.id===id);if(!c||!item)return;const o=offer(c,item),v=readBook(form,c);const tot=form.querySelector('[data-book-total]'),sv=form.querySelector('[data-book-save]');recap(form,v,c,item);const optionTotal=window.SFTripPools?.sync(form,id,v,v.tiers?v.tierTotal:o.price*v.qty,fare);
+ if(v.tiers){if(tot)tot.textContent=fare(optionTotal??v.tierTotal);const max=groupOf(c,item).max;form.querySelectorAll('.tiers .stepper').forEach(st=>{const inp=st.querySelector('input');st.querySelector('[data-step="1"]').disabled=v.guests>=max||Number(inp.value)>=Number(inp.max);st.querySelector('[data-step="-1"]').disabled=Number(inp.value)<=Number(inp.min)});return}
+ if(tot)tot.textContent=money(optionTotal??o.price*v.qty);if(sv)sv.textContent=t('youSave')+' '+money((o.market-o.price)*v.qty)}
 // Cart: kept in this browser and mirrored to the server; prices are always recalculated by the server at checkout.
-const lineKey=l=>[l.collection,l.id,l.date||'',l.time||'',l.pickup||'',l.guests||'',l.tiers?pickText(l.tiers):''].join('|');
-function cartLines(){return cart.map(l=>{const c=sellColl(l.collection),item=c&&coll(l.collection).find(x=>x.id===l.id);if(!item)return null;const o=offer(c,item);if(o.sold||o.mode!=='online')return null;
+const lineKey=l=>[l.pool?.poolOption||'',l.pool?.poolUnits||'',JSON.stringify(l.pool?.poolAmounts||{}),l.collection,l.id,l.date||'',l.time||'',l.pickup||'',l.tiers?'':l.guests||'',l.tiers?pickText(l.tiers):''].join('|');
+function cartLines(source=cart){return source.map(l=>{const c=sellColl(l.collection),item=c&&coll(l.collection).find(x=>x.id===l.id);if(!item)return null;const o=offer(c,item);if(o.sold||o.mode!=='online')return null;
  if(c.sell.date&&!dayOk(c,item,l.date))return null;
  const tiers=tiersOf(c,item),grp=groupOf(c,item),times=timesOf(c,item);if(times.length&&!times.includes(l.time))return null;const tp={...(l.time&&times.length?{time:l.time,...(endOf(c,item,l.time)?{end:endOf(c,item,l.time)}:{})}:{}),...(l.pickup&&pickupOf(c,item)?{pickup:String(l.pickup).slice(0,160)}:{})};
+ if(l.pool&&window.sfProductDemo){
+  if(tiers.length&&tiers.some(t=>t.id==='adult')&&!l.tiers?.adult)return null;
+  const calc=SFTripPools.order(l);
+  if(!calc||calc.guests<grp.min||calc.guests>grp.max||!(calc.price>0))return null;
+  return {...l,...tp,qty:1,guests:calc.guests,item,name:title(l.collection,item),price:calc.price,market:0,image:item.image,min:1,max:1,per:'booking',tiersText:calc.description,fixed:true}
+ }
  if(tiers.length){if(!l.tiers||typeof l.tiers!=='object')return null;const pick=Object.fromEntries(tiers.filter(x=>Number(l.tiers[x.id])>0).map(x=>[x.id,Math.floor(Number(l.tiers[x.id]))])),sum=tierSum(tiers,pick);
   if(sum.n<grp.min||sum.n>grp.max||!(sum.sum>0)||(tiers.some(t=>t.id==='adult')&&!pick.adult))return null;
   return {collection:l.collection,id:l.id,qty:1,...(l.date?{date:l.date}:{}),...tp,tiers:pick,item,name:title(l.collection,item),price:sum.sum,market:0,image:item.image,min:1,max:1,per:'booking',guests:sum.n,tiersText:tiersLabel(tiers,pick),fixed:true}}
  if(l.tiers)return null;
  return {...l,...tp,item,name:title(l.collection,item),price:o.price,market:o.market,image:item.image,min:grp.min,max:grp.max,per:c.sell.unit}}).filter(Boolean)}
-function saveCart(){const before=cart.length;cart=cartLines().map(({collection,id,qty,date,time,pickup,guests,tiers})=>({collection,id,qty,...(date?{date}:{}),...(time?{time}:{}),...(pickup?{pickup}:{}),...(tiers?{tiers}:guests?{guests}:{})}));store.set('cart',cart);const n=cart.length,b=$('#cart-btn');
+function saveCart(){const before=cart.length;cart=cartLines().map(({collection,id,qty,date,time,pickup,guests,tiers,pool})=>({collection,id,qty,...(pool?{pool}:{}),...(date?{date}:{}),...(time?{time}:{}),...(pickup?{pickup}:{}),...(tiers?{tiers}:guests?{guests}:{})}));store.set('cart',cart);const n=cart.length,b=$('#cart-btn');
  if(b){b.hidden=!MODEL.payments||!MODEL.collections.some(c=>c.sell?.cart);b.querySelector('b').textContent=n;b.classList.toggle('has',n>0)}return before-cart.length}
 function drawCart(){const lines=cartLines(),total=lines.reduce((a,l)=>a+l.price*l.qty,0);
  $('#cart-panel').innerHTML=`<div class="cart-head"><h2>${t('cart')}</h2><button type="button" class="x" data-cart-close aria-label="Close">×</button></div>${lines.length?`<ul class="cart-list">${lines.map(l=>`<li>${img(l.image,'','')}<div><strong>${esc(l.name)}</strong>${lineMeta(l)?`<small class="meta">${esc(lineMeta(l))}</small>`:''}<span>${money(l.price)}${l.per==='person'?' <small>'+t('perPerson')+'</small>':''}</span><div class="qty">${l.fixed?'':`<button type="button" data-qty="-1" data-key="${esc(lineKey(l))}" ${l.qty<=l.min?'disabled':''} aria-label="−">−</button><b>${l.qty}</b><button type="button" data-qty="1" data-key="${esc(lineKey(l))}" ${l.qty>=l.max?'disabled':''} aria-label="+">+</button>`}<button type="button" class="rm" data-qty="-999" data-key="${esc(lineKey(l))}">${t('remove')}</button></div></div></li>`).join('')}</ul><div class="cart-total"><span>${t('total')}</span><strong>${fare(total)}</strong></div><a class="btn btn-accent wide" href="/checkout" data-cart-close>${t('checkout')}</a>`:`<p class="muted">${t('emptyCart')}</p><button type="button" class="btn btn-line" data-cart-close>${t('continue')}</button>`}`}
@@ -446,13 +461,15 @@ function readContact(form,{emailOptional=false,phoneOptional=false}={}){const v=
 function providersPick(total){const list=PAY?.providers||[];if(!list.length)return `<p class="form-status err">${t('noPay')}</p>`;const g=list[0],ch=PAY.charge;
  return (PAY.testMode?`<p class="test-note" role="note">${t('testNote')}</p>`:'')+`<input type="hidden" name="provider" value="${esc(g.key)}"><p class="secure-note">🔒 ${t('payOn',g.label)}${g.methods?` <span class="methods">${esc(g.methods)}</span>`:''}</p>${ch?`<p class="charge-note" data-charge>${t('chargeNote',ch.currency,ch.rate,PAY.currency)}${total?' '+t('chargeTotal',money(total*ch.rate,ch.currency)):''}</p>`:''}`}
 function checkoutPage(single){document.title=t('checkout')+' | '+C.settings.siteName;let lines=cartLines(),isSingle=false;
- if(single){const [col,id,date,qty,guests,time0,pick0]=single,dec=v=>{try{return decodeURIComponent(v||'')}catch{return ''}},time=time0&&time0!=='-'?time0:'',pickup=pick0&&pick0!=='-'?dec(pick0).slice(0,160):'',tp={...(time?{time}:{}),...(pickup?{pickup}:{})};const c=sellColl(col),item=c&&coll(col).find(x=>x.id===id);isSingle=true;lines=[];
+ if(single?.[0]==='selection'&&window.sfProductDemo){
+   isSingle=true;lines=history.state?.selection?cartLines([history.state.selection]):[]
+ }else if(single){const [col,id,date,qty,guests,time0,pick0]=single,dec=v=>{try{return decodeURIComponent(v||'')}catch{return ''}},time=time0&&time0!=='-'?time0:'',pickup=pick0&&pick0!=='-'?dec(pick0).slice(0,160):'',tp={...(time?{time}:{}),...(pickup?{pickup}:{})};const c=sellColl(col),item=c&&coll(col).find(x=>x.id===id);isSingle=true;lines=[];
   if(item&&(!c.sell.date||dayOk(c,item,date))&&(!timesOf(c,item).length||timesOf(c,item).includes(time))){const o=offer(c,item),q=Math.floor(Number(qty)||c.sell.minQuantity),tiers=tiersOf(c,item);
    if(tiers.length){if(o.mode==='online'&&!o.sold){const pick=readPick(guests),sum=tierSum(tiers,pick);if(sum.n>=groupOf(c,item).min&&sum.n<=groupOf(c,item).max&&sum.sum>0&&(!tiers.some(t=>t.id==='adult')||pick.adult))lines=[{collection:col,id,qty:1,...(date&&date!=='-'?{date}:{}),...tp,tiers:pick,name:title(col,item),price:sum.sum,market:0,per:'booking',guests:sum.n,tiersText:tiersLabel(tiers,pick)}]}}
    else if(o.mode==='online'&&!o.sold)lines=[{collection:col,id,qty:q,...(date&&date!=='-'?{date}:{}),...tp,...(Number(guests)>0?{guests:Number(guests)}:{}),name:title(col,item),price:o.price,market:o.market,per:c.sell.unit}]}}
  if(!lines.length)return `<section class="article"><div class="wrap narrow article-head"><h1>${t('checkout')}</h1><p class="lead">${t('emptyCart')}</p><a class="btn" href="/">${t('home')}</a></div></section>`;
  const booking=lines.some(l=>l.date||l.per!=='item'),total=lines.reduce((a,l)=>a+l.price*l.qty,0);setTimeout(()=>track('begin_checkout',{currency:PAY?.currency||MODEL.payments?.currency,value:total,items:trackLines(lines)}),0);
- return `<section class="article checkout-page"><div class="wrap"><div class="sail-head"><a href="/trips" class="back-sail">${mark('next',17)}${ml('All trips','كل الرحلات')}</a>${progressBar(2)}</div><h1>${t('checkout')}</h1><div class="checkout"><div><div class="sf-receipts">${lines.map(tripReceipt).join('')}</div><form data-clarity-mask="true" class="form pay-form" id="sf-buy" data-checkout="cart" data-summary="${esc(JSON.stringify(lines.map(l=>({name:l.name,per:l.per,unit:Math.round(l.price*100),guests:l.guests,tiersText:l.tiersText}))))}" data-total="${total}" data-single="${isSingle?1:''}" data-lines="${esc(JSON.stringify(lines.map(({collection,id,qty,date,time,pickup,guests,tiers})=>({collection,id,qty,date,...(time?{time}:{}),...(pickup?{pickup}:{}),...(tiers?{tiers}:{guests})}))))}" novalidate>${contactHtml(store.get('customer',{}),{split:true}).replace('</legend>',`</legend><p class="cart-help">${ml('We save your cart and contact details as you type so our team can help you resume this booking.','نحفظ سلتك وبيانات التواصل أثناء الكتابة لمساعدتك في استكمال هذا الحجز.')}</p>`)}<label class="check sf-opt"><input name="noFollowUp" type="checkbox">${ml('Don’t contact me about this cart','لا تتواصلوا معي بخصوص هذه السلة')}</label><p class="cart-sync" role="status"></p><input name="website" type="hidden"><label class="check sf-opt"><input name="agree" type="checkbox" required><span>${ml('I agree to the','أوافق على')} <a target="_blank" href="/terms">${t('terms')}</a> ${ml('and','و')} <a target="_blank" href="/privacy">${t('privacy')}</a>.</span></label></form></div><aside class="order-box"><h2>${t('order')}</h2><div class="check-lines">${orderTotals(lines)}</div><p class="sf-preview">${ml('Preview only. No payment will be taken and no trip will be reserved.','للمعاينة فقط. لن يتم تحصيل أي مبلغ أو تأكيد الحجز.')}</p><button form="sf-buy" class="btn wide" type="submit">${ml('Confirm details','تأكيد البيانات')}</button><p class="form-status" role="status"></p></aside></div>${relatedTrips(lines)}</div></section>`}
+ return `<section class="article checkout-page"><div class="wrap"><div class="sail-head"><a href="/trips" class="back-sail">${mark('next',17)}${ml('All trips','كل الرحلات')}</a>${progressBar(2)}</div><h1>${t('checkout')}</h1><div class="checkout"><div><div class="sf-receipts">${lines.map(tripReceipt).join('')}</div><form data-clarity-mask="true" class="form pay-form" id="sf-buy" data-checkout="cart" data-summary="${esc(JSON.stringify(lines.map(l=>({name:l.name,per:l.per,unit:Math.round(l.price*100),guests:l.guests,tiersText:l.tiersText}))))}" data-total="${total}" data-single="${isSingle?1:''}" data-lines="${esc(JSON.stringify(lines.map(({collection,id,qty,date,time,pickup,guests,tiers,pool})=>({collection,id,qty,...(pool?{pool}:{}),date,...(time?{time}:{}),...(pickup?{pickup}:{}),...(tiers?{tiers}:{guests})}))))}" novalidate>${contactHtml(store.get('customer',{}),{split:true}).replace('</legend>',`</legend><p class="cart-help">${ml('We save your cart and contact details as you type so our team can help you resume this booking.','نحفظ سلتك وبيانات التواصل أثناء الكتابة لمساعدتك في استكمال هذا الحجز.')}</p>`)}<label class="check sf-opt"><input name="noFollowUp" type="checkbox">${ml('Don’t contact me about this cart','لا تتواصلوا معي بخصوص هذه السلة')}</label><p class="cart-sync" role="status"></p><input name="website" type="hidden"><label class="check sf-opt"><input name="agree" type="checkbox" required><span>${ml('I agree to the','أوافق على')} <a target="_blank" href="/terms">${t('terms')}</a> ${ml('and','و')} <a target="_blank" href="/privacy">${t('privacy')}</a>.</span></label></form></div><aside class="order-box"><h2>${t('order')}</h2><div class="check-lines">${orderTotals(lines)}</div><p class="sf-preview">${window.sfProductDemo?ml('Demo checkout · Seats are held for 10 minutes when you continue to payment. No charge.','دفع تجريبي · نحتفظ بالمقاعد لمدة ١٠ دقائق عند الانتقال للدفع. لا يتم خصم أي مبلغ.'):ml('Preview only. No payment will be taken and no trip will be reserved.','للمعاينة فقط. لن يتم تحصيل أي مبلغ أو تأكيد الحجز.')}</p><button form="sf-buy" class="btn wide" type="submit">${window.sfProductDemo?ml('Continue to test payment','متابعة للدفع التجريبي'):ml('Confirm details','تأكيد البيانات')}</button><p class="form-status" role="status"></p></aside></div>${relatedTrips(lines)}</div></section>`}
 function orderTotals(lines){
  const subtotal=lines.reduce((n,l)=>n+Math.round(l.price*l.qty*100),0);
  return `<div class="promo"><label for="deal">${ml('Promo code','كود الخصم')}</label><div><input id="deal" dir="ltr" maxlength="40" autocomplete="off" placeholder="${ml('Enter code','أدخل الكود')}"><button type="button" data-promo>${ml('Apply','تطبيق')}</button></div><small role="status"></small></div><div class="charges" aria-live="polite">${charges(subtotal,0)}</div><div class="pay-logos"><span>${ml('Payment options','وسائل الدفع')}</span><b dir="ltr">VISA</b><b aria-label="Mastercard" title="Mastercard"><i></i><i></i></b></div>`
@@ -527,7 +544,7 @@ async function restoreCart(id){
   if(id.startsWith('s-')&&id.length<4000){
     const items=JSON.parse(atob(id.slice(2).replaceAll('-','+').replaceAll('_','/')));
     if(!Array.isArray(items)||!items.every(x=>typeof x.id==='string'&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<1000&&(!x.date||/^\d{4}-\d{2}-\d{2}$/.test(x.date))&&(!x.time||/^\d{2}:\d{2}$/.test(x.time))))throw Error();
-    response=Response.json({lines:items.map(({id,qty,date,time,guests,tiers})=>({collection:'experiences',id,qty,date,time,guests:Number(guests)||undefined,tiers}))});id=uuid()
+    response=Response.json({lines:items.map(({id,qty,date,time,guests,tiers,pool})=>({collection:'experiences',id,qty,date,time,guests:Number(guests)||undefined,tiers,pool}))});id=uuid()
   }else response=await fetch(API+'/api/carts/'+encodeURIComponent(id));
   if(!response.ok)throw Error();
   const {lines}=await response.json();
@@ -565,6 +582,7 @@ async function startCheckout(form,payload){const status=form.querySelector('.for
 function navLinks(){return [['/trips',ml('Trips','الرحلات')],['/about',ml('About us','من نحن')],['/contact',ml('Contact us','تواصل معنا')],...(C.pages.home.faq?[['/#faq',ml('FAQs','الأسئلة الشائعة')]]:[])]}
 const icon=(d,size=24)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const pin='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
+const waGlyph=`<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M8.9 26.8 3 28.5l1.6-6A12.9 12.9 0 1 1 8.9 26.8Z" fill="none" stroke="white" stroke-width="2.4"/><path fill="white" d="M10 9c-.8.7-1.5 1.9-1.4 3.4.2 4.5 7.1 11.8 12.2 10.2 1.7-.5 2.5-1.9 2.4-3.5 0-.5-3.8-2.3-4.3-2-.5.2-1.6 2.1-2 1.9-2.1-.8-4.1-2.7-4.9-4.5-.2-.4 1.5-1.5 1.4-2.1L12 9.1c-.2-.5-1.5-.6-2-.1"/></svg>`;
 const chevron=icon('M9 5l7 7-7 7',20),closeIcon=icon('M6 6l12 12M6 18L18 6');
 const featureIcons=['M2 19Q9 13 22 19M2 22q3-2 6 0 3-2 6 0 3-2 7 0M11 16q3-5-1-10M10 6Q4 3 2 9q4-2 8-3Q7 1 4 3M10 6q6-7 10 1-5-2-10-1 6 1 6 6-3-4-6-6-4 2-4 6','M3 12l9-3 9 3-3 6-6-2-6 2-3-6M6 11V6h12v5M10 6V3h4v3M12 10v6M2 21q2-2 5 0 2 1 5-1 3 2 5 1 3-2 5 0','M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-1a6 5 0 0 1 6-5h2q2 0 3 1M14 18l2.5 2.5 5-6','M6 17l-3 4V7q0-4 4-4h10q4 0 4 4v7q0 3-4 3H6M8 10h.1M12 10h.1M16 10h.1'];
 function footer(){
@@ -584,7 +602,7 @@ function footer(){
  <div><h3>${ml('Location','الموقع')}</h3>${icon(pin,30)}<address>${br(a.address)}</address>${external(a.mapLink,ml('Get directions','الاتجاهات')+' <b>↗</b>','sf-ext')}</div>
  </div><div class="wrap sf-strip">${social?`<div><small>${ml('Available on','تابعنا على')}</small>${social}</div>`:''}</div>
  <div class="wrap sf-base">© ${new Date().getFullYear()} Star Fish Cruises ${esc(a.footerNote)} ${['privacy','terms'].filter(k=>a[k]).map(k=>`<a href="/${k}">${t(k)}</a>`).join('')}</div>
- ${wa?`<a class="sf-wa" href="${esc(chat)}" aria-label="${ml('Chat on WhatsApp','تحدث معنا عبر واتساب')}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M8.9 26.8 3 28.5l1.6-6A12.9 12.9 0 1 1 8.9 26.8Z" fill="none" stroke="white" stroke-width="2.4"/><path fill="white" d="M10 9c-.8.7-1.5 1.9-1.4 3.4.2 4.5 7.1 11.8 12.2 10.2 1.7-.5 2.5-1.9 2.4-3.5 0-.5-3.8-2.3-4.3-2-.5.2-1.6 2.1-2 1.9-2.1-.8-4.1-2.7-4.9-4.5-.2-.4 1.5-1.5 1.4-2.1L12 9.1c-.2-.5-1.5-.6-2-.1"/></svg></a>`:''}`
+ ${wa?`<a class="sf-wa" href="${esc(chat)}" aria-label="${ml('Chat on WhatsApp','تحدث معنا عبر واتساب')}" target="_blank" rel="noopener noreferrer">${waGlyph}</a>`:''}`
 }
 
 const symbols={
@@ -687,11 +705,11 @@ function initDiscovery(){
 
 function tripCard(x){
  const c=sellColl('experiences'),o=offer(c,x),category=coll('productCategories').find(cat=>cat.id===x.category)?.title;
- const price=o.sold?t('soldOut'):o.price?`<small>${t('from')}</small> ${esc(fare(o.price))}`:ml('Enquire','استفسر');
+ const price=o.sold?t('soldOut'):o.price?`<small>${t('from')}</small> ${esc(fare(o.price))}${x.poolBasis?'<small> / '+(x.poolBasis==='item'?ml('private trip','رحلة خاصة'):ml('adult','بالغ'))+'</small>':''}`:ml('Enquire','استفسر');
  return `<div class="trip-tile">${saveButton(x)}<a class="sf-card voyage" data-tour="${esc(x.id)}" href="${esc(itemHref('experiences',x))}">
- ${img(x.image||'/assets/marine/hero.webp','')}
+ ${img(x.image||'/assets/marine/hero.webp',x.imageAlt||x.title)}
  <span class="duration">${mark('time',16)} ${esc(x.duration||ml('By request','حسب الطلب'))}</span>
- <div class="voyage-copy"><span class="voyage-kicker">${esc(category||ml('Abu Dhabi','أبوظبي'))}</span>
+ <div class="voyage-copy"><span class="voyage-kicker">${esc(category||ml('Abu Dhabi','أبوظبي'))}${window.sfProductDemo?' · '+(o.mode==='online'?ml('Book online','حجز أونلاين'):ml('On request','حسب الطلب')):''}</span>
  <h3>${esc(x.title)}</h3><div class="voyage-desc"><div>${esc(x.summary)}</div></div>
  <div class="voyage-bottom"><strong>${price}</strong><i>${mark('out',21)}</i></div></div></a></div>`
 }
@@ -740,7 +758,7 @@ function renderSections(sections,page){
   if(s.key==='hero')html+='<div id="trip-results" hidden></div>';
   for(const r of rows){
    if((sections.some(x=>x.key===r.position)?r.position:'experiences')!==s.key)continue;
-   const trips=availableTrips().filter(x=>r.allTrips||r.products?.includes(x.id));
+   const trips=sfRowProducts(r,availableTrips());
    if(!trips.length)continue;
    html+=rowHtml(r,trips,first?'experiences':'row-'+r.id);first=false
   }
@@ -785,7 +803,7 @@ function tripsPage(){
  <div class="sf-browser"><button type="button" aria-controls="filters" aria-expanded="false" data-toggle-filters>${icon('M4 8h4m4 0h8M4 16h9m4 0h3M8 6h4v4H8zM13 14h4v4h-4z',19)}${ml('Filter trips','تصفية الرحلات')} <span></span></button><form data-clarity-mask="true" id="filters"><div class="sf-filter-head"><strong>${ml('Filters','الفلاتر')}</strong><button type="reset">${ml('Clear all','مسح الكل')}</button></div>
  <input type="search" name="query" placeholder="${ml('Search trips','ابحث عن رحلة')}" aria-label="${ml('Search trips','ابحث عن رحلة')}">
  <fieldset><legend>${ml('Category','الفئة')}</legend>${categories.map(x=>`<label><input type="checkbox" name="category" value="${esc(x.id)}">${esc(x.title)}</label>`).join('')}</fieldset>
- <fieldset><legend>${ml('Price per guest','السعر للفرد')} · AED</legend><div class="sf-range"><input type="number" name="min" min="0" placeholder="${ml('Min','من')}" aria-label="Minimum price"><span>–</span><input type="number" min="0" name="max" placeholder="${max}" aria-label="Maximum price"></div><input name="range" aria-label="${ml('Maximum price','أقصى سعر')}" type="range" value="${max}" min="0" max="${max}"></fieldset>
+ <fieldset><legend>${ml('Starting price','السعر المبدئي')} · AED</legend><div class="sf-range"><input type="number" name="min" min="0" placeholder="${ml('Min','من')}" aria-label="Minimum price"><span>–</span><input type="number" min="0" name="max" placeholder="${max}" aria-label="Maximum price"></div><input name="range" aria-label="${ml('Maximum price','أقصى سعر')}" type="range" value="${max}" min="0" max="${max}"></fieldset>
  <fieldset><legend>${ml('Plan your trip','خطّط لرحلتك')}</legend><label class="sf-date">${t('date')}<input type="date" name="date" min="${addDays(today(),cDate().minDays)}" max="${addDays(today(),cDate().maxDays)}"></label><label>${t('guests')} <input type="number" name="guests" placeholder="—" min="1" max="99"></label></fieldset>
  <fieldset><label><input type="checkbox" name="instant">${ml('Online booking only','الحجز الإلكتروني فقط')}</label><label><input type="checkbox" name="saved">${ml('Saved trips only','المحفوظة فقط')}</label></fieldset><button type="button" data-show-matches></button>
  </form><div class="sf-trips-list"><div class="sf-filter-head"><strong role="status" id="count"></strong><select form="filters" name="sort" aria-label="${ml('Sort trips','ترتيب الرحلات')}"><option value="">${ml('Recommended','الترتيب المقترح')}</option><option value="asc">${ml('Price · low to high','السعر من الأقل')}</option><option value="desc">${ml('Price · high to low','السعر من الأعلى')}</option><option value="title">${ml('Name','الاسم')}</option></select></div><div class="sf-cards" id="results"></div></div></div></div></section>`
@@ -889,6 +907,13 @@ function route(){flushCheckout();
  else html=notFound();
  const main=$('#main');const wasHome=main.dataset.view==='home';main.dataset.view=isHome?'home':'page';document.body.classList.toggle('on-page',!isHome);
  if(!(isHome&&wasHome))main.innerHTML=html;
+ const hiddenRoute=preview||['checkout','pay','payment','cart'].includes(m?.[1]);
+ if(!hiddenRoute&&typeof offlineFixtures==='undefined'&&document.querySelector('meta[name=sf-public]')?.content==='1'){
+  const address=new URL(location.href);
+  if(lang==='ar')address.searchParams.set('lang','ar');else address.searchParams.delete('lang');
+  if(address.href!==location.href)history.replaceState(history.state,'',address)
+ }
+ window.SFSearch?.render(C,path,lang,hiddenRoute);
  loadGuestReviews();startSlides();$$('.sf-cards.slides').forEach(syncArrows);bind();initDiscovery();filterTrips();updateFormAmounts();tidy();initCals();initBookBar();initReviews();resumeTrip();restoreBuyer();
  const cta=$('#top-cta');
  cta.href='/trips';cta.onclick=null;
@@ -906,7 +931,7 @@ let io;function bind(){io?.disconnect();io=new IntersectionObserver(es=>es.forEa
  if(CFG.turnstileSiteKey&&$('.cf-turnstile')&&!window.turnstile){const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.append(s)}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');if(preview)u.searchParams.set('lang',lang);if($('#sf-buy'))rememberBuyer($('#sf-buy'));history.replaceState(history.state,'',u);start();return}
+ if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');params.delete('lang');if(preview||lang==='ar'||typeof offlineFixtures!=='undefined'){u.searchParams.set('lang',lang);params.set('lang',lang)}if($('#sf-buy'))rememberBuyer($('#sf-buy'));history.replaceState(history.state,'',u);start();return}
  if(b.dataset.filter!==undefined){const g=b.dataset.filter,sec=b.closest('section');sec.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',String(c===b))});sec.querySelectorAll('.tile,.card[data-group]').forEach(x=>x.hidden=!!g&&x.dataset.group!==g);tidy();return}
  if(b.id==='burger'){const open=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',String(open))}});
 document.addEventListener('click',e=>{if(e.target.closest('#menu a'))document.body.classList.remove('menu-open')});
@@ -931,31 +956,74 @@ document.addEventListener('submit',e=>{const form=e.target.closest('[data-checko
  if(link)startCheckout(form,{customer,link:linkData});
  else{form.cartId??=form.dataset.single?uuid():cartId;startCheckout(form,{customer,cart:JSON.parse(form.dataset.lines),cartId:form.cartId,website:form.elements.website?.value||'',...(form.dataset.coupon?{coupon:form.dataset.coupon}:{})})}});
 // Book now / Add to cart from an item's page.
-function bookChoice(form){const [col,id]=(form.dataset.book||form.dataset.request).split('/');const c=sellColl(col),item=coll(col).find(x=>x.id===id),v=readBook(form,c),bad=[];
+document.addEventListener('change',e=>{
+ if(!e.target.matches('[data-pool-pick],[data-pool-extra],[data-pool-units]'))return;
+ const f=e.target.closest('[data-book]');if(!f)return;
+ if(e.target.matches('[data-pool-pick]')){
+  const [col,id]=f.dataset.book.split('/'),c=sellColl(col),item=coll(col).find(x=>x.id===id),old=readBook(f,c);
+  SFTripPools.pick(id,e.target.value);
+  const tiers=tiersOf(c,item),grp=groupOf(c,item),box=f.querySelector('.tiers');
+  if(box&&tiers.length)box.outerHTML=tierRows(tiers,grp,old.tiers?.adult?old.tiers:startPick(tiers,grp));
+ }
+ drawTimes(f);updateBook(f)
+});
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-pool-extra],[data-pool-units]'))updateBook(e.target.closest('[data-book]'))
+});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-opt-card],[data-ask-alt]');if(!btn)return;
+ const form=btn.closest('[data-book]');if(!form)return;
+ if(btn.hasAttribute('data-opt-card')){
+  const select=form.querySelector('[data-pool-pick]');
+  select.value=btn.dataset.optCard;select.dispatchEvent(new Event('change',{bubbles:true}));return
+ }
+ if(form.dataset.inquiry&&!btn.hidden){
+  const b=bookChoice(form,true);if(b&&b.pool){b.alternative=true;openTripEnquiry(b.id,b)}
+ }
+});
+if(window.sfProductDemo&&typeof window.addEventListener==='function'){
+ const refreshAvailable=async()=>{
+  if(!window.SFTripPools||!await SFTripPools.refresh())return;
+  const form=document.querySelector('form[data-book]');
+  if(!form)return;
+  const cal=form.querySelector('[data-cal]');if(cal)drawCal(cal);
+  drawTimes(form);updateBook(form)
+ };
+ window.addEventListener('focus',refreshAvailable);
+ window.addEventListener('storage',e=>{if(e.key?.includes('inventory-2'))refreshAvailable()});
+ window.addEventListener('sf-capacity',refreshAvailable);
+}
+function bookChoice(form,alternative=false){const [col,id]=(form.dataset.book||form.dataset.request).split('/');const c=sellColl(col),item=coll(col).find(x=>x.id===id),v=readBook(form,c),bad=[];
  if(c.sell.date&&(!v.date||!dayOk(c,item,v.date)))bad.push('date');
  const st=()=>form.querySelector('.form-status'),grp=groupOf(c,item),slot=v.time?v.date+' '+v.time:v.date;
  if(flagBad(form,bad)){form.querySelector('.cal-field')?.classList.add('invalid');st().textContent=t('chooseDate');form.querySelector('.cal')?.scrollIntoView({block:'nearest'});return null}
  if(timesOf(c,item).length&&!timesOf(c,item).includes(v.time)){form.querySelector('[data-times]')?.classList.add('invalid');st().className='form-status err';st().textContent=t('chooseTime');return null}
- if(c.sell.date&&leftOn(col,id,slot)!==null&&leftOn(col,id,slot)<(v.tiers?v.guests:v.qty)){st().className='form-status err';st().textContent=leftOn(col,id,slot)>0?t('left',leftOn(col,id,slot))+' · '+t('dateFull'):t('dateFull');return null}
+ if(c.sell.date&&leftOn(col,id,slot)!==null&&leftOn(col,id,slot)<(v.tiers?v.guests:v.qty)){st().className='form-status err';st().textContent=t('dateFull');return null}
  if(v.tiers){if(v.guests<grp.min||v.guests>grp.max){st().className='form-status err';st().textContent=t('travellersCheck',grp.min,grp.max);return null}
   if(v.tierList.some(x=>x.id==='adult')&&!v.tiers.adult){st().className='form-status err';st().textContent=ml('Include at least one adult.','أضف شخصاً بالغاً على الأقل.');return null}if(form.dataset.book&&!form.dataset.inquiry&&!(v.tierTotal>0)){st().className='form-status err';st().textContent=t('payingTraveller');return null}}
- return {col,id,c,item,...v}}
+ const pool=window.SFTripPools?.details(id,v.date,v.time,v.guests||v.qty);
+ if(pool&&!alternative&&(!pool.left||form.querySelector('[type=submit]').disabled)){st().textContent=t('dateFull');return null}
+ return {col,id,c,item,...v,pool:pool?.info}}
 document.addEventListener('submit',e=>{const form=e.target.closest('[data-book]');if(!form)return;e.preventDefault();const b=bookChoice(form);if(!b)return;
  if(form.dataset.inquiry){openTripEnquiry(b.id,b);return}
  if(addingTrip&&cart.length&&!history.state?.editCart){
- const line={collection:b.col,id:b.id,qty:b.qty,date:b.date,time:b.time,pickup:b.pickup,...(b.tiers?{tiers:b.tiers}:{guests:b.guests})};
+ const line={collection:b.col,id:b.id,qty:b.qty,...(b.pool?{pool:b.pool}:{}),date:b.date,time:b.time,pickup:b.pickup,...(b.tiers?{tiers:b.tiers}:{guests:b.guests})};
  if(!cart.some(l=>lineKey(l)===lineKey(line)))cart.push(line);saveCart();go('/checkout');return}
  const edit=history.state?.editCart;
  if(edit){
   const at=cart.findIndex(l=>lineKey(l)===edit);
   if(at>=0){
-   const line={collection:b.col,id:b.id,qty:b.qty,date:b.date,time:b.time,pickup:b.pickup,...(b.tiers?{tiers:b.tiers}:{guests:b.guests})};
+   const line={collection:b.col,id:b.id,qty:b.qty,...(b.pool?{pool:b.pool}:{}),date:b.date,time:b.time,pickup:b.pickup,...(b.tiers?{tiers:b.tiers}:{guests:b.guests})};
    cart[at]=line;saveCart();go('/checkout',true);return
   }
  }
+ if(b.pool&&window.sfProductDemo){
+  const selection={collection:b.col,id:b.id,qty:b.qty,date:b.date,time:b.time,pickup:b.pickup,pool:b.pool,...(b.tiers?{tiers:b.tiers}:{guests:b.guests||b.qty})};
+  history.pushState({selection},'','#/checkout/selection');route();return
+ }
  go('/checkout/'+b.col+'/'+encodeURIComponent(b.id)+'/'+(b.date||'-')+'/'+b.qty+'/'+(b.tiers?pickText(b.tiers):b.c.sell.guests?b.guests:0)+'/'+(b.time||'-')+'/'+encodeURIComponent(b.pickup||'-'))});
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-book-cart]');if(!btn)return;const form=btn.closest('[data-book]'),b=bookChoice(form);if(!b)return;
- const line={collection:b.col,id:b.id,qty:b.qty,...(b.date?{date:b.date}:{}),...(b.time?{time:b.time}:{}),...(b.pickup?{pickup:b.pickup}:{}),...(b.tiers?{tiers:b.tiers}:b.c.sell.guests?{guests:b.guests}:{})},same=cart.find(l=>lineKey(l)===lineKey(line));if(same&&!b.tiers)same.qty=Math.min(groupOf(b.c,b.item).max,same.qty+line.qty);else if(!same)cart.push(line);saveCart();{const l=cartLines().find(x=>x.collection===line.collection&&x.id===line.id&&(x.date||'')===(line.date||'')&&(x.time||'')===(line.time||'')&&pickText(x.tiers||{})===pickText(line.tiers||{}));if(l)track('add_to_cart',{currency:PAY?.currency||MODEL.payments?.currency,value:l.price*l.qty,items:trackLines([l])})}btn.textContent='✓ '+t('addedShort');setTimeout(()=>btn.textContent=t('addCart'),1400);openCart(true)});
+ const line={collection:b.col,id:b.id,qty:b.qty,...(b.pool?{pool:b.pool}:{}),...(b.date?{date:b.date}:{}),...(b.time?{time:b.time}:{}),...(b.pickup?{pickup:b.pickup}:{}),...(b.tiers?{tiers:b.tiers}:b.c.sell.guests?{guests:b.guests}:{})},same=cart.find(l=>lineKey(l)===lineKey(line));if(same&&!b.tiers&&!b.pool)same.qty=Math.min(groupOf(b.c,b.item).max,same.qty+line.qty);else if(!same)cart.push(line);saveCart();{const l=cartLines().find(x=>x.collection===line.collection&&x.id===line.id&&(x.date||'')===(line.date||'')&&(x.time||'')===(line.time||'')&&pickText(x.tiers||{})===pickText(line.tiers||{}));if(l)track('add_to_cart',{currency:PAY?.currency||MODEL.payments?.currency,value:l.price*l.qty,items:trackLines([l])})}btn.textContent='✓ '+t('addedShort');setTimeout(()=>btn.textContent=t('addCart'),1400);openCart(true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const input=b.parentElement.querySelector('input');const v=Math.min(Number(input.max),Math.max(Number(input.min),(Math.floor(Number(input.value))||0)+Number(b.dataset.step)));input.value=v;b.parentElement.querySelectorAll('[data-step]').forEach(x=>x.disabled=x.dataset.step<0?v<=Number(input.min):v>=Number(input.max));const f=b.closest('[data-book],[data-request]');if(f)updateBook(f)});
 document.addEventListener('input',e=>{const f=e.target.closest('[data-book],[data-request]');if(f){const inp=e.target;if(inp.name?.startsWith('tier_')&&inp.value!==''){const others=[...f.querySelectorAll('.tiers input')].filter(x=>x!==inp).reduce((s,v)=>s+Number(v.value),0);const max=Math.max(+inp.min,Number(inp.max)-others);inp.value=Math.max(+inp.min,Math.min(max,Math.floor(Number(inp.value))))}updateBook(f)}});
 document.addEventListener('change',e=>{if(e.target.name?.startsWith('tier_')&&e.target.value===''){e.target.value=e.target.min;updateBook(e.target.form)}if(e.target.name==='sameWa'){const w=e.target.closest('form').querySelector('.wa-field');w.hidden=e.target.checked;if(!e.target.checked)w.querySelector('input').focus()}});
@@ -1004,7 +1072,7 @@ function marineSection(s,d){
  const head=(v)=>`<div class="section-head"><div><div class="kicker">${esc(v.eyebrow)}</div><h2>${esc(v.title)}</h2></div><p>${esc(v.intro)}</p></div>`;
  if(s.key==='hero'){
   const slides=[d,...(d.slides||[])];
-  return `<section class="hero marine-hero" id="hero" data-delay="${Math.max(3,Math.min(30,Number(d.interval)||7))}" aria-label="${ml('Featured trips','رحلات مختارة')}">${slides.map((v,i)=>`<article class="marine-slide" ${i?'hidden':''}>${heroMedia(v,i)}<div class="wrap hero-content"><div class="kicker">${esc(v.eyebrow||d.eyebrow)}</div><h1>${esc(v.title)}</h1><p>${esc(v.text)}</p>${link(v.primaryLink,v.primaryLabel,'btn')} ${v.secondaryLabel?link(v.secondaryLink,v.secondaryLabel,'btn ghost'):''}</div></article>`).join('')}${slides.length>1?`<div class="slide-controls" aria-hidden="true">${slides.map(()=>'<span></span>').join('')}</div>`:''}
+  return `<section class="hero marine-hero" id="hero" data-delay="${Math.max(3,Math.min(30,Number(d.interval)||7))}" aria-label="${ml('Featured trips','رحلات مختارة')}">${slides.map((v,i)=>`<article class="marine-slide" ${i?'hidden':''}>${heroMedia(v,i)}<div class="wrap hero-content"><div class="kicker">${esc(v.eyebrow||d.eyebrow)}</div><h1>${esc(v.title)}</h1><p>${esc(v.text)}</p>${link(v.primaryLink,v.primaryLabel,'btn')} ${v.secondaryLabel?link(v.secondaryLink,v.secondaryLabel,'btn ghost'):''}</div></article>`).join('')}${slides.length>1?`<div class="slide-controls" role="group" aria-label="${ml('Featured trips','رحلات مختارة')}"><button type="button" data-shift="-1" aria-label="${ml('Previous banner','البانر السابق')}">${chevron}</button>${slides.map((v,i)=>`<button type="button" data-slide="${i}" aria-pressed="${!i}" aria-label="${esc(ml('Banner','البانر')+' '+(i+1)+' · '+v.title)}"></button>`).join('')}<button type="button" data-shift="1" aria-label="${ml('Next banner','البانر التالي')}">${chevron}</button></div>`:''}
   <form data-clarity-mask="true" class="searchbar" data-trip-search><label class="searchcell">${ml('Trip type','نوع الرحلة')}<select name="category"><option value="">${ml('All trips','كل الرحلات')}</option>${options(coll('productCategories'))}</select></label><label class="searchcell">${t('date')}<input type="date" name="date" min="${addDays(today(),cDate().minDays)}" max="${addDays(today(),cDate().maxDays)}"></label><label class="searchcell">${t('guests')}<input type="number" name="guests" value="2" min="1" max="99" required></label><button class="btn blue">${ml('Find trips','ابحث عن رحلة')} →</button></form></section>`;
  }
  if(s.key==='intro')return `<section id="intro" class="sf-story">${img(d.image,d.imageAlt||d.title)}<div class="wrap"><div><span class="sf-label">${esc(d.eyebrow)}</span><h2>${esc(d.title)}</h2>${md(d.body||d.intro)}${link(/^(?:https?:\/\/|\/(?!\/)|#)/i.test(d.target)?d.target:'/about',d.cta||ml('About us','من نحن'))}</div></div></section>`;
@@ -1023,19 +1091,34 @@ function startSlides(){
  const version=++slideVersion, hero=$('.marine-hero');
  if(!hero)return;
  const slides=[...hero.querySelectorAll('.marine-slide')];
- const dots=hero.querySelectorAll('.slide-controls span');
+ const dots=hero.querySelectorAll('[data-slide]');
+ let active=-1,sequence=0;
+ const controls=hero.querySelector('.slide-controls');
+ const move=delta=>show((active+delta+slides.length)%slides.length);
+ if(controls){
+  controls.onclick=e=>{
+   const btn=e.target.closest('[data-slide],[data-shift]');if(!btn)return;
+   if(btn.dataset.shift)move(Number(btn.dataset.shift));
+   else show(Number(btn.dataset.slide));
+  };
+  controls.onkeydown=e=>{
+   if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+   e.preventDefault();move((e.key==='ArrowRight'?1:-1)*ml(1,-1));dots[active].focus({preventScroll:true})
+  }
+ }
  const delay=1000*Number(hero.dataset.delay);
  function show(index){
   if(version!==slideVersion||!hero.isConnected)return;
+  active=index;const generation=++sequence;
   clearTimeout(slideTimer);
   slides.forEach((slide,i)=>{
    slide.hidden=slide.inert=i!==index;
-   dots[i]?.classList.toggle('active',i===index);
+   dots[i]?.setAttribute('aria-pressed',String(i===index));
    const video=slide.querySelector('video');
    if(video){video.onended=video.onerror=video.onplaying=video.onwaiting=null;video.pause()}
   });
   const video=slides[index].querySelector('video');
-  const current=()=>version===slideVersion&&hero.isConnected&&!slides[index].hidden;
+  const current=()=>generation===sequence&&version===slideVersion&&hero.isConnected&&!slides[index].hidden;
   const next=()=>{
    if(!current())return;
    if(document.hidden||slides[index].contains(document.activeElement)){
@@ -1065,14 +1148,14 @@ function openTripEnquiry(selected,selection){
  const input=(key,label,type='text',required=true,extra='')=>`<label>${esc(label)}${required?' *':''}<input name="${key}" type="${type}" ${required?'required':''} ${extra}></label>`;
  dialog.innerHTML=`<form data-clarity-mask="true" class="marine-enquiry"><button class="dialog-close" type="button" data-dialog-close aria-label="${t('close')}">${closeIcon}</button><img class="modal-brand" src="${esc(MODEL.brand.logo)}" alt="${esc(MODEL.brand.name)}"><h2>${ml('Enquire about a trip','استفسر عن رحلة')}</h2><div class="request-fields"><label class="span-two">${ml('Your trip','الرحلة')} *<select name="item" required><option value="">${ml('Choose a trip','اختر الرحلة')}</option>${options(trips,selected)}</select></label>${input('name',t('name'),'text',true,'autocomplete="name" maxlength="120"')}${input('guests',t('guests'),'number',true,'min="1" max="99" value="'+guests+'"')}
  <fieldset class="span-two contact-choice"><legend>${ml('How should we contact you?','كيف تفضّل التواصل معك؟')} *</legend>
- <div>${[['whatsapp','WhatsApp','M7 20l-5 2 1.5-5A10 10 0 1 1 7 20M8 7c-3 1 3 10 8 9l1-2-3-1-1 1-3-3 1-1-1-3Z'],['email',ml('Email','البريد الإلكتروني'),'M3 5h18v14H3zM3 6l9 7 9-7']].map(([value,label,d])=>`<label><input type="radio" name="preferredContact" value="${value}" required>${icon(d,20)}${label}</label>`).join('')}</div></fieldset>
+ <div>${[['whatsapp',ml('WhatsApp','واتساب'),`<span class="contact-wa">${waGlyph}</span>`],['email',ml('Email','البريد الإلكتروني'),icon('M3 5h18v14H3zM3 6l9 7 9-7',21)]].map(([value,label,glyph])=>`<label><input type="radio" name="preferredContact" value="${value}" required>${glyph}${label}</label>`).join('')}</div></fieldset>
  <label class="span-two" data-channel="whatsapp" hidden>${ml('WhatsApp number with country code','رقم واتساب مع رمز الدولة')} *<input type="tel" dir="ltr" autocomplete="tel" name="whatsapp" placeholder="+971 5X XXX XXXX" maxlength="25" disabled></label>
  <label class="span-two" data-channel="email" hidden>${t('email')} *<input type="email" autocomplete="email" dir="ltr" maxlength="254" name="email" disabled></label>
  ${input('date',ml('Preferred date','التاريخ المفضل'),'date',false,'min="'+today()+'" value="'+esc(date)+'"')}${input('budget',ml('Budget in AED (optional)','الميزانية بالدرهم (اختياري)'),'number',false,'min="0" step="0.01"')}<label class="span-two">${ml('Anything else?','ملاحظات إضافية')}<textarea name="message" rows="3" maxlength="2000"></textarea></label></div><input class="hp" name="website" tabindex="-1" autocomplete="off">${CFG.turnstileSiteKey?'<div data-enquiry-challenge></div>':''}<button class="btn btn-accent wide" type="submit">${ml('Submit now','إرسال الآن')}</button><p role="status" class="form-status"></p></form>`;
  if(selection){
  const f=dialog.querySelector('form'),b=selection;
  f.selection=b;f.classList.add('trip-request');
- f.querySelector('h2').textContent=ml('Request booking','طلب حجز');
+ f.querySelector('h2').textContent=b.alternative?ml('Ask about alternatives','اسأل عن موعد بديل'):ml('Request booking','طلب حجز');
  f.elements.guests.value=b.guests||b.qty;
  for(const k of ['guests','item','date'])f.querySelector('[name="'+k+'"]').closest('label').hidden=true;
  for(const label of f.querySelectorAll('[data-channel]')){
@@ -1084,7 +1167,7 @@ function openTripEnquiry(selected,selection){
  f.elements.name.closest('label').classList.add('span-two');
  f.elements.budget.closest('label').classList.add('span-two');
  f.querySelector('.request-fields').prepend(f.querySelector('.contact-choice'));
- f.querySelector('.request-fields').insertAdjacentHTML('afterbegin',`<div class="span-two selected-trip">${img(b.item.image,'')}<div><b>${esc(b.item.title)}</b><span>${esc(fmtDate(b.date))} <bdi>${esc(b.time)}</bdi></span><span>${esc(b.tiers?tiersLabel(b.tierList,b.tiers):t('guestsN',b.guests||b.qty))}</span></div></div>`);
+ f.querySelector('.request-fields').insertAdjacentHTML('afterbegin',`<div class="span-two selected-trip">${img(b.item.image,'')}<div><b>${esc(b.item.title)}</b>${b.pool?`<span>${esc(b.pool.poolLabel)}</span>`:''}<span>${esc(fmtDate(b.date))} <bdi>${esc(b.time)}</bdi></span><span>${esc(b.tiers?tiersLabel(b.tierList,b.tiers):t('guestsN',b.guests||b.qty))}</span></div></div>`);
  f.querySelector('[type=submit]').textContent=ml('Submit request','إرسال الطلب')
 }
 
@@ -1121,7 +1204,7 @@ document.addEventListener('submit',async e=>{
  const fields={name:v.name.trim(),preferredContact:v.preferredContact,...(v.preferredContact==='whatsapp'?{phone:'+'+sfPhone(v.whatsapp),whatsapp:'+'+sfPhone(v.whatsapp)}:{email:v.email.trim()}),guests:Number(v.guests),item:'experiences/'+v.item,tripTitle:availableTrips().find(x=>x.id===v.item)?.title,message:v.message.trim(),...(v.date?{date:v.date}:{}),...(v.budget?{budget:Number(v.budget)}:{})};
  if(f.selection){
  const b=f.selection;
- Object.assign(fields,{bookingType:'Booking request',email:v.email.trim(),phone:'+'+sfPhone(v.whatsapp),whatsapp:'+'+sfPhone(v.whatsapp),time:b.time,guests:b.guests||b.qty,date:b.date,travellers:b.tiers?tiersLabel(b.tierList,b.tiers):t('guestsN',b.guests||b.qty),pickup:b.pickup})
+ Object.assign(fields,{...b.pool,bookingType:b.alternative?'Alternative requested':'Booking request',email:v.email.trim(),phone:'+'+sfPhone(v.whatsapp),whatsapp:'+'+sfPhone(v.whatsapp),time:b.time,guests:b.guests||b.qty,date:b.date,travellers:b.tiers?tiersLabel(b.tierList,b.tiers):t('guestsN',b.guests||b.qty),pickup:b.pickup})
  }
  if(button.disabled)return;f.dataset.requestId||=crypto.randomUUID();button.disabled=true;
  try{const response=await fetch(API+'/api/forms/'+MODEL.payments.requestForm,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:f.dataset.requestId,tracking:window.sfLeadInfo?.(),fields,website:v.website,token:v['cf-turnstile-response']||'',lang})});const result=await response.json();if(!response.ok)throw Error(result.error||t('error'));if(!result.duplicate)track('lead',{eventId:f.dataset.requestId,gaRecorded:result.gaRecorded});status.textContent=ml('Thank you. Your enquiry is saved. Our team can reply by ','شكراً، تم استلام طلبك. وسيلة الرد المختارة هي ')+(v.preferredContact==='whatsapp'?'WhatsApp':ml('email','البريد الإلكتروني'))+'.';button.hidden=true;f.querySelector('.request-fields').hidden=true;if(f.selection){status.textContent=ml('Request received. Your trip is pending confirmation. Reference ','تم استلام الطلب وهو بانتظار التأكيد. رقم الطلب ')+f.dataset.requestId.slice(0,8).toUpperCase();f.querySelector('h2').textContent=ml('Thank you','شكراً لك');status.setAttribute('tabindex','-1');status.focus()}}

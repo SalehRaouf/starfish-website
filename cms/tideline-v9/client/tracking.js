@@ -1,7 +1,7 @@
 (()=>{
  if(!window.sfServer||new URLSearchParams(location.search).has('preview'))return;
  const key='sf-permissions-v1';
- let cfg,choice={},last='',ready=false;
+ let cfg,events={},choice={},last='',ready=false;
  const allowed=()=>/^\/(?:about|contact|trips|privacy|terms|products\/[a-z0-9-]+)?\/?$/i.test(location.pathname)&&!location.hash.startsWith('#/')&&!location.hash.startsWith('#review=');
  const check=location.hash.match(/^#sf-check-([a-f0-9-]{36})$/);
  const channel=check&&window.BroadcastChannel?new BroadcastChannel('truecraft-'+check[1]):null;
@@ -53,7 +53,7 @@
   }
  }
  window.sfLeadInfo=()=>{
-  if(!cfg||!allowed())return;
+  if(!cfg||!allowed()||events.lead===false)return;
   const result={};
   const cookie=k=>document.cookie.split('; ').find(x=>x.startsWith(k+'='))?.slice(k.length+1)||'';
   if(choice.ga4&&cfg.ga4){result.ga4=cfg.ga4;result.ga=cookie('_ga').split('.').slice(-2).join('.')}
@@ -68,8 +68,8 @@
    if(last===path)return;
    last=path;
   }
-  const events={page_view:['page_view','PageView'],lead:['generate_lead','Lead'],whatsapp:['whatsapp_click','Contact']};
-  if(!Object.hasOwn(events,name))return;
+  const eventNames={page_view:['page_view','PageView'],lead:['generate_lead','Lead'],whatsapp:['whatsapp_click','Contact']};
+  if(!Object.hasOwn(eventNames,name))return;
   function send(ga,meta){
    if(choice.gtm&&cfg.gtm)window.dataLayer.push({event:'sf_'+ga,sf_path:path});
    if(choice.ga4&&cfg.ga4&&!(name==='lead'&&details.gaRecorded))window.gtag?.('event',ga,{page_location:location.origin+path});
@@ -80,8 +80,8 @@
    if(choice.snap&&cfg.snap)window.snaptr('track',({page_view:'PAGE_VIEW',view_item:'VIEW_CONTENT',generate_lead:'SIGN_UP',whatsapp_click:'CUSTOM_EVENT_1'})[ga]);
    if(choice.meta&&cfg.meta)window.fbq?.('track',meta,{},name==='lead'&&details.eventId?{eventID:details.eventId}:undefined)
   }
-  send(...events[name]);
-  if(name==='page_view'&&path.startsWith('/products/'))send('view_item','ViewContent')
+  if(events[name]!==false)send(...eventNames[name]);
+  if(name==='page_view'&&events.view_item!==false&&path.startsWith('/products/'))send('view_item','ViewContent')
  }
  window.ocTrack=emit;
  document.addEventListener('click',e=>{if(e.target.closest('a[href^="https://wa.me/"]'))emit('whatsapp')},true);
@@ -117,8 +117,11 @@
  }
  window.ocCookieRefresh=footer;
  fetch('/api/tracking').then(r=>r.ok?r.json():{}).then(ids=>{
-  if(!Object.values(ids).some(Boolean))return;
-  cfg=ids;let saved;
+  // Keep consent tied to provider IDs, independently of event preferences.
+  const {events:flags,...providers}=ids;
+  events=flags||{};
+  if(!Object.values(providers).some(Boolean))return;
+  cfg=providers;let saved;
   try{saved=JSON.parse(localStorage.getItem(key))}catch{}
   let tries=0;const init=()=>{
    if(++tries>100)return;

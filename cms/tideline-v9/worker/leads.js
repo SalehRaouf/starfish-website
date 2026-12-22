@@ -3,6 +3,7 @@ function leadStatus(env){
  return {ga4:Boolean(env.GA4_MP_SECRET),meta:Boolean(env.META_CAPI_TOKEN&&/^v\d{1,2}\.\d$/.test(env.META_GRAPH_VERSION||''))}
 }
 async function sendLead(env,source,info,id,settings,test=false,post=fetch){
+ if(settings.events?.lead===false)return {};
  const ok=leadStatus(env),results={},jobs=[];
  const send=(key,url,body)=>jobs.push((async()=>{
   try{

@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import worker from './dist/server/index.js';
+const live=JSON.parse(readFileSync('client/review-data.json'))['/api/admin/content'].content;
+const host='https://example.test';
+const env={PUBLIC_SITE_URL:host, DB:{prepare(sql){assert.match(sql,/select live/i);return {first:async()=>({live:JSON.stringify(live)})}}}};
+const open=(p,e=env)=>worker.fetch(new Request(host+p),e);
+const text=async(p,e)=>{const r=await open(p,e);assert.equal(r.status,200,p);return r.text()};
+const base=live.collections.experiences[0];
+live.collections.experiences.push({...base,slug:'draft-only',published:false});
+const map=await text('/sitemap.xml');
+assert.doesNotMatch(map,/draft-only|checkout|cms|api\//);
+assert.match(map,/coastal-cruise\?lang=ar/);
+assert.match(await text('/robots.txt'),/Sitemap: https:\/\/example.test\/sitemap.xml/);
+const seen=new Set();
+for(const [_,url] of map.matchAll(/<loc>(.*?)<\/loc>/g)){
+ const path=url.slice(host.length);const html=await text(path);
+ assert.equal(html.split('rel="canonical"').length,2);
+ assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+ for(const l of ['ar','en','x-default'])assert.ok(html.includes('hreflang="'+l+'"'));
+ assert.doesNotMatch(html,/noindex/);
+ const [title]=html.match(/<title>[^<]+<\/title>/);
+ assert.ok(!seen.has(title),title);seen.add(title);
+ assert.match(html,/<meta data-sfseo name="description" content="[^"]+"/);
+ const ld=JSON.parse(html.match(/type="application\/ld\+json">(.*?)<\/script>/)[1]);assert.equal(ld.url,url);
+ if(path.includes('/products/'))assert.equal(ld['@type'],'TouristTrip');
+ if(path.includes('lang=ar'))assert.match(html,/lang="ar" dir="rtl"/);
+}
+for(const p of ['/products/draft-only','/products/missing','/products/abc/def','/blog/missing'])assert.equal((await open(p)).status,404);
+for(const p of ['/checkout','/?preview=1'])assert.match((await open(p)).headers.get('X-Robots-Tag'),/noindex/);
+assert.match(await text('/',{...env,PUBLIC_SITE_URL:''}),/noindex/);
+assert.equal((await open('/sitemap.xml',{...env,PUBLIC_SITE_URL:''})).status,404);
+base.seoTitle={en:'Special title </title> & <b>',ar:'عنوان مخصص'};
+base.seoDescription={en:'Special </script> text & water',ar:'الغروب والبحر'};
+assert.match(await text('/products/'+base.slug),/Special title/);
+assert.match(await text('/products/'+base.slug+'?lang=ar'),/<title>عنوان مخصص<\/title>/);
+console.log('SEO routes, localized titles, snippets, canonical and alternate languages, JSON-LD, preview exclusion, sitemap and 404 passed',seen.size);
